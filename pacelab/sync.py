@@ -293,6 +293,7 @@ class Syncer:
         self.state = _read(self.dir / "state.json", {})
         self.runs = {r["id"]: r for r in _read(self.dir / "runs.json", [])}
         self.acts = {r["id"]: r for r in _read(self.dir / "acts.json", [])}
+        self.runs_done, self.listed = False, set()
         self.well = _read(self.dir / "wellness.json", {})
         self.unavailable = []
         self.no_stream = set(self.state.get("no_stream", []))
@@ -304,7 +305,11 @@ class Syncer:
 
     def run(self, since, until):
         new_runs = self.sync_runs(since, until)
-        self.sync_acts(since, until)
+        new_runs += self.sync_acts(since, until)
+        if self.runs_done:   # one more download of every stream / FIT file is finished (also runs found in sync_acts)
+            self.refetch = self.fit_refetch = False
+            self.state["stream_v"] = STREAM_V
+            self.state["fit_v"] = FIT_V
         days = self.sync_wellness(since, until)
         self.state["last_sync"] = dt.datetime.now().isoformat(timespec="seconds")
         _write(self.dir / "state.json", self.state)
@@ -321,27 +326,32 @@ class Syncer:
                 self.unavailable.append("activities")
                 return new
             for a in items:
-                r = norm_run(a)
-                if r["id"] is None or not r["date"]:
-                    continue
-                has_stream = (self.dir / "streams" / ("%s.json" % r["id"])).is_file()
-                stale = self.refetch and has_stream
-                if r["id"] not in self.runs or stale or not (has_stream or r["id"] in self.no_stream):
-                    self._stream(r)
-                    new += 1
-                    if new % 25 == 0:
-                        self.log("    %d lari diunduh..." % new)
-                if (self.fit_refetch or not (self.dir / "laps" / ("%s.json" % r["id"])).is_file()) and r["id"] not in self.no_fit:
-                    self._fit(r)
-                self._summary(r, self.runs.get(r["id"]))
-                self.runs[r["id"]] = r
+                self.listed.add(a.get("activityId"))
+                new += self._take_run(a, new)
             _write(self.dir / "runs.json", sorted(self.runs.values(), key=lambda x: x["start"] or x["date"]))
             if len(items) < page:
-                self.refetch = self.fit_refetch = False
-                self.state["stream_v"] = STREAM_V
-                self.state["fit_v"] = FIT_V
+                self.runs_done = True
                 return new
             start += page
+
+    def _take_run(self, a, n=0):
+        """One run of the list: per-second data, FIT laps and summary as needed. 1 when its stream was (re)downloaded."""
+        r = norm_run(a)
+        if r["id"] is None or not r["date"]:
+            return 0
+        got = 0
+        has_stream = (self.dir / "streams" / ("%s.json" % r["id"])).is_file()
+        stale = self.refetch and has_stream
+        if r["id"] not in self.runs or stale or not (has_stream or r["id"] in self.no_stream):
+            self._stream(r)
+            got = 1
+            if (n + 1) % 25 == 0:
+                self.log("    %d lari diunduh..." % (n + 1))
+        if (self.fit_refetch or not (self.dir / "laps" / ("%s.json" % r["id"])).is_file()) and r["id"] not in self.no_fit:
+            self._fit(r)
+        self._summary(r, self.runs.get(r["id"]))
+        self.runs[r["id"]] = r
+        return got
 
     def _summary(self, r, old):
         """RPE / feel from the run's summary, asked once per run (kept from the earlier sync after that)."""
@@ -358,8 +368,9 @@ class Syncer:
 
     # -------------------------------------------------------------- other activities
     def sync_acts(self, since, until):
-        """Every activity that is not a run, for the session tab (the plan still comes from Excel)."""
-        start, page, seen = 0, 50, 0
+        """Every activity that is not a run, for the session tab (the plan still comes from Excel).
+        Returns how many runs the "running" list had left out and were downloaded here."""
+        start, page, seen, runs = 0, 50, 0, 0
         while True:
             try:
                 items = self.c.get(ACT_LIST, {"start": start, "limit": page, "startDate": since.isoformat(), "endDate": until.isoformat()})
@@ -368,9 +379,16 @@ class Syncer:
             if items is None:
                 self.unavailable.append("aktivitas lain")
                 self.state["acts_ok"] = False
-                return seen
+                return runs
             for a in items:
                 if is_run(a):
+                    # safety net: a run of a kind the "running" filter left out (Reza's track_running, 15 Des inspect)
+                    if a.get("activityId") is not None and a.get("activityId") not in self.listed:
+                        first = a.get("activityId") not in self.runs
+                        runs += self._take_run(a)
+                        _write(self.dir / "runs.json", sorted(self.runs.values(), key=lambda x: x["start"] or x["date"]))
+                        if first:
+                            self.log("    + lari jenis %s (tidak ada di daftar lari Garmin) ikut diunduh" % pick(a, "activityType.typeKey"))
                     continue
                 r = norm_act(a)
                 if r["id"] is None or not r["date"]:
@@ -380,7 +398,7 @@ class Syncer:
             if len(items) < page:
                 _write(self.dir / "acts.json", sorted(self.acts.values(), key=lambda x: x["start"] or x["date"]))
                 self.state["acts_ok"] = True
-                return seen
+                return runs
             start += page
 
     def _stream(self, r):

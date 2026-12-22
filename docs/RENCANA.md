@@ -36,6 +36,11 @@ FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diun
 
 ## 26. Tab Sesi mencatat semua aktivitas, Excel tetap acuan — **S1 sudah dibuat** (22 Des); perlu cek data asli
 
+Hasil `inspect` 22 Des: key pribadi **boleh** membaca daftar semua aktivitas. Taofik 60 hari: running 23, strength_training 1.
+Reza: running 13, **track_running 8**, breathwork 4. RPE/feel ada di ringkasan lari kedua pelari. Tindak lanjut: lari jenis
+lain (track_running dst.) yang tidak muncul di daftar "running" ikut diunduh lewat daftar semua aktivitas; breathwork tampil
+sebagai "Latihan napas" (tambahan). Catatan: tidur Taofik 20–22 Des kosong di Garmin (sleepTimeSeconds dan HRV semalam null).
+
 Cek 22 Des: Excel dibaca saat build (Update Dashboard.bat / `pacelab.py build`), bukan oleh dashboard.html; sync hanya
 mengunduh aktivitas lari; tab Sesi hanya menampilkan hari lari. Mockup:
 [`docs/mockup/sesi-semua-aktivitas.html`](mockup/sesi-semua-aktivitas.html). S1 semua hari Excel (kekuatan dan istirahat

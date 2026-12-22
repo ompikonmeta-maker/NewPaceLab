@@ -2530,8 +2530,8 @@ function swapTag(s, vis) { const W = A.filter(a => vis.includes(a.c)), ran = W.f
   return {pl: null, tag: ""}; }
 // ---------------- feed: program weeks (newest first), the active week open
 // RENCANA 26: Garmin activities other than runs, matched to the Excel day; Excel stays the reference
-const AK = t => { t = String(t || "").toLowerCase(); return /strength|hiit|cardio|fitness_equipment|pilates/.test(t) ? "str" : /walk|hik/.test(t) ? "walk" : /cycl|bik|ride/.test(t) ? "bike" : /swim/.test(t) ? "swim" : "other"; };
-const AKN = {str: "Kekuatan", walk: "Jalan kaki", bike: "Sepeda", swim: "Renang"};
+const AK = t => { t = String(t || "").toLowerCase(); return /strength|hiit|cardio|fitness_equipment|pilates/.test(t) ? "str" : /walk|hik/.test(t) ? "walk" : /cycl|bik|ride/.test(t) ? "bike" : /swim/.test(t) ? "swim" : /breath|meditat|yoga/.test(t) ? "breath" : "other"; };
+const AKN = {str: "Kekuatan", walk: "Jalan kaki", bike: "Sepeda", swim: "Renang", breath: "Latihan napas"};
 const sic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${SICON[k] || SICON.other}</svg>`;
 const actName = x => AKN[AK(x.type)] || (x.name ? esc(x.name) : "Aktivitas");
 // on a strength day of the plan the first strength activity that day is the session; every other activity is "tambahan"

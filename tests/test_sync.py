@@ -66,6 +66,12 @@ class SyncTest(unittest.TestCase):
         self.assertTrue(all(r.get("sum") == 1 for r in runs))
         self.assertTrue(any("rpe" in r["g"] for r in runs) and any("rpe" not in r["g"] for r in runs))
         self.assertTrue(json.loads((out / "state.json").read_text())["acts_ok"])
+        # Reza's track runs are not in the "running" list of the mock (worst case): the all-activities list brings them in
+        out_r = self.tmp / "REZA_TRACK"
+        Syncer(Client("REZA", "demo-reza", base=self.base, cache_dir=str(self.tmp / "tok_r"), delay=0), out_r, log=lambda *a: None).run(dt.date(2026, 9, 1), TODAY)
+        rz = json.loads((out_r / "runs.json").read_text())
+        self.assertIn("track_running", {r["type"] for r in rz})
+        self.assertTrue(all("run" not in (a["type"] or "") for a in json.loads((out_r / "acts.json").read_text())))
         r2 = Syncer(Client("TAOFIK", "demo-taofik", base=self.base, cache_dir=str(self.tmp / "tok_a"), delay=0), out, log=lambda *a: None).run(dt.date(2026, 9, 1), TODAY)
         self.assertLess(r2["requests"], 15)          # summaries are not asked again
 

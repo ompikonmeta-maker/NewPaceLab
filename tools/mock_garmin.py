@@ -92,6 +92,8 @@ class Athlete:
                     aid += 1
                     self._add_run(aid, moved or day, dist, pace, rnd, race=day == dt.date(2026, 10, 11),
                                   tempo=day.weekday() == 1 and dist >= 6, strides=day.weekday() == 1 and dist < 6)
+                    if key == "demo-reza" and day.weekday() == 3 and day >= dt.date(2026, 10, 1):   # on the track
+                        self.runs[-1]["activityType"] = {"typeKey": "track_running", "parentTypeId": 1}
             self._add_other(day, rnd, p["seed"] * 10 ** 8 + 50000 + len(self.others))
             self._add_day(day, rnd, prog)
             day += dt.timedelta(days=1)
@@ -159,6 +161,8 @@ class Athlete:
             kind = ("strength_training", "Kekuatan", r.randint(22, 38), None)
         elif day.weekday() in (0, 6) and r.random() < .18:
             kind = ("walking", "Jalan kaki", r.randint(30, 55), round(r.uniform(2.5, 4.5), 2))
+        elif self.p["hr"] > 145 and day.weekday() == 5 and r.random() < .5:
+            kind = ("breathwork", "Breathwork", r.randint(5, 12), None)
         elif day.weekday() == 0 and r.random() < .12:
             kind = ("cycling", "Sepeda", r.randint(30, 60), round(r.uniform(10, 20), 2))
         if not kind:
@@ -193,7 +197,7 @@ class Athlete:
 
     def respond(self, path, q):
         if path.startswith("/activitylist-service/activities/search/activities"):
-            pool = self.runs if q.get("activityType") == "running" else self.runs + self.others
+            pool = [r for r in self.runs if r["activityType"]["typeKey"] == "running"] if q.get("activityType") == "running" else self.runs + self.others
             rs = [r for r in pool if q.get("startDate", "0") <= r["startTimeLocal"][:10] <= q.get("endDate", "9")]
             rs = sorted(rs, key=lambda r: r["startTimeLocal"], reverse=True)
             s, n = int(q.get("start", 0)), int(q.get("limit", 20))
