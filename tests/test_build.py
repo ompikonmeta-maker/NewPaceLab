@@ -58,6 +58,11 @@ class BuildTest(unittest.TestCase):
         self.assertIsNotNone(d["score"])
         s = max(a["sessions"], key=lambda x: x["km"])
         self.assertEqual(len(s["splits"]), int(s["km"]) + (s["km"] % 1 >= .3))
+        # RENCANA 26: other activities ship next to the runs; the plan source and its save time for the session tab
+        self.assertTrue(a["acts"] and a["acts_ok"])
+        self.assertTrue({"date", "type", "min"} <= set(a["acts"][0]))
+        self.assertEqual(a["excel"]["file"], Path(FIX).name)
+        self.assertTrue(any("rpe" in x["g"] for x in a["sessions"]))
         self.assertIsNotNone(s["dec"])
         km, sec, hr, cad, el, walk = s["splits"][0]
         self.assertTrue(km and sec and hr and cad and el is not None)

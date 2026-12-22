@@ -558,6 +558,19 @@ button.chip:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);translate:0 -1px}
 .ss-swm button[aria-checked=true]::before{content:"";position:absolute;left:9px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--text)}
 .ss-dtop .ss-swm b{display:block;font-size:12.5px;font-weight:600;white-space:normal} .ss-dtop .ss-swm small{display:block;color:var(--muted);font-size:11.5px}
 .ss-sc.none{visibility:hidden}
+/* RENCANA 26: strength sessions, rest days and activities outside the Excel plan */
+.ss-fr.nodet{cursor:default}
+.ss-sc.xo{gap:10px} .ss-sc.xo .xi{width:34px;height:34px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--text-2);flex:none} .ss-sc.xo .xi svg{width:17px;height:17px}
+.ss-sc.xo .km{font-size:17px;white-space:nowrap} .ss-sc.xo.L:not(.ghost){background:linear-gradient(90deg,color-mix(in srgb,var(--t) 12%,var(--surface)),var(--surface) 75%)}
+.ss-sc.xo.R:not(.ghost){background:linear-gradient(270deg,color-mix(in srgb,var(--r) 12%,var(--surface)),var(--surface) 75%)}
+.ss-fr.rest{padding:0} .ss-fr.rest .sp{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 0;white-space:nowrap} .ss-fr.rest .sp .ic{width:22px;height:22px;border-radius:8px;margin:0} .ss-fr.rest .sp .ic svg{width:12px;height:12px}
+.ss-fr.rest .sp b{display:inline;font-size:12.5px;font-weight:600;color:var(--text-2)} .ss-fr.rest .sp span{display:none}
+.ss-fr .xrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:14px;margin:-2px 0 2px} .ss-fr .xL{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap} .ss-fr .xR{display:flex;gap:6px;flex-wrap:wrap}
+.xa{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px dashed var(--warn);color:var(--text-2);background:var(--warn-bg);border-radius:999px;padding:3px 10px;white-space:nowrap;max-width:100%;overflow:hidden}
+.xa svg{width:13px;height:13px;color:var(--warn);flex:none} .xa b{color:var(--warn)} .xa i{font-style:normal;font-size:11px;color:var(--warn);font-weight:600} .xa em{font-style:normal} .xa u{text-decoration:none}
+.ss-wgh .ws{flex-wrap:wrap;row-gap:2px} .ss-wgh .ws .xp{color:var(--warn)} .rpe{background:var(--bg);border-radius:6px;padding:0 5px}
+.ss-xl{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+@media (max-width:640px){.ss-fr .xrow{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:8px} .xa{font-size:12px;padding:2px 9px} .xa i,.xa em,.xa u{display:none} .ss-sc.xo .xi{display:none} .ss-sc.xo .km{font-size:15px}}
 .ss-fr.today .sp .ic{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--text) 10%,transparent)}
 .ss-pln{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 14px} .ss-pln.L{text-align:right}
 .ss-fr.plan{padding:0;cursor:default} .ss-fr.plan .sp{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 0;white-space:nowrap}
@@ -822,7 +835,7 @@ footer .hsw button{border:0;background:none;font:inherit;font-size:12.5px;paddin
 </div>
 <div class="st-pane st-hide" id="p-sesi">
   <div class="ss-h" id="ss-head"><div><h3>Linimasa sesi</h3><p>Taofik di kiri, Reza di kanan. Klik minggu untuk membuka (yang lain tertutup), klik hari untuk melihat duel sesi.</p></div></div>
-  <div class="ss-boxw"><div class="ss-box" id="ss-box"><div class="ss-feed" id="ss-feed"></div></div><div class="sbar" id="ss-sbar" aria-hidden="true"></div></div>
+  <div class="ss-boxw"><div class="ss-box" id="ss-box"><div class="ss-feed" id="ss-feed"></div></div><div class="sbar" id="ss-sbar" aria-hidden="true"></div></div><p class="ss-xl" id="ss-xl"></p>
   <div class="ss-h" style="margin-top:36px"><div><h3>Arah</h3><p>Dibanding 8 minggu lalu. <b class="ss-up">▲▼ hijau</b> = membaik, <b class="ss-dn">▲▼ merah</b> = memburuk. Sentuh angka perubahan untuk penjelasannya.</p></div></div>
   <div class="ss-tg" id="ss-trends"></div>
 </div>
@@ -1632,7 +1645,11 @@ const SICON = {
   long: '<path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>',
   race: '<path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z" fill="currentColor"/>',
   str: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-  rec: '<path d="M5 19c8 0 13-5 14-14-9 1-14 6-14 14zm0 0l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'};
+  rec: '<path d="M5 19c8 0 13-5 14-14-9 1-14 6-14 14zm0 0l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  walk: '<circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 2v4M9 9l3-2 3 3 3 1M12 7l-2 6-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  bike: '<circle cx="6" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 16l4-8h5l3 8M10 8l2 8h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  swim: '<path d="M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.5-1.5S19 17 21 17M3 21c2 0 2-1.5 4.5-1.5S10 21 12 21s2-1.5 4.5-1.5S19 21 21 21M8 13l3-6 4 3 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  other: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 function sessionKind(t) { t = t.toLowerCase();
   if (/istirahat/.test(t)) return "rest"; if (/lomba|race|maraton|^tes /.test(t)) return "race"; if (/long run/.test(t)) return "long";
   if (/latihan keras|tempo|interval/.test(t)) return "hard"; if (/kekuatan|perut|pinggul|beban|atas \+/.test(t)) return "str";
@@ -2303,7 +2320,8 @@ function ssMd(s, who) { const ms = Math.floor((D(s) - D(DATA.ms1)) / 864e5 / 7) 
     const tg = ["A", "B", "C"].filter(k => T[k] && T[k].hi).map(k => `${k} ≤ ${hm(T[k].hi)}`); if (tg.length) L.push(`- Target maraton: ${tg.join(" · ")} · estimasi sekarang ${a.est && a.est.sec ? hm(a.est.sec) : "–"}`);
     const w = wellOf(a, s); L.push("", "### Kondisi pagi");
     L.push(w ? `- Tidur ${w.sleep_h ? mdNum(f1(w.sleep_h)) + " j" : "–"} · HRV ${w.hrv ?? "–"} ms${w.hrv_status ? " (" + w.hrv_status + ")" : ""} · Body Battery ${w.bb ?? "–"} · RHR ${w.rhr ?? "–"} · lampu ${w.level || "–"}` : "- (tidak ada data pagi itu di dashboard)");
-    const xs = (a.sessions || []).filter(x => x.date === s);
+    const xs = (a.sessions || []).filter(x => x.date === s), oa = (a.acts || []).filter(q => q.date === s);
+    if (oa.length) L.push("", "### Aktivitas lain hari ini (Garmin, selain lari)", ...oa.map(q => `- ${actName(q)}${q.time ? " · mulai " + q.time : ""}: ${Math.round(q.min)} mnt${q.km ? " · " + mdNum(f1(q.km)) + " km" : ""}${q.hr ? " · HR " + q.hr : ""}`));
     if (!xs.length) L.push("", "### Lari", "- Tidak ada lari tercatat di Garmin pada tanggal ini.");
     xs.forEach((x, n) => { const g = x.g || {};
       L.push("", `### Lari${xs.length > 1 ? " " + (n + 1) : ""}${x.time ? " · mulai " + x.time : ""}${x.name && !/^(lari|running|run)$/i.test(x.name.trim()) ? " · " + x.name : ""}`, "", "**Ringkasan Garmin (apa adanya)**", "",
@@ -2312,6 +2330,7 @@ function ssMd(s, who) { const ms = Math.floor((D(s) - D(DATA.ms1)) / 864e5 / 7) 
             g.te_aer != null ? `${mdNum(f1(g.te_aer))} aerobik · ${mdNum(f1(g.te_ana || 0))} anaerobik${g.te_label ? " (" + (TEL[g.te_label] || g.te_label) + ")" : ""}` : "–", g.load != null ? Math.round(g.load) : "–"]]));
       const more = GROWS.filter(r => g[r[2]] != null).map(r => `${SSG[r[1]] ? SSG[r[1]][0] : r[1]} ${r[4] ? r[4](g[r[2]], g) : g[r[2]]}${r[3] ? " " + r[3] : ""}`);
       if (more.length) L.push("", "Lainnya: " + more.join(" · "));
+      if (rpeOf(x) != null) L.push("", `RPE (diisi di jam setelah lari): ${rpeOf(x)}/10`);
       if (x.laps && x.laps.length) { const TRG = {a: "auto", m: "manual", e: "akhir", t: "waktu", p: "posisi", w: "lap"};
         L.push("", "**Lap jam (file FIT, apa adanya)**", "", mdTab(["Lap", "Jarak", "Waktu", "Pace", "HR", "Cadence Garmin", "Jalan kaki", "Asal"],
           x.laps.map((l, i) => [i + 1, l[0] >= 1 ? mdNum(l[0].toFixed(2)) + " km" : Math.round(l[0] * 1000) + " m", hms(l[1]), paceS(l[1] / l[0]), l[2] ?? "–", l[3] ?? "–", l[5] ? hms(l[5]) : "–", TRG[l[4]] || "lap"]))); }
@@ -2385,7 +2404,7 @@ function dayJson(s, run) { const ms = Math.floor((D(s) - D(DATA.ms1)) / 864e5 / 
     pelari: run.map(a => { const pl0 = parsePlan(planCell(a, s));
       return {nama: a.name, rencana: {sel: planCell(a, s) || null, asal: ovrOf(a, s) ? "overrides.json" : swapOn(a, s) ? "tukar sesi dari " + swapOf(a, s) : "Excel"},
         profil: {zona_hr: a.zones, pace_s_per_km: a.pace, cadence: a.cadence, lthr: a.lthr, ambang: a.coach},
-        kondisi_pagi: wellOf(a, s) || null,
+        kondisi_pagi: wellOf(a, s) || null, aktivitas_lain: (a.acts || []).filter(q => q.date === s),
         lari: (a.sessions || []).filter(x => x.date === s).map(x => { const {splits, laps, ps, g, ...rest} = x;
           return Object.assign(rest, {per_detik: ps ? "lihat " + a.name + "_per_detik.csv" : `tidak ada di dashboard (lebih lama dari ${DATA.ps_weeks || 10} minggu, atau tanpa data per detik): pakai Ekspor Sesi`,
             penilaian: (ssChecks(a, x, pl0, ev, s) || []).map(([lab, st2, v]) => ({cek: mdTxt(lab), status: {ok: "lolos", wn: "perlu perhatian"}[st2] || "tidak dinilai", nilai: mdTxt(v)})),
@@ -2510,34 +2529,55 @@ function swapTag(s, vis) { const W = A.filter(a => vis.includes(a.c)), ran = W.f
   if (to.length) return {pl: null, tag: tags(to, a => movedTo(a, s), false)};
   return {pl: null, tag: ""}; }
 // ---------------- feed: program weeks (newest first), the active week open
+// RENCANA 26: Garmin activities other than runs, matched to the Excel day; Excel stays the reference
+const AK = t => { t = String(t || "").toLowerCase(); return /strength|hiit|cardio|fitness_equipment|pilates/.test(t) ? "str" : /walk|hik/.test(t) ? "walk" : /cycl|bik|ride/.test(t) ? "bike" : /swim/.test(t) ? "swim" : "other"; };
+const AKN = {str: "Kekuatan", walk: "Jalan kaki", bike: "Sepeda", swim: "Renang"};
+const sic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${SICON[k] || SICON.other}</svg>`;
+const actName = x => AKN[AK(x.type)] || (x.name ? esc(x.name) : "Aktivitas");
+// on a strength day of the plan the first strength activity that day is the session; every other activity is "tambahan"
+function dayActs(a, s, pl) { const xs = (a.acts || []).filter(x => x.date === s), m = pl && pl.k === "str" ? xs.find(x => AK(x.type) === "str") || null : null;
+  return {m, ex: xs.filter(x => x !== m)}; }
+const actPill = (x, side) => `<span class="xa ${side}" data-sh="<span class='t1'>${actName(x)}${x.time ? " · " + x.time : ""}</span>${Math.round(x.min)} mnt${x.km ? " · " + f1(x.km) + " km" : ""}${x.hr ? " · HR " + x.hr : ""}<br>di luar rencana Excel · tidak dihitung ke km lari">${sic(AK(x.type))}<b>+</b> <em>${actName(x)} </em>${Math.round(x.min)} mnt${x.km ? `<u> · ${f1(x.km)} km</u>` : ""} <i>tambahan</i></span>`;
+const rpeOf = x => { const v = x && x.g && x.g.rpe; return v == null ? null : v > 10 ? Math.round(v / 10) : v; };   // Garmin keeps RPE × 10
 function ssFeed() { const vis = V().map(a => a.c), today = DATA.today, ta = A.find(x => x.c === "t"), ra = A.find(x => x.c === "r");
   const first = A.flatMap(a => (a.sessions || []).map(x => x.date)).sort()[0] || DATA.ms1, weeks = [];
   const msOf = s => Math.floor((D(s) - D(DATA.ms1)) / 864e5 / 7) + 1, curMs = msOf(today);
   for (let ms = curMs; ms >= Math.max(1, msOf(first)); ms--) { const st = addDays(DATA.ms1, (ms - 1) * 7), days = [];
     for (let i = 6; i >= 0; i--) { const s = addDays(st, i), pT = parsePlan(planRaw(ta, s)), pR = parsePlan(planRaw(ra, s));
-      const run = RUNK((pT || {}).k) || RUNK((pR || {}).k), xT = sessOf(ta, s), xR = sessOf(ra, s);
-      if (!run && !xT && !xR) continue; if (s > today && !run) continue;
-      days.push({s, pT, pR, xT, xR, eT: xT ? parsePlan(planCell(ta, s)) : pT, eR: xR ? parsePlan(planCell(ra, s)) : pR}); }
+      const xT = sessOf(ta, s), xR = sessOf(ra, s), aT = dayActs(ta, s, pT), aR = dayActs(ra, s, pR);   // every Excel day, run or not
+      if (!pT && !pR && !xT && !xR && !aT.ex.length && !aR.ex.length) continue;
+      days.push({s, pT, pR, xT, xR, aT, aR, eT: xT ? parsePlan(planCell(ta, s)) : pT, eR: xR ? parsePlan(planCell(ra, s)) : pR}); }
     if (days.length) weeks.push({ms, st, days}); }
   let i = 0;
   const card = (a, x, pl, side, d) => { if (!vis.includes(a.c)) return `<div class="ss-sc none"></div>`;
+    const ac = side === "L" ? d.aT : d.aR;
+    if (!x && ac.m) return `<div class="ss-sc ${side} xo" style="--i:${i}"><span class="xi">${sic("str")}</span><div class="sp2"><div class="km num">${Math.round(ac.m.min)}<small> mnt</small></div><div class="meta num">${ac.m.hr ? "HR " + ac.m.hr + " · " : ""}Garmin</div></div></div>`;
     if (!x && d.s >= DATA.today) return `<div class="ss-pln ${side}">${pl && pl.km ? pl.km + " km" : ""}</div>`;
+    if (!x && pl && pl.k === "str") return `<div class="ss-sc ghost" style="--i:${i}">${a.acts_ok ? "kekuatan tidak tercatat" : "kekuatan: belum diketahui"}</div>`;
+    if (!x && (!pl || pl.k === "rest" || pl.k === "str")) return `<div class="ss-sc none"></div>`;
     if (!x) { const mv = movedTo(a, d.s); return `<div class="ss-sc ghost${mv ? " mv" : ""}" style="--i:${i}">${mv ? "dipindah ke " + HARIF[D(mv).getDay()] : "tidak lari"}</div>`; }
     const cp = ssComp(a, x, pl);
     return `<div class="ss-sc ${side}" style="--i:${i};--cp:${(cp || 0) / 100}">${ssRing(a.c, cp, 40)}<div class="sp2"><div class="km num">${f1(x.km)}<small> km</small></div>
-      <div class="meta num">${paceS(x.sec / x.km)}/km${x.hr ? ` · ${x.hr} bpm` : ""}${x.dec != null ? (decNA(x, a) ? " · dec " + decNATxt(x, a) : ` · dec ${f1(x.dec)}%`) : ""}</div></div></div>`; };
+      <div class="meta num">${paceS(x.sec / x.km)}/km${x.hr ? ` · ${x.hr} bpm` : ""}${x.dec != null ? (decNA(x, a) ? " · dec " + decNATxt(x, a) : ` · dec ${f1(x.dec)}%`) : ""}${rpeOf(x) != null ? ` · <span class="rpe">RPE ${rpeOf(x)}</span>` : ""}</div></div></div>`; };
   // a planned day counts as run when some run of the week is judged against it (moved runs included)
   const sum = (a, W) => { if (!vis.includes(a.c)) return ""; const pl = W.days.filter(d => d.s < DATA.today && RUNK(((a.c === "t" ? d.pT : d.pR) || {}).k));
     const cov = new Set(W.days.filter(d => a.c === "t" ? d.xT : d.xR).map(d => swapOf(a, d.s))), done = pl.filter(d => cov.has(d.s)), km = W.days.reduce((q, d) => q + ((a.c === "t" ? d.xT : d.xR) || {km: 0}).km, 0);
-    return `<b class="num">${Math.round(km)} km</b><span class="num">${done.length}/${pl.length} sesi</span>`; };
+    const ac = d => a.c === "t" ? d.aT : d.aR, sp = W.days.filter(d => ((a.c === "t" ? d.pT : d.pR) || {}).k === "str" && (d.s < DATA.today || ac(d).m)), ex = W.days.reduce((q, d) => q + ac(d).ex.length, 0);
+    return `<b class="num">${Math.round(km)} km</b><span class="num">lari ${done.length}/${pl.length}</span>${sp.length ? `<span class="num">kekuatan ${sp.filter(d => ac(d).m).length}/${sp.length}</span>` : ""}${ex ? `<span class="num xp">+${ex} tambahan</span>` : ""}`; };
   $("ss-feed").innerHTML = weeks.map(W => { const cur = W.ms === curMs, en = addDays(W.st, 6), ph = (phaseOf(W.ms) || {}).name;
     return `<section class="ss-wg${cur ? " open" : ""}"><button class="ss-wgh" aria-expanded="${cur}"><span class="ws L">${sum(ta, W)}</span>
         <span class="wm"><b>MS${W.ms}${cur ? " · minggu ini" : ph ? " · " + ph : ""}</b><span>${tgl(W.st)} – ${tgl(en)}</span><svg class="cv" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
         <span class="ws R">${sum(ra, W)}</span></button>
-      <div class="ss-wgb"><div>${W.days.map(d => { i++; const fut = d.s >= DATA.today && !d.xT && !d.xR, sw = swapTag(d.s, vis), pl = sw.pl || d.pT || d.pR, k = pl ? pl.k : "easy";
-        return `<div class="ss-fr${d.s === DATA.today ? " today" : ""}${fut ? " plan" : ""}" data-d="${d.s}">${card(ta, d.xT, d.eT, "L", d)}
+      <div class="ss-wgb"><div>${W.days.map(d => { i++; const fut = d.s >= DATA.today && !d.xT && !d.xR && !d.aT.m && !d.aR.m, sw = swapTag(d.s, vis), pl = sw.pl || d.pT || d.pR, k = pl ? pl.k : "easy";
+        const runDay = d.xT || d.xR || RUNK((d.pT || {}).k) || RUNK((d.pR || {}).k), rest = !fut && !runDay && !d.aT.m && !d.aR.m, nodet = !fut && !runDay;
+        const exT = vis.includes("t") ? d.aT.ex : [], exR = vis.includes("r") ? d.aR.ex : [];
+        const xrow = exT.length || exR.length ? `<div class="xrow"><div class="xL">${exT.map(x => actPill(x, "L")).join("")}</div><div></div><div class="xR">${exR.map(x => actPill(x, "R")).join("")}</div></div>` : "";
+        return `<div class="ss-fr${d.s === DATA.today ? " today" : ""}${fut ? " plan" : ""}${rest ? " rest" : ""}${nodet ? " nodet" : ""}" data-d="${d.s}">${card(ta, d.xT, d.eT, "L", d)}
           <div class="sp"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${SICON[k] || SICON.easy}</svg></div><b>${hariF(d.s)}</b><span>${pl ? esc(pl.title) : "di luar jadwal"}</span>${sw.tag}</div>${card(ra, d.xR, d.eR, "R", d)}
-          ${fut ? "" : `<div class="ss-fx ss-det"><div></div></div>`}</div>`; }).join("")}</div></div></section>`; }).join("") || `<p class="muted" style="text-align:center">Belum ada sesi.</p>`;
+          ${xrow}${fut || nodet ? "" : `<div class="ss-fx ss-det"><div></div></div>`}</div>`; }).join("")}</div></div></section>`; }).join("") || `<p class="muted" style="text-align:center">Belum ada sesi.</p>`;
+  const ex = A.filter(a => a.excel), hm2 = v => `${tgl(v.slice(0, 10))} ${v.slice(11, 16)}`;
+  $("ss-xl").innerHTML = (ex.length ? `<b>Rencana dari Excel</b> ${ex.map(a => `${esc(a.excel.file)} (disimpan ${hm2(a.excel.saved)})`).join(" · ")} · dashboard dibuat ${hm2(DATA.generated)}. Excel diubah setelah itu? Jalankan <b>Bangun Ulang.bat</b> (tanpa internet).` : "")
+    + (A.some(a => vis.includes(a.c) && !a.acts_ok) ? `${ex.length ? "<br>" : ""}Aktivitas selain lari belum terunduh dari Garmin (jalankan Update Dashboard.bat), jadi hari kekuatan berstatus “belum diketahui”.` : "");
   $("tab-cnt").textContent = A.filter(a => vis.includes(a.c)).reduce((q, a) => q + (a.sessions || []).filter(x => x.date > addDays(DATA.today, -7)).length, 0) || "";
 }
 let SSOPEN = null;
@@ -2557,7 +2597,7 @@ $("p-sesi").addEventListener("click", e => {
     $("ss-feed").querySelectorAll(".ss-wg.open").forEach(x => { x.classList.remove("open"); x.querySelector(".ss-wgh").setAttribute("aria-expanded", false); });
     ssCloseDay(); ssPark(); if (o) { g.classList.add("open"); wh.setAttribute("aria-expanded", true); ssBoxTo(g, had ? 520 : 60); }
     ssFocus(); setTimeout(ssBoxSize, 560); return; }
-  const fr = e.target.closest(".ss-fr"); if (!fr || fr.classList.contains("plan") || e.target.closest(".ss-det")) return;
+  const fr = e.target.closest(".ss-fr"); if (!fr || fr.classList.contains("plan") || fr.classList.contains("nodet") || e.target.closest(".ss-det")) return;
   const host = fr.querySelector(".ss-det"), s = fr.dataset.d, was = SSOPEN && SSOPEN !== host && SSOPEN.classList.contains("open");
   if (SSOPEN === host && host.classList.contains("open")) { ssCloseDay(); ssFocus(); return; }
   ssCloseDay(); host.firstElementChild.innerHTML = ssDetail(s); SSOPEN = host; fr.classList.add("on"); ssFocus();
@@ -2591,7 +2631,7 @@ document.addEventListener("click", e => { const ix = e.target.closest(".ss-ix");
   const who = e.target.closest("#ssx-who [data-c]"); if (who) { SSX.c = who.dataset.c; return ssxRender(); }
   const wk = e.target.closest(".ssx-wk > button"); if (wk) { const w = wk.parentElement, o = !w.classList.contains("open"); w.classList.toggle("open", o); wk.setAttribute("aria-expanded", o); requestAnimationFrame(() => ssxS.size()); } });
 addEventListener("keydown", e => { if (SSX && e.key === "Escape") ssxClose(); });
-$("p-sesi").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".ss-fr:not(.plan)") && !e.target.closest(".ss-det")) { e.preventDefault(); e.target.closest(".ss-fr").click(); } });
+$("p-sesi").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".ss-fr:not(.plan):not(.nodet)") && !e.target.closest(".ss-det")) { e.preventDefault(); e.target.closest(".ss-fr").click(); } });
 
 // ---------------- Arah: 8 weeks, one picture per question, numbers in the runner's colour, every arrow explained
 // zone-2 pace reads the watch's laps when the FIT file is there (as in Garmin Connect's Laps tab), else our per-km cuts

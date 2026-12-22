@@ -49,10 +49,14 @@ def demo_program():
     for ms in range(7, 52):
         km = round(min(56, 26 + ms * .65) * (.7 if ms in down else 1))
         lr = None if ms in event else round(min(24, km * .5))
+        e = round(km * .2)
+        days = ["Istirahat", "Lari santai %d km\nDetak jantung 133 - 150" % e, "Latihan kekuatan: kaki", "Lari santai %d km\nDetak jantung 133 - 150" % e,
+                "Latihan kekuatan: perut + pinggul", "LONG RUN %d km\nDetak jantung 133 - 150" % lr if lr else "Lari santai %d km" % e,
+                "Lari pemulihan %d km\nDetak jantung di bawah 133" % max(3, round(km - (lr or 0) - km * .4))]
         weeks.append({"ms": ms, "start": (MS1 + dt.timedelta(weeks=ms - 1)).isoformat(),
                       "phase": next(n for n, a, b in phases if a <= ms <= b),
                       "km": float(km), "lr": float(lr) if lr else None,
-                      "down": ms in down, "event": ms in event, "note": ""})
+                      "down": ms in down, "event": ms in event, "note": "", "days": days})
     return {
         "name": "Demo", "ms1": MS1.isoformat(), "race_date": "2027-06-13", "total_weeks": 51, "weeks": weeks,
         "events": [{"ms": 20, "date": "2026-11-07", "event": "LOMBA 10K"},
@@ -70,7 +74,7 @@ class Athlete:
         p = PROFILES[key]
         self.p, self.today = p, today
         rnd = random.Random(p["seed"])
-        self.runs, self.streams, self.well, self.fits = [], {}, {}, {}
+        self.runs, self.streams, self.well, self.fits, self.others = [], {}, {}, {}, []
         day, aid = START, p["seed"] * 10 ** 8
         while day <= today:
             ms = (day - MS1).days // 7 + 1
@@ -88,6 +92,7 @@ class Athlete:
                     aid += 1
                     self._add_run(aid, moved or day, dist, pace, rnd, race=day == dt.date(2026, 10, 11),
                                   tempo=day.weekday() == 1 and dist >= 6, strides=day.weekday() == 1 and dist < 6)
+            self._add_other(day, rnd, p["seed"] * 10 ** 8 + 50000 + len(self.others))
             self._add_day(day, rnd, prog)
             day += dt.timedelta(days=1)
 
@@ -144,6 +149,27 @@ class Athlete:
                  "avgVerticalOscillation": 8.9, "avgVerticalRatio": 9.3} if self.p["hr"] < 145 else {"lactateThresholdBpm": 166.0, "waterEstimated": round(km * 95)}
         self.runs[-1].update(extra)
 
+    def _add_other(self, day, rnd, aid):
+        """Strength on Wednesday / Friday (sometimes skipped), now and then a walk or a ride (not in the plan)."""
+        if day >= self.today or day < MS1:
+            return
+        r = random.Random(aid * 7 + day.toordinal())
+        kind = None
+        if day.weekday() in (2, 4) and r.random() < .8:
+            kind = ("strength_training", "Kekuatan", r.randint(22, 38), None)
+        elif day.weekday() in (0, 6) and r.random() < .18:
+            kind = ("walking", "Jalan kaki", r.randint(30, 55), round(r.uniform(2.5, 4.5), 2))
+        elif day.weekday() == 0 and r.random() < .12:
+            kind = ("cycling", "Sepeda", r.randint(30, 60), round(r.uniform(10, 20), 2))
+        if not kind:
+            return
+        t, name, mins, km = kind
+        start = dt.datetime.combine(day, dt.time(17, r.randint(0, 50)))
+        self.others.append({"activityId": aid, "activityName": name, "activityType": {"typeKey": t, "parentTypeId": 4},
+                            "startTimeLocal": start.strftime("%Y-%m-%d %H:%M:%S"), "duration": mins * 60.0,
+                            "distance": km * 1000 if km else None, "averageHR": r.randint(98, 118), "maxHR": r.randint(125, 145),
+                            "calories": mins * 6})
+
     def _add_day(self, day, rnd, prog):
         p = self.p
         sl = max(3.8, rnd.gauss(p["sleep"] + .3 * prog, .55))
@@ -167,7 +193,8 @@ class Athlete:
 
     def respond(self, path, q):
         if path.startswith("/activitylist-service/activities/search/activities"):
-            rs = [r for r in self.runs if q.get("startDate", "0") <= r["startTimeLocal"][:10] <= q.get("endDate", "9")]
+            pool = self.runs if q.get("activityType") == "running" else self.runs + self.others
+            rs = [r for r in pool if q.get("startDate", "0") <= r["startTimeLocal"][:10] <= q.get("endDate", "9")]
             rs = sorted(rs, key=lambda r: r["startTimeLocal"], reverse=True)
             s, n = int(q.get("start", 0)), int(q.get("limit", 20))
             return rs[s:s + n]
@@ -178,6 +205,10 @@ class Athlete:
         m = re.match(r"/activity-service/activity/(\d+)/details$", path)
         if m:
             return self.streams.get(int(m.group(1)))
+        m = re.match(r"/activity-service/activity/(\d+)$", path)
+        if m and int(m.group(1)) in self.streams:      # the run's summary: RPE / feel entered on the watch (not always)
+            i = int(m.group(1))
+            return {"activityId": i, "summaryDTO": {"directWorkoutRpe": 20 + i % 6 * 10, "directWorkoutFeel": 50 + i % 3 * 25} if i % 4 else {}}
         if path == "/sleep-service/sleep/dailySleepSummariesByDate":
             return [{"calendarDate": k, "sleepTimeSeconds": v["sleep"], "deepSleepSeconds": v["sleep"] // 5,
                      "sleepScores": {"overall": {"value": v["score"]}}} for k, v in self.days(q["startDate"], q["endDate"])]

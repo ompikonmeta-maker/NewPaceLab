@@ -76,9 +76,9 @@ def cmd_check(cfg, athletes):
         print(report(Path(cfg["data_dir"]) / a["id"], a["name"]))
 
 
-def cmd_inspect(cfg, athletes, base=BASE):
+def cmd_inspect(cfg, athletes, base=BASE, today=None):
     from pacelab import sync as S
-    end = dt.date.today()
+    end = today or dt.date.today()
     a, b = (end - dt.timedelta(days=2)).isoformat(), end.isoformat()
     calls = [("sleep", S.SLEEP, {"startDate": a, "endDate": b}), ("hrv", S.HRV % (a, b), None),
              ("bodybattery", S.BB, {"startDate": a, "endDate": b}), ("daily", S.DAILY, {"startDate": a, "endDate": b}),
@@ -106,6 +106,20 @@ def cmd_inspect(cfg, athletes, base=BASE):
             print("  lari: daftar aktivitas 404")
         elif not last:
             print("  lari: tidak ada lari dalam 30 hari terakhir")
+        # RENCANA 26: may a personal key list activities other than runs? (type names and counts only)
+        try:
+            alls = c.get(S.ACT_LIST, {"start": 0, "limit": 100, "startDate": (end - dt.timedelta(days=60)).isoformat(), "endDate": b})
+        except (ApiError, AuthError) as e:
+            alls = None
+            print("  aktivitas lain: daftar gagal (%s)" % e)
+        if alls is None:
+            print("  aktivitas lain: 404 (hanya lari yang bisa diunduh)")
+        else:
+            kinds = {}
+            for x in alls:
+                k = S.pick(x, "activityType.typeKey") or "?"
+                kinds[k] = kinds.get(k, 0) + 1
+            print("  aktivitas lain (60 hari): %s" % (", ".join("%s %d" % kv for kv in sorted(kinds.items())) or "tidak ada"))
         run_calls = []
         if last and last[0].get("activityId"):
             rid = last[0]["activityId"]

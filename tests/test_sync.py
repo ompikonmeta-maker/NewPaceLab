@@ -53,6 +53,22 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(r2["new_runs"], 0)
         self.assertLess(r2["requests"], 15)
 
+    def test_other_activities_and_rpe(self):
+        """RENCANA 26: activities other than runs are kept in acts.json; RPE from each run's summary, asked once."""
+        out = self.tmp / "TAOFIK_ACTS"
+        sy = Syncer(Client("TAOFIK", "demo-taofik", base=self.base, cache_dir=str(self.tmp / "tok_a"), delay=0), out, log=lambda *a: None)
+        sy.run(dt.date(2026, 9, 1), TODAY)
+        acts = json.loads((out / "acts.json").read_text())
+        self.assertTrue(acts and all("run" not in (a["type"] or "") for a in acts))
+        self.assertIn("strength_training", {a["type"] for a in acts})
+        self.assertTrue(all(a["min"] > 0 for a in acts))
+        runs = json.loads((out / "runs.json").read_text())
+        self.assertTrue(all(r.get("sum") == 1 for r in runs))
+        self.assertTrue(any("rpe" in r["g"] for r in runs) and any("rpe" not in r["g"] for r in runs))
+        self.assertTrue(json.loads((out / "state.json").read_text())["acts_ok"])
+        r2 = Syncer(Client("TAOFIK", "demo-taofik", base=self.base, cache_dir=str(self.tmp / "tok_a"), delay=0), out, log=lambda *a: None).run(dt.date(2026, 9, 1), TODAY)
+        self.assertLess(r2["requests"], 15)          # summaries are not asked again
+
     def test_fit_gives_laps_and_fills_old_runs(self):
         out = self.tmp / "REZA"
         Syncer(self.client(), out, log=lambda *a: None).run(TODAY - dt.timedelta(days=150), TODAY)
@@ -123,10 +139,10 @@ class SyncTest(unittest.TestCase):
         cfg.update(keys_dir=str(keys), data_dir=str(self.tmp / "data_i"))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            cli.cmd_inspect(cfg, [a for a in cfg["athletes"] if a["id"] == "REZA"], base=self.base)
+            cli.cmd_inspect(cfg, [a for a in cfg["athletes"] if a["id"] == "REZA"], base=self.base, today=TODAY)
         out = buf.getvalue()
         for n in ("lari: daftar aktivitas", "lari: data per detik", "lari: file FIT: BOLEH", "lari: ringkasan",
-                  "lari: splits", "lari: typedsplits", "lari: split_summaries"):
+                  "lari: splits", "lari: typedsplits", "lari: split_summaries", "aktivitas lain (60 hari): ", "strength_training"):
             self.assertIn(n, out)
         self.assertNotIn("demo-reza", out)
 

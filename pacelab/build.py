@@ -123,7 +123,24 @@ def athlete_data(a, data_dir, today, ps_weeks=0):
         "sync": _read(folder / "state.json", {}).get("last_sync"),
         "run_days": _run_days(in_program),
         "sessions": sessions,
+        # RENCANA 26: every other activity (strength, walking, cycling...) for the session tab; the plan stays Excel's
+        "acts": [{"date": x["date"], "time": (x.get("start") or "")[11:16], "type": x.get("type"), "name": x.get("name"),
+                  "min": x.get("min"), "km": x.get("km"), "hr": x.get("hr")}
+                 for x in _read(folder / "acts.json", []) if x.get("date", "") >= prog["ms1"]],
+        "acts_ok": _read(folder / "state.json", {}).get("acts_ok"),
+        "excel": _excel_info(a["program"]),
     }
+
+
+def _excel_info(src):
+    """Which workbook the plan came from and when it was last saved (shown under the session tab)."""
+    if isinstance(src, dict) or not src:
+        return None
+    p = Path(src)
+    try:
+        return {"file": p.name, "saved": dt.datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="minutes")}
+    except OSError:
+        return None
 
 
 def _lr_today(prog, today, latest, well, lights):
@@ -255,5 +272,5 @@ def _slim(x, color, ovr=None):
         # full program for the track and the weekly schedule overlay
         "plan": [{k: w.get(k) for k in ("ms", "start", "phase", "km", "lr", "down", "event", "notes", "days")}
                  for w in prog["weeks"]],
-        "run_days": x["run_days"], "sessions": x["sessions"],
+        "run_days": x["run_days"], "sessions": x["sessions"], "acts": x["acts"], "acts_ok": x["acts_ok"], "excel": x["excel"],
     }

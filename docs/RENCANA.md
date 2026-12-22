@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 26. Tab Sesi mencatat semua aktivitas, Excel tetap acuan — mockup siap, menunggu pilihan + "gas" (22 Des)
+## 26. Tab Sesi mencatat semua aktivitas, Excel tetap acuan — **S1 sudah dibuat** (22 Des); perlu cek data asli
 
 Cek 22 Des: Excel dibaca saat build (Update Dashboard.bat / `pacelab.py build`), bukan oleh dashboard.html; sync hanya
 mengunduh aktivitas lari; tab Sesi hanya menampilkan hari lari. Mockup:

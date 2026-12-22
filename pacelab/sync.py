@@ -1,6 +1,7 @@
 """Incremental download of one athlete's runs and wellness into data/<ID>/.
 
-  runs.json        normalized run summaries
+  runs.json        normalized run summaries (rpe / feel from the run's summary, asked once per run)
+  acts.json        every other activity (strength, walking, cycling, ...): summary only, no per-second data
   streams/<id>.json   {"t","d","hr","cad","el","v"} per run (from activity details, else from the FIT file)
   laps/<id>.json      {"laps": [...], "session": {...}} as recorded on the watch (from the FIT file)
   wellness.json    {"YYYY-MM-DD": {"sleep_s","sleep_score","hrv","hrv_status","bb","rhr","weight"}}
@@ -159,6 +160,34 @@ def norm_run(a):
     }
 
 
+def is_run(a):
+    """Running of any kind (road, treadmill, trail, track, indoor, virtual): Garmin type keys all contain "run";
+    parentTypeId 1 is running as well."""
+    return "run" in str(pick(a, "activityType.typeKey") or "").lower() or pick(a, "activityType.parentTypeId") == 1
+
+
+def norm_act(a):
+    """A non-running activity: when, what, how long, heart rate (docs: the session tab records every activity)."""
+    dist = pick(a, "distance")
+    return {
+        "id": a.get("activityId"),
+        "date": str(pick(a, "startTimeLocal") or "")[:10],
+        "start": pick(a, "startTimeLocal"),
+        "type": pick(a, "activityType.typeKey"),
+        "name": a.get("activityName"),
+        "min": round((pick(a, "duration", "movingDuration", "elapsedDuration") or 0) / 60, 1),
+        "km": round(dist / 1000.0, 2) if dist else None,
+        "hr": pick(a, "averageHR"), "hr_max": pick(a, "maxHR"), "kcal": pick(a, "calories"),
+    }
+
+
+def norm_summary(s):
+    """The run's own summary page: how hard it felt, as entered on the watch after the run (0-100 in Garmin,
+    RPE 10 per step; feel 0 / 25 / 50 / 75 / 100). None when not entered."""
+    d = (s or {}).get("summaryDTO") or {}
+    return {k: d.get(f) for k, f in (("rpe", "directWorkoutRpe"), ("feel", "directWorkoutFeel")) if d.get(f) is not None}
+
+
 def norm_stream(details):
     """activity details -> {"t": seconds, "d": metres, "hr": bpm} or None."""
     desc = details.get("metricDescriptors") or []
@@ -263,6 +292,7 @@ class Syncer:
         self.log = log
         self.state = _read(self.dir / "state.json", {})
         self.runs = {r["id"]: r for r in _read(self.dir / "runs.json", [])}
+        self.acts = {r["id"]: r for r in _read(self.dir / "acts.json", [])}
         self.well = _read(self.dir / "wellness.json", {})
         self.unavailable = []
         self.no_stream = set(self.state.get("no_stream", []))
@@ -274,6 +304,7 @@ class Syncer:
 
     def run(self, since, until):
         new_runs = self.sync_runs(since, until)
+        self.sync_acts(since, until)
         days = self.sync_wellness(since, until)
         self.state["last_sync"] = dt.datetime.now().isoformat(timespec="seconds")
         _write(self.dir / "state.json", self.state)
@@ -302,6 +333,7 @@ class Syncer:
                         self.log("    %d lari diunduh..." % new)
                 if (self.fit_refetch or not (self.dir / "laps" / ("%s.json" % r["id"])).is_file()) and r["id"] not in self.no_fit:
                     self._fit(r)
+                self._summary(r, self.runs.get(r["id"]))
                 self.runs[r["id"]] = r
             _write(self.dir / "runs.json", sorted(self.runs.values(), key=lambda x: x["start"] or x["date"]))
             if len(items) < page:
@@ -309,6 +341,46 @@ class Syncer:
                 self.state["stream_v"] = STREAM_V
                 self.state["fit_v"] = FIT_V
                 return new
+            start += page
+
+    def _summary(self, r, old):
+        """RPE / feel from the run's summary, asked once per run (kept from the earlier sync after that)."""
+        if old and "sum" in old:
+            r["sum"] = old["sum"]
+            r["g"].update({k: old["g"][k] for k in ("rpe", "feel") if k in (old.get("g") or {})})
+            return
+        try:
+            got = norm_summary(self.c.get(ACT_SUMMARY % r["id"]))
+        except ApiError:
+            return                      # a passing failure: asked again on the next sync
+        r["g"].update(got)
+        r["sum"] = 1
+
+    # -------------------------------------------------------------- other activities
+    def sync_acts(self, since, until):
+        """Every activity that is not a run, for the session tab (the plan still comes from Excel)."""
+        start, page, seen = 0, 50, 0
+        while True:
+            try:
+                items = self.c.get(ACT_LIST, {"start": start, "limit": page, "startDate": since.isoformat(), "endDate": until.isoformat()})
+            except ApiError:
+                items = None
+            if items is None:
+                self.unavailable.append("aktivitas lain")
+                self.state["acts_ok"] = False
+                return seen
+            for a in items:
+                if is_run(a):
+                    continue
+                r = norm_act(a)
+                if r["id"] is None or not r["date"]:
+                    continue
+                self.acts[r["id"]] = r
+                seen += 1
+            if len(items) < page:
+                _write(self.dir / "acts.json", sorted(self.acts.values(), key=lambda x: x["start"] or x["date"]))
+                self.state["acts_ok"] = True
+                return seen
             start += page
 
     def _stream(self, r):

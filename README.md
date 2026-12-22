@@ -5,6 +5,17 @@ Dashboard marathon Taofik & Reza: satu file HTML offline dari data Garmin Person
 ## Pakai
 
 Paling mudah: klik dua kali **`Update Dashboard.bat`**. Data ditarik, dashboard dibuat, lalu terbuka di browser.
+Baru mengubah file Excel saja? Simpan Excel, lalu klik dua kali **`Bangun Ulang.bat`**: dashboard dibuat ulang dari data
+yang sudah ada (tanpa internet, tanpa key). Dashboard tidak membaca Excel sendiri; isinya diambil saat dibuat.
+
+**Tab Sesi mencatat semua aktivitas** (RENCANA 26). Excel tetap acuan: setiap hari dari Excel tampil, termasuk latihan
+kekuatan dan istirahat. Aktivitas kekuatan dari Garmin (strength / HIIT / cardio) dicocokkan ke hari kekuatan di Excel;
+tidak ada = "kekuatan tidak tercatat". Aktivitas lain (jalan kaki, sepeda, renang, kekuatan di hari lain) tampil sebagai pil
+kuning **tambahan** di harinya dan tidak dihitung ke km lari. Kepala minggu: km · lari x/y · kekuatan x/y (dokumen §10) ·
++tambahan. Kartu lari menampilkan RPE yang diisi di jam (Garmin `directWorkoutRpe`, dibaca sekali per lari). Di bawah daftar:
+file Excel yang dipakai dan jam simpannya. Sync mengunduh aktivitas selain lari ke `data/<ID>/acts.json` (ringkasan saja,
+tanpa data per detik); `pacelab.py inspect` melaporkan jenis aktivitas yang terbaca. Kalau Garmin menolak, hari kekuatan
+berstatus "belum diketahui". "Simpan untuk Claude" ikut menulis aktivitas lain hari itu dan RPE.
 
 **Analisa satu hari di Claude chat**
 - Cepat: di tab Sesi buka harinya → **Simpan untuk Claude** → file `.md` (kedua pelari / satu pelari) atau salin teks.
