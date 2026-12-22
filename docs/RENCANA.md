@@ -34,6 +34,19 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
+## 26. Tab Sesi mencatat semua aktivitas, Excel tetap acuan — mockup siap, menunggu pilihan + "gas" (22 Des)
+
+Cek 22 Des: Excel dibaca saat build (Update Dashboard.bat / `pacelab.py build`), bukan oleh dashboard.html; sync hanya
+mengunduh aktivitas lari; tab Sesi hanya menampilkan hari lari. Mockup:
+[`docs/mockup/sesi-semua-aktivitas.html`](mockup/sesi-semua-aktivitas.html). S1 semua hari Excel (kekuatan dan istirahat
+ikut; kekuatan dicocokkan ke aktivitas Garmin, tidak ada = "tidak tercatat"), aktivitas di luar Excel = pil "tambahan" di
+harinya (tidak dihitung ke km lari); kepala minggu km · lari x/y · kekuatan x/y (§10: 2× seminggu) · +tambahan; RPE dari jam
+di kartu lari; kaki halaman "Rencana dari Excel dibaca …" + file baru `Bangun Ulang.bat`. S2 sama, tambahan dikumpulkan
+per minggu. Perlu dicek dulu: key pribadi boleh mengunduh aktivitas selain lari (probe lewat `inspect`).
+Rencana Google Apps Script (22 Des): **dibatalkan** omPik.
+
+## 25b. Kartu bagian Arah tidak melayang saat hover — dicatat, dikerjakan nanti (omPik 22 Des)
+
 ## 25. Bug lampu 16 Nov + kartu tidak melayang (16 Nov) — **sudah dibuat**
 
 1. Alasan Kuning menyebut "HRV Seimbang" padahal penyebabnya HRV semalam di bawah normal → sekarang "HRV semalam 39 (normal ≥41)";
