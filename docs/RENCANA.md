@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — animasi kasar + plasma jadi, menunggu persetujuan (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — kurang menggambarkan tool; tiga opsi baru, menunggu pilihan (23 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -67,7 +67,11 @@ karena Monas ada di belakang garis start. Adegan 6 gerak lambat 0,45×. Pelari d
 Belum ada: napas, berkas cahaya di sela pohon (adegan 7), pita finish, penonton, nama + estimasi, sumber peta di layar. Bangku stadion
 masih pola acak. Di bagian rute yang dilewati dua kali, biru dan oranye bertumpuk jadi ungu.
 Uji mutu penuh 1280×720: 69 detik (adegan 3) dan 45 detik (adegan 6) per gambar → 1.152 gambar ±14–22 jam di mesin sesi ini.
-Menunggu: plasma, kamera, dan tempo disetujui → render penuh → pasang di dashboard.
+omPik 23 Des: "agak kurang menggambarkan tool nya ya". Mockup opsi: [`film-tool.html`](mockup/film-tool.html). **A** linimasa dashboard
+menjadi jalan (satu pasang menara = satu minggu, rangka = target Excel, isi = km Garmin, papan jalan = lampu harian, sesi = duel),
+±35 dtk · **B** film Jakarta + angka ditempel · **C (saran)** A dulu, gerbang 42K membuka ke Jakarta, berakhir di halaman utama, ±45 dtk.
+Bagian linimasa diusulkan digambar langsung di browser (WebGL) supaya angka ikut data terbaru; Jakarta tetap video.
+Gambar kunci: `tools/film/dunia.py` (data demo). Render penuh ditunda. Menunggu: pilihan A/B/C.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
