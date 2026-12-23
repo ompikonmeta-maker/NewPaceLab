@@ -39,12 +39,15 @@ FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diun
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
 reflection, caustics, rim light, volumetric fog, bloom, ACES). 9 adegan, 48 detik; warna mengikuti jam lomba (04.00 gelap sampai
-pagi), hanya biru Taofik dan oranye Reza yang jenuh. Rute dijiplak dari peta resmi Marathon **2027** di jakim.id/race (dibuka
-23 Des): Monas – Medan Merdeka Selatan (putar balik km 2) – Thamrin – Bundaran HI – Imam Bonjol – Rasuna Said – Mampang (putar
-balik ±km 12,5) – kembali – Sudirman km 20 – Prof. Dr. Satrio (putar balik km 24) – Sudirman – Prapanca (putar balik ±km 32,5) –
-Sisingamangaraja (putar balik km 37) – Sudirman – GBK km 42. COT 7 jam; jam start 2027 belum diumumkan (2026: 04.00).
-Menunggu: (1) rute 2027 (saran) atau 2026, dan tautan video acuan gaya (tidak ikut terkirim), (2) dirender jadi video (saran)
-atau 3D langsung di browser, (3) seberapa mirip gedungnya. Setelah itu: tiga gambar
+pagi), hanya biru Taofik dan oranye Reza yang jenuh. Rute = GPX kiriman omPik
+([`docs/rute/marathon-btn-jakim-2026.gpx`](rute/marathon-btn-jakim-2026.gpx), 1.514 titik, tanpa ketinggian; terukur 42,82 km, jadi km
+di film diskalakan ke 42,195). Dicocokkan dengan peta resmi Marathon 2027 di jakim.id/race (dibuka 23 Des): jalannya sama, selisih
+tengah 18 m, terbesar 95 m. Urutan: Monas – Medan Merdeka Selatan – Thamrin – Bundaran HI – Imam Bonjol – Rasuna Said – Mampang
+(putar balik) – kembali – Sudirman – Prof. Dr. Satrio (putar balik) – Sudirman – Prapanca (putar balik) – Sisingamangaraja (putar
+balik) – Sudirman – GBK. Dengan start 04.00 dan finish 5 jam, matahari terbit di km 17 (lari ke utara, matahari dari timur laut);
+adegan 7 dipindah ke km 33 sesudah putar balik karena di situ lari menghadap matahari. Jam start 2027 belum diumumkan.
+Menunggu: (1) dirender jadi video (saran) atau 3D langsung di browser, (2) gedung dari denah OpenStreetMap (saran, perlu izin
+akses) atau blok karangan. Setelah itu: tiga gambar
 uji (adegan 1, 3, 6) dulu, baru animasi.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
