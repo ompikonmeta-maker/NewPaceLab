@@ -61,7 +61,7 @@ def s1(s):
 def s8(s):
     s.view_settings.exposure=.78; c,R,near,pr,ds,rt,mo,g=mapbase(s); B=bins(g,c,near,pr,6); K=comets(R,1.); d0=1/14500; fogify(d0,9e4,hexc('#d8cfbf')[:3],po=4.,skip=SKIP); fk=fogknob(d0); FX.update(st=.5,th=1.35,size=.010,vig=.20,grain=.006); D=np.r_[0,np.cumsum(np.linalg.norm(np.diff(R,axis=0),axis=1))]; at=lambda q:np.array([np.interp(q*D[-1],D,R[:,i]) for i in(0,1)])
     def up(t):
-        h=(36.9+4.9*ez(t,-.6,5.4))/42.195; K(h); u=ez(t,.3,5.); p=at(h); T=lp((*p,20),(150,150,0),u**1.6); shot(orbit(T,math.exp(math.log(620)*(1-u)+math.log(10500)*u),20+26*u,205+2*u),T,34); fk(d0*(1-.42*u))
+        h=(36.9+4.9*ez(t,-.6,5.4))/42.195; K(h); u=ez(t,.0,5.2); p=at(37.3/42.195); T=lp((*p,20),(150,150,0),u**1.25); shot(orbit(T,math.exp(math.log(900)*(1-u)+math.log(10500)*u),20+26*u,205+2*u),T,34); fk(d0*(1-.42*u))
     return up
 def s2(s):
     s.view_settings.exposure=1.05; town(0.,1500,facade(1.,lit=.30,e=2.4),skip=lambda x,y,H,r:(np.hypot(x+21,y+430)<60)|((np.abs(x)<26)&(np.abs(y)<400))); road(1.,pud=(0,1.,3.5,3.)); stone=mat('mst',Base__Color='#e9e2d2',Roughness=.5); gold=mat('mgo',Base__Color='#d9a24a',Emission__Color=(1,.62,.22,1),Emission__Strength=3.2); monas(-21,-430,1.,stone,gold)

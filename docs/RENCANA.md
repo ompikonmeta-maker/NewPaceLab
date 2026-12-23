@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — sampel pelari stickman jadi, menunggu persetujuan (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — animasi kasar + plasma jadi, menunggu persetujuan (23 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -58,7 +58,15 @@ omPik 23 Des: tokoh tidak perlu realistis, pakai stickman dari tool dengan lari 
 dashboard (`tools/film/stick.py`): [klip gerak](mockup/film-rute/gerak-lari.mp4) · [8 fase](mockup/film-rute/stickman-gerak.jpg) ·
 [adegan 3](mockup/film-rute/stickman-3.jpg) · [adegan 6](mockup/film-rute/stickman-6.jpg). Gambar pelari realistis (`adegan-3`, `adegan-6`)
 diganti arah ini. **[keputusan dashboard]** satu putaran 1,73 m dalam 0,71 detik (±6:50/km, 169 langkah/menit), tumpuan 31%.
-Menunggu: stickman disetujui → animasi kasar semua adegan → render penuh → pasang di dashboard.
+omPik 23 Des: "tambahkan plasma cahaya yang mengekor di belakang stickman ketika lari / gas animasi kasar". **Sudah dibuat:**
+[animasi kasar](mockup/film-rute/animasi-kasar.mp4), 9 adegan, 45,4 detik (larutan antar-adegan memotong 2,6 detik), 24 fps, gambar kecil
+(640×360, peta 512×288, dibesarkan ke 960×540). Skrip: `film.py`, `plasma.py`, `rakit.py`.
+**[keputusan dashboard]** plasma = jejak asli tiap sendi, 1,9–3,2 m terakhir (Kuningan 15 m supaya terlihat dari drone); saat berdiri di
+Monas tidak ada plasma; di peta plasma menjadi garis biru/oranye di sepanjang rute. Adegan 2 dilihat dari depan, bukan dari belakang,
+karena Monas ada di belakang garis start. Adegan 6 gerak lambat 0,45×. Pelari di Bundaran HI berjarak ±2 m supaya keduanya terlihat.
+Belum ada: napas, berkas cahaya di sela pohon (adegan 7), pita finish, penonton, nama + estimasi, sumber peta di layar. Bangku stadion
+masih pola acak. Di bagian rute yang dilewati dua kali, biru dan oranye bertumpuk jadi ungu.
+Menunggu: plasma, kamera, dan tempo disetujui → render penuh → pasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

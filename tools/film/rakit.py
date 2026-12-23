@@ -18,7 +18,7 @@ def fr(n,i):
     im=Image.open(f'{D}/{n}_{i:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS); t=i/24; a=min(1,max(0,(t-.35)/.5))*min(1,max(0,((4.1 if n==9 else DUR[n])-t)/.4)); L=LL[n]
     if a>0: q=L.copy(); q.putalpha(L.getchannel('A').point(lambda v:int(v*a))); im.paste(q,(0,0),q)
     return np.asarray(im,'f4')
-p=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(24//st),'-i','-','-c:v','libx264','-crf','23','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart',O],stdin=subprocess.PIPE); tot=0; ks=sorted(DUR); ks=[k for k in ks if os.path.exists(f'{D}/{k}_{(DUR[k]*24-st):04d}.png')]
+p=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(24//st),'-i','-','-c:v','libx264','-crf','27','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart',O],stdin=subprocess.PIPE); tot=0; ks=sorted(DUR); ks=[k for k in ks if os.path.exists(f'{D}/{k}_{(DUR[k]*24-st):04d}.png')]
 for j,n in enumerate(ks):
     a=int(MIX.get(n,0)*24)//st*st if j else 0; nx=ks[j+1] if j+1<len(ks) else None; b=int(MIX.get(nx,0)*24)//st*st if nx else 0; N=DUR[n]*24
     for i in range(a,N,st):
