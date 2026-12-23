@@ -66,6 +66,7 @@ Monas tidak ada plasma; di peta plasma menjadi garis biru/oranye di sepanjang ru
 karena Monas ada di belakang garis start. Adegan 6 gerak lambat 0,45×. Pelari di Bundaran HI berjarak ±2 m supaya keduanya terlihat.
 Belum ada: napas, berkas cahaya di sela pohon (adegan 7), pita finish, penonton, nama + estimasi, sumber peta di layar. Bangku stadion
 masih pola acak. Di bagian rute yang dilewati dua kali, biru dan oranye bertumpuk jadi ungu.
+Uji mutu penuh 1280×720: 69 detik (adegan 3) dan 45 detik (adegan 6) per gambar → 1.152 gambar ±14–22 jam di mesin sesi ini.
 Menunggu: plasma, kamera, dan tempo disetujui → render penuh → pasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
