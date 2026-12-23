@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — tiga gambar uji jadi, menunggu persetujuan tampilan (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — sampel pelari stickman jadi, menunggu persetujuan (23 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -54,7 +54,11 @@ km 17,5 karena di situ sisi timur rendah, jadi matahari terbit terlihat dari jal
 **[keputusan dashboard]** karangan: jendela, pohon, lampu, wajah pelari (model umum MakeHuman CC0), nomor dada 42.
 Wajib dicantumkan di film/Tentang: © OpenStreetMap contributors, Overture Maps Foundation.
 Uji kecepatan di mesin sesi ini (4 inti, tanpa kartu grafis): 41–63 detik per gambar 1280×720, jadi 1.150 gambar (48 detik, 24 fps) ±17 jam.
-Menunggu: tampilan tiga gambar disetujui → animasi kasar semua adegan → render penuh → pasang di dashboard.
+omPik 23 Des: tokoh tidak perlu realistis, pakai stickman dari tool dengan lari yang natural. **Sampel sudah dibuat** dari ikon pelari
+dashboard (`tools/film/stick.py`): [klip gerak](mockup/film-rute/gerak-lari.mp4) · [8 fase](mockup/film-rute/stickman-gerak.jpg) ·
+[adegan 3](mockup/film-rute/stickman-3.jpg) · [adegan 6](mockup/film-rute/stickman-6.jpg). Gambar pelari realistis (`adegan-3`, `adegan-6`)
+diganti arah ini. **[keputusan dashboard]** satu putaran 1,73 m dalam 0,71 detik (±6:50/km, 169 langkah/menit), tumpuan 31%.
+Menunggu: stickman disetujui → animasi kasar semua adegan → render penuh → pasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
