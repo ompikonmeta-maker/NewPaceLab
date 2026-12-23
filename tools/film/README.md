@@ -34,3 +34,14 @@ python tools/film/linimasa/jakarta.py FRAMEDIR K        # potongan adegan 2, 3, 
 python tools/film/linimasa/rakit.py K film-c.html       # satu file HTML
 node tools/film/linimasa/rekam.js film-c.html 1280 720 rek 0 1440
 ```
+
+## Gaya anime: `gaya/` (gambar contoh, belum bergerak)
+
+Mesin WebGL kedua dengan langit lukis dan cel shading; memakai data dan jalan dari `linimasa/film.js`. Di dalam satu folder kerja:
+
+```
+python awan.py                                                  # awan.png, langit panorama (±85 dtk)
+python orang.py lari '[["t0",0.02,3,0],["r0",0.55,14,1]]'       # dua pelari (butuh bpy lewat stick.py)
+python kota.py 33 1700 kota_33 KERJA                            # gedung asli di sekitar km 33; juga 17.5
+node still.js film-c.html 1600 900 2 siang lampu sesi tokoh stick kota kotasenja
+```
