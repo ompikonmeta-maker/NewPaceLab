@@ -34,7 +34,18 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 27. Film intro alternatif 3D "dari fajar sampai finish" — mockup siap, menunggu "gas" (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — rencana + storyboard, menunggu keputusan omPik (23 Des)
+
+Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
+2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
+reflection, caustics, rim light, volumetric fog, bloom, ACES). 9 adegan, 48 detik; warna mengikuti jam lomba (04.00 gelap sampai
+pagi), hanya biru Taofik dan oranye Reza yang jenuh. Rute 42K 2026 dari hasil pencarian (tirto.id, genvoice.id): Monas – Thamrin –
+Bundaran HI – Sudirman – Senayan – Rasuna Said – Kuningan – Mampang – Prapanca – Antasari – Pattimura – Sisingamangaraja –
+Gatot Subroto – GBK; belum dicocokkan dengan peta resmi. Menunggu: (1) tautan / video / GPX rute dari omPik (tidak ikut
+terkirim), (2) dirender jadi video (saran) atau 3D langsung di browser, (3) seberapa mirip gedungnya. Setelah itu: tiga gambar
+uji (adegan 1, 3, 6) dulu, baru animasi.
+
+## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
 Mockup: [`docs/mockup/intro-3d.html`](mockup/intro-3d.html) (satu file, tanpa library dan tanpa internet, WebGL2). 41,6 detik,
 8 adegan: Fajar (drone turun ke garis start) · Siap (3-2-1) · Start · Pesisir (kamera mengitari kedua pelari) · Kota (tinggi
