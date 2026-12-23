@@ -21,3 +21,16 @@ v/bin/python s1.py 1920 1080 56 $PWD/_kerja/adegan-1.png a   # s3.py, s6.py: tan
 - Peta: © OpenStreetMap contributors, Overture Maps Foundation (ODbL); sebagian denah Google Open Buildings dan
   Microsoft. **Sumber ini wajib dicantumkan** di film atau layar Tentang.
 - Tubuh pelari: MakeHuman (CC0). Wajahnya karangan.
+
+## Opsi C: `linimasa/` (WebGL di browser + potongan video Jakarta)
+
+Bagian linimasa digambar langsung oleh browser dari data, tanpa Blender. `film.js` = waktu, kamera, isi adegan; `render.js` = mesin gambar WebGL2; `halaman.html` = pemutar.
+
+```
+python pacelab.py demo
+FILM_KERJA=K node tools/film/linimasa/ambil_data.js     # data + gambar halaman
+python tools/film/linimasa/pose.py K                    # pose lari (butuh bpy, sekali saja)
+python tools/film/linimasa/jakarta.py FRAMEDIR K        # potongan adegan 2, 3, 6, 9 dari film.py
+python tools/film/linimasa/rakit.py K film-c.html       # satu file HTML
+node tools/film/linimasa/rekam.js film-c.html 1280 720 rek 0 1440
+```

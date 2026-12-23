@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C dipilih, menunggu gas animasi kasar (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C: animasi kasar jadi, menunggu persetujuan (23 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -72,7 +72,10 @@ menjadi jalan (satu pasang menara = satu minggu, rangka = target Excel, isi = km
 ±35 dtk · **B** film Jakarta + angka ditempel · **C (saran)** A dulu, gerbang 42K membuka ke Jakarta, berakhir di halaman utama, ±45 dtk.
 Bagian linimasa diusulkan digambar langsung di browser (WebGL) supaya angka ikut data terbaru; Jakarta tetap video.
 Gambar kunci: `tools/film/dunia.py` (data demo). omPik 23 Des: **pilih C**. Render penuh hanya untuk bagian Jakarta (±13 detik = ±312 gambar, ±4–6 jam di mesin sesi).
-Menunggu: gas → animasi kasar C.
+Animasi kasar C jadi (23 Des, 48 dtk): [`film-c.html`](mockup/film-c.html) (digambar langsung, WebGL) dan
+[`opsi-c-kasar.mp4`](mockup/film-rute/opsi-c-kasar.mp4) (rekamannya). Kode: `tools/film/linimasa/`.
+Belum: versi tegak HP, render halus Jakarta (adegan 2, 3, 6, 9), lampu/sesi/estimasi dari DATA (sekarang diketik dari halaman demo),
+gambar halaman dari dashboard asli, versi ringkas, uji kelancaran di laptop omPik. Menunggu: alur dan tempo disetujui.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
