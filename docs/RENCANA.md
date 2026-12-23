@@ -34,6 +34,16 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
+## 27. Film intro alternatif 3D "dari fajar sampai finish" — mockup siap, menunggu "gas" (23 Des)
+
+Mockup: [`docs/mockup/intro-3d.html`](mockup/intro-3d.html) (satu file, tanpa library dan tanpa internet, WebGL2). 41,6 detik,
+8 adegan: Fajar (drone turun ke garis start) · Siap (3-2-1) · Start · Pesisir (kamera mengitari kedua pelari) · Kota (tinggi
+gedung = km minggu itu, biru Taofik, oranye Reza) · Senja (gapura 15K–30K, tele melawan matahari) · Finish (gerak lambat,
+pita, kembang api) · Duo (judul, lalu lingkaran putih membuka halaman utama). Transisi: whip pan, kibaran bendera, zoom.
+Layar tegak ikut menyesuaikan. Angka di mockup = data demo; bila dipakai, diambil dari DATA seperti film 17b.
+Belum diuji di kartu grafis asli (di sini hanya perender perangkat lunak); resolusi turun sendiri bila laptop berat, dan bila
+WebGL2 tidak ada, film 17b yang dipakai.
+
 ## 26. Tab Sesi mencatat semua aktivitas, Excel tetap acuan — **S1 sudah dibuat** (22 Des); perlu cek data asli
 
 Hasil `inspect` 22 Des: key pribadi **boleh** membaca daftar semua aktivitas. Taofik 60 hari: running 23, strength_training 1.
