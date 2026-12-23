@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — rencana + storyboard, menunggu keputusan omPik (23 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — tiga gambar uji jadi, menunggu persetujuan tampilan (23 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -46,9 +46,15 @@ tengah 18 m, terbesar 95 m. Urutan: Monas – Medan Merdeka Selatan – Thamrin 
 (putar balik) – kembali – Sudirman – Prof. Dr. Satrio (putar balik) – Sudirman – Prapanca (putar balik) – Sisingamangaraja (putar
 balik) – Sudirman – GBK. Dengan start 04.00 dan finish 5 jam, matahari terbit di km 17 (lari ke utara, matahari dari timur laut);
 adegan 7 dipindah ke km 33 sesudah putar balik karena di situ lari menghadap matahari. Jam start 2027 belum diumumkan.
-Menunggu: (1) dirender jadi video (saran) atau 3D langsung di browser, (2) gedung dari denah OpenStreetMap (saran, perlu izin
-akses) atau blok karangan. Setelah itu: tiga gambar
-uji (adegan 1, 3, 6) dulu, baru animasi.
+omPik 23 Des: "Gas, gedung asli" → dirender jadi video, gedung dari denah asli. Peta diambil dari Overture Maps rilis 2026-12-16.0
+(OpenStreetMap + Google + Microsoft), tanpa izin akses tambahan. **Tiga gambar uji sudah dibuat** (adegan 1, 3, 6):
+[1](mockup/film-rute/adegan-1.jpg) · [3](mockup/film-rute/adegan-3.jpg) · [6](mockup/film-rute/adegan-6.jpg). Skrip: `tools/film/`.
+Di tepi rute (150 m) ada 630 gedung besar (>800 m²); 68% punya data tinggi/jumlah lantai, sisanya perkiraan. Adegan 6 dipindah ke
+km 17,5 karena di situ sisi timur rendah, jadi matahari terbit terlihat dari jalan. Tinggi gedung ×1,5 hanya di adegan peta.
+**[keputusan dashboard]** karangan: jendela, pohon, lampu, wajah pelari (model umum MakeHuman CC0), nomor dada 42.
+Wajib dicantumkan di film/Tentang: © OpenStreetMap contributors, Overture Maps Foundation.
+Uji kecepatan di mesin sesi ini (4 inti, tanpa kartu grafis): 41–63 detik per gambar 1280×720, jadi 1.150 gambar (48 detik, 24 fps) ±17 jam.
+Menunggu: tampilan tiga gambar disetujui → animasi kasar semua adegan → render penuh → pasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
