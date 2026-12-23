@@ -13,6 +13,9 @@ v/bin/python s1.py 1920 1080 56 $PWD/_kerja/adegan-1.png a   # s3.py, s6.py: tan
 
 - `kit.py` alat dasar, `street.py` jalan/gedung/pohon/lampu/kabut, `stick.py` pelari stickman (dari ikon dashboard), `lari.py` klip gerak,
   `s3k.py` `s6k.py` adegan dengan stickman. `human.py` `s3.py` `s6.py` = versi realistis, tidak dipakai lagi.
+- **Film:** `film.py` sembilan adegan (kamera, pelari, waktu), `plasma.py` pelari yang bergerak + plasma di belakangnya, `rakit.py` menyatukan.
+  `v/bin/python film.py 3 640 360 2 $PWD/_kerja/gambar` merender adegan 3 (tambahkan `12,60` untuk gambar tertentu saja),
+  `v/bin/python rakit.py $PWD/_kerja/gambar film.mp4` membuat mp4. Gambar yang sudah ada dilewati, jadi bisa dilanjutkan.
 - bpy 5.3 butuh Python 3.13.
 - Peta: © OpenStreetMap contributors, Overture Maps Foundation (ODbL); sebagian denah Google Open Buildings dan
   Microsoft. **Sumber ini wajib dicantumkan** di film atau layar Tentang.
