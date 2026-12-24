@@ -71,5 +71,10 @@ function gerbang(style,list){GB.length=0;let seed=7;const R=(a=0,b=1)=>{seed=(se
     const z=big?5.3:4.7;T3(g.a,[0,y-.3,z],big?2.1:1.5,1,1.5);if(g.b)T3(g.b,[0,y-.3,z-(big?1.05:.80)],big?.62:.50,1,1.1)}
  }}
 const {_op}={_op:opaque};opaque=function(o,sp){_op(o,sp);if(!(sp&&GB.cahaya))gateDraw(sp)};
-S.gerbang=()=>{const st=window.GAYA||'umbul',gy=wy(31)+WK*.18;window.TANPA=true;const t=25.4,w=world(t);txt.length=0;const l=[{y:gy,a:'Half',b:'23 Jan',big:true},{y:wy(34)-7,a:'Ramadan',b:'minggu 34 – 38'},{y:wy(39)-7,a:'Rebuild',b:'minggu 39 – 42'}];GB.cahaya=st==='cahaya';gerbang(st,l);const e=[.45,gy-13.6,1.0];w(e);meadow(gy-17);LF.set([]);return{e,to:[.05,gy,3.75],fov:.90,sun:[.52,-.35,.62],az:26,fog:.0024,t,water:1,men:shift(men(t),t,gy-7.6,[-1.5,1.6]),sc:[0,gy+4,0],sr:44,dusk:0}};
+// every gate of the timeline: a race close to the start of a phase carries that phase on its second line, so two cloths never overlap
+const gateList=t=>{const ry=at(RY,Math.min(t,TW)),R=F.events.filter(e=>e.ms>NOW&&e.ms<F.weeks).map(e=>({y:wy(e.ms)+WK*.18,a:e.label,b:e.date,big:true})),L=[...R];if(t>27)L.push({y:END,a:'42K',b:F.events.find(e=>e.ms===F.weeks)?.date||'',big:true});
+ for(const p of F.phases.slice(1)){const y=wy(p.a)-WK/2,n=R.find(r=>Math.abs(r.y-y)<WK*.6);if(n)n.b+=' · lalu '+p.name;else L.push({y,a:p.name,b:'minggu '+p.a+' – '+p.b})}return L.filter(g=>g.y>ry-30&&g.y<ry+190)};
+window.TANPA=true;let _key='';const _world=world;world=t=>{const w=_world(t);if(t>=45||t<5){GB.length=0;_key='';return w}const st=window.GAYA||'umbul',l=gateList(t),k=st+JSON.stringify(l);GB.cahaya=st==='cahaya';if(k!==_key||GB.cahaya){_key=k;gerbang(st,l)}return w};
+for(const n of['kota','kotasenja']){const f=S[n];S[n]=async()=>{const o=await f();GB.length=0;_key='';return o}}
+S.gerbang=()=>{const gy=wy(31)+WK*.18,t=25.4,w=world(t);if(!GB.cahaya)txt.length=0;const e=[.45,gy-13.6,1.0];w(e);meadow(gy-17);LF.set([]);return{e,to:[.05,gy,3.75],fov:.90,sun:[.52,-.35,.62],az:26,fog:.0024,t,water:1,men:shift(men(t),t,gy-7.6,[-1.5,1.6]),sc:[0,gy+4,0],sr:44,dusk:0}};
 S.gerbangsenja=()=>{const o=S.gerbang();return{...o,sun:[-.20,.95,.17],az:4,dusk:1,fog:.0030}};
