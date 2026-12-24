@@ -34,7 +34,12 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: film utuh landscape dan tegak jadi, menunggu persetujuan untuk dipasang (24 Des)
+## 29. Batang km mingguan hilang saat "kurangi gerakan" aktif — bug, menunggu "gas" (24 Des)
+
+Ditemukan saat memotret halaman untuk mockup 28. Kalau Windows diatur "kurangi gerakan", batang target km mingguan di bawah garis program tidak terlihat sama sekali: `.wkcol i` mulai dari
+`scaleY(0)` dan animasi yang menaikkannya dimatikan. Elemen lain di halaman tidak terpengaruh (1.946 elemen dibandingkan). Perbaikan: satu aturan `transform:none` untuk `.wkcol i` di blok `prefers-reduced-motion`.
+
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: film utuh jadi; mockup pemasangan P1/P2/P3 menunggu pilihan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -161,6 +166,20 @@ Film tetap belum boleh dipasang di dashboard.
 Versi tegak disusun ulang, bukan dipotong: halaman pembuka dan penutup berbentuk HP; stickman bertumpuk atas-bawah saat salto; cincin lampu lebih kecil dengan tulisan di atasnya;
 pace Reza dan Taofik bertumpuk; angka hari di atas rasi; nama jalan di atas angka KM; kamera lebih lebar supaya keduanya tetap terlihat.
 **[keputusan dashboard]** semua letak dan kamera versi tegak. Belum: pasang di dashboard, data asli, uji kelancaran di laptop dan HP. Masing-masing perlu "gas" sendiri.
+
+**Mockup pemasangan di dashboard (24 Des), menunggu pilihan omPik.** [`film-pasang.html`](mockup/film-pasang.html), klip [`pasang-alur.mp4`](mockup/film-rute/pasang-alur.mp4) dan
+[`pasang-angka.mp4`](mockup/film-rute/pasang-angka.mp4). Alurnya: halaman asli membesar ke arah pelari mengikuti kamera film (detik 0–0,7), film berjalan, lalu saat layar putih (detik 46,87)
+halaman asli muncul lagi dengan konfeti yang masih jatuh. Pilihannya hanya sumber angka:
+
+| Pilihan | Angka | Gedung dan letak "Hari ini" | Sisa kerja |
+|---|---|---|---|
+| P1 video apa adanya | contoh | tetap minggu ke-27 | pasang saja |
+| **P2 video, angka dari data** (saran) | asli, ditulis dashboard di atas video dengan jejak kamera per gambar | sesuai tanggal render, render ulang tiap lewat satu gerbang | render ulang tanpa angka, tulis lima adegan (cincin lampu, duel, km minggu ini, hari lagi, estimasi) |
+| P3 film dibuat di laptop dari data | asli | asli | uji kecepatan di laptop, perkecil bahan (±160 MB) |
+
+Sama di semua pilihan **[keputusan dashboard]**: putar otomatis sekali per browser + tombol Tentang, ringkas = film yang sama dipercepat jadi 25 detik, file di `dist/film/`, film intro lama (17b) jadi cadangan
+kalau folder itu tidak ada. Yang perlu dibereskan saat pasang: di HP peralihan masuk berbayang ±0,15 detik karena halaman HP di film (`halaman-tegak.html`) sedikit beda dengan halaman asli.
+Contoh P2 di mockup baru untuk Duel landscape.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
