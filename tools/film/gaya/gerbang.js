@@ -10,7 +10,7 @@ LIB+`in vec3 vW,vN,vC;in vec2 vU;flat in float vK;out vec4 o;uniform sampler2D u
  if(k==1){float f=abs(fract(vU.x)-.5)*2.;r*=1.-.30*smoothstep(.95,.985,f);r*=1.-.10*smoothstep(.72,.98,f);}
  float e=1.-abs(dot(n,v));if(k<=1){r=mix(r,c*vec3(.20,.20,.34),smoothstep(.86,.93,e)*.75);r+=smoothstep(.62,.72,e)*(1.-smoothstep(.80,.86,e))*smoothstep(-.1,.4,dot(n,normalize(uSun-v*.4)))*mix(vec3(.40),vec3(1.1,.6,.35),uD);}
  o=vec4(fog(r,vW),1.);}`);}
-const gateDraw=sp=>{for(const g of GB){gl.bindVertexArray(g.v);if(sp)use('flat',{uPos:[0,0,0,1]});else use('gate',{uTex:g.t});gl.drawArrays(gl.TRIANGLES,0,g.n)}};
+const gateDraw=sp=>{for(const g of GB){const u=g.up||0,V=G.uVP;gl.bindVertexArray(g.v);if(sp)use('flat',{uPos:[0,0,u,1]});else{if(u)G.uVP=mm(V,new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,u,1]));use('gate',{uTex:g.t})}gl.drawArrays(gl.TRIANGLES,0,g.n);G.uVP=V}}; // g.up: a gate still rising out of the ground
 // ---- mesh helpers: vertex = pos3 normal3 colour3 uv2 kind
 const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function sheet(O,f,nu,nv,col,kind,uv=(u,v)=>[u,v]){const g=[],e=1e-3;for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,p=f(u,v),a=f(u+e,v),b=f(u-e,v),c=f(u,v+e),d=f(u,v-e);g.push([...p,...nrm(crs(sub(a,b),sub(c,d))),...(typeof col==='function'?col(u,v):col),...uv(u,v),kind])}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;for(const q of[a,b,b+1,a,b+1,a+1])O.push(...g[q])}}
