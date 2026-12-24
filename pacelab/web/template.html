@@ -977,7 +977,7 @@ document.addEventListener("pointerout", e => { if (e.target.closest("[data-hint]
     `<span class="hand" data-hint="Untuk pena dan sentuhan: tooltip muncul di sisi yang tidak tertutup tangan. Mouse tidak berubah.">Pena di tangan <span class="hsw" role="group" aria-label="Tangan yang memegang pena"><button data-hand="R" aria-pressed="${HAND === "R"}">kanan</button><button data-hand="L" aria-pressed="${HAND === "L"}">kiri</button></span></span>` +
     `<span class="about"><button type="button" data-intro="0">▶ Tentang PaceLab Duo</button><button type="button" data-intro="1" title="film yang sama, dipercepat">ringkas · 25 dtk</button></span>`;
   $("foot").addEventListener("click", e => { const ib = e.target.closest("[data-intro]");
-    if (ib) { document.body.classList.remove("ready"); void document.body.offsetWidth; INTRO.play(ib.dataset.intro === "1", dashIn); return; }
+    if (ib) { FILM.play(ib.dataset.intro === "1"); return; }
     const b = e.target.closest("[data-hand]"); if (!b) return; HAND = b.dataset.hand;
     try { localStorage.setItem("pacelab-hand", HAND); } catch (er) {} $("foot").querySelectorAll("[data-hand]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 })();
@@ -1001,7 +1001,7 @@ function countUp(el) {
   if (REDUCED || el._done) return; el._done = true;
   const to = +el.dataset.to, fmt = FMT[el.dataset.fmt], time = el.dataset.fmt === "hm" || el.dataset.fmt === "hms";
   const from = time ? to * 1.35 : 0, t0 = performance.now(), dur = 1300;  // times count down = "getting faster"
-  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+  const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
     el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
@@ -2881,7 +2881,7 @@ Object.keys(CHARTS).forEach(id => ro.observe($(id)));
 
 // ---------------------------------------------------------------- intro film "PaceLab Duo · Road to 42K" (mockup docs/mockup/intro-film.html)
 // 7 scenes, the two runners are the main characters; every number is read from DATA when it plays.
-// Plays once per browser (pacelab-intro), again from the footer button. Ends by handing the runners over to the program track.
+// Since the anime film (FILM below) this one is the fallback. Plays once per browser (pacelab-intro), again from the footer button. Ends by handing the runners over to the program track.
 const INTRO = (() => {
   const E = "cubic-bezier(.22,1,.36,1)", OUT = "cubic-bezier(.16,1,.3,1)", INOUT = "cubic-bezier(.65,0,.35,1)", SPR = "cubic-bezier(.34,1.56,.64,1)";
   let K = 1, t = 0, playing = false, last = 0, cur = -1, base = 0, Q = [], TK = [], LAYER = null, START = [], TOTAL = 0, ov = null, st = null, R = {}, P = {}, I = null, raf = 0, done = null, ending = false;
@@ -3289,8 +3289,38 @@ const INTRO = (() => {
 // header entrance + countdown; the first visit in this browser starts with the intro film
 function dashIn() { document.body.classList.add("ready");
   if (!REDUCED) { const el = $("days"), to = +(el.dataset.to || el.textContent); el.dataset.to = to; el.dataset.fmt = "int"; el._done = false; setTimeout(() => countUp(el), 250); } }
-{ let seen = true; try { seen = localStorage.getItem("pacelab-intro") === "1"; if (!seen) localStorage.setItem("pacelab-intro", "1"); } catch (e) {}
-  if (!seen && !REDUCED) INTRO.play(false, dashIn); else dashIn(); }
+
+// ---------------------------------------------------------------- intro film in the style of an anime (RENCANA 28, P2)
+// The videos in the folder film/ next to this page hold no numbers from the data; film/film.js writes them on top, from here.
+// No folder (page copied alone to a phone) or a film made for another part of the program (build.py): INTRO above plays instead.
+const FILM = (() => {
+  let ready = null;
+  const load = () => ready || (ready = ["data.js", "film.js"].reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement("script"); s.src = "film/" + f; if (f === "film.js") s.dataset.film = ""; s.onload = ok; s.onerror = no; document.head.appendChild(s); })), Promise.resolve()));
+  const once = (k, set) => { try { if (set) localStorage.setItem(k, "1"); else return localStorage.getItem(k) === "1"; } catch (e) { return true; } };
+  const again = () => { document.body.classList.remove("ready"); void document.body.offsetWidth; };
+  const old = short => { again(); INTRO.play(short, dashIn); };
+  function texts() { const P = [A.find(x => x.c === "t") || A[0], A.find(x => x.c === "r") || A[1]], T = {pil: `Hari ini · ${tgl(DATA.today)}`, ket: "estimasi maraton", sisa: String(Math.max(0, Math.round((D(DATA.race_date) - D(DATA.today)) / 864e5)))}, C = {lamp: []};
+    const km = v => v == null ? "–" : (Math.round(v * 10) / 10).toString().replace(".", ","), day = s => D(s).toLocaleDateString("id-ID", {weekday: "long", day: "numeric", month: "long"});
+    // last session: the latest day both ran; without such a day the latest run of each
+    const last = a => (a.sessions || []).filter(x => x.date <= DATA.today && x.km > 0).map(x => x.date).sort().reverse(), ds = P.map(last), both = ds[0].find(s => ds[1].includes(s)), when = both ? [both, both] : ds.map(x => x[0]);
+    P.forEach((a, i) => { const l = a.today && a.today.light, V = l ? [l.hrv, l.sleep_s, l.bb] : [], w = (a.weeks || []).find(x => x.ms === DATA.ms_cur) || {}, x = when[i] ? sessOf(a, when[i]) : null, cad = x && ssCadRun(x);
+      T["nama" + i] = a.name; T["b" + i + 0] = "HRV " + (V[0] == null ? "–" : Math.round(V[0])); T["b" + i + 1] = "Tidur " + hm(V[1]); T["b" + i + 2] = "Body Battery " + (V[2] ?? "–");
+      C[i] = ["hrv", "sleep", "bb"].map((k, j) => { const c = l && (l.checks || []).find(q => q.k === k); return V[j] == null ? "na" : c && c.s || "na"; }); C.lamp.push(l ? Math.max(0, ["hijau", "kuning", "oranye", "merah"].indexOf(l.level)) : -1);
+      T["pace" + i] = x ? paceS(x.sec / x.km) : "–"; T["perkm" + i] = "per km"; T["bpm" + i] = `${x && x.hr ? Math.round(x.hr) : "–"} bpm`; T["spm" + i] = `${cad ? Math.round(cad) : "–"} spm`;
+      T["km" + i] = km(w.km || 0); T["dari" + i] = w.km_t ? `dari ${km(w.km_t)} km` : "km"; T["est" + i] = hm(a.est && a.est.sec); });
+    return {teks: T, cincin: C, hariFilm: DATA.film.dibuat === DATA.today, minggu: `Minggu ${DATA.ms_cur} dari ${DATA.total_weeks}`, sesi: both ? day(both) : when.every(Boolean) ? P.map((a, i) => `${esc(a.name)} ${tgl(when[i])}`).join(" · ") : "Belum ada sesi berdua"}; }
+  const end = () => { again(); dashIn(); };
+  function play(short) { if (!DATA.film) { old(short); return; }
+    load().then(() => PACEFILM.play(texts(), {cepat: short ? PACEFILM.AKHIR / 25 : 1, selesai: end, gagal: () => old(short)}), () => old(short)); }
+  // first visit in this browser: the page comes in as always, then the film grows out of it, unless someone is already using the page
+  function first() { const pf = "pacelab-film", pi = "pacelab-intro", plain = () => { if (once(pi)) return; once(pi, 1); old(false); };
+    if (REDUCED || once(DATA.film ? pf : pi)) { dashIn(); return; } if (!DATA.film) { once(pi, 1); INTRO.play(false, dashIn); return; }
+    dashIn(); const t0 = performance.now(), EV = ["pointerdown", "wheel", "keydown", "touchstart"]; let busy = false; const mark = () => { busy = true; }, off = () => EV.forEach(e => removeEventListener(e, mark, true)); EV.forEach(e => addEventListener(e, mark, {capture: true, passive: true}));
+    load().then(() => { const p = PACEFILM.play(texts(), {tahan: true, selesai: end, gagal: () => { off(); plain(); }}); if (!p) return;
+      const wait = () => { const t = performance.now() - t0; if (p.siap() && t > 2300 && !busy) { off(); once(pf, 1); once(pi, 1); p.start(); } else if (busy || t > 9000) { off(); p.close(); } else setTimeout(wait, 80); }; wait(); }, () => { off(); plain(); }); }
+  return {play, first, texts};
+})();
+FILM.first();
 
 // ---------------------------------------------------------------- theme (remembered per browser)
 (function(){

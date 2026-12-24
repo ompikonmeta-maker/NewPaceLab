@@ -1,6 +1,7 @@
 """Turn synced data + program workbooks into one offline dashboard.html."""
 import datetime as dt
 import json
+import shutil
 from pathlib import Path
 
 from . import metrics as m
@@ -234,6 +235,10 @@ def build(cfg, athletes, today, out_path):
         score = m.score(data[0]["week_stats"], data[1]["week_stats"])
         score["ms"] = data[0]["last_done_ms"]
 
+    film, why = film_info(p0, phases, today, len(data))
+    if why:
+        print("[i] Film pembuka: %s%s" % (why, "" if film else " Intro lama yang dipakai."))
+
     payload = {
         "generated": dt.datetime.now().isoformat(timespec="minutes"),
         "today": today.isoformat(),
@@ -246,6 +251,7 @@ def build(cfg, athletes, today, out_path):
         "phases": phases,
         "events": [e for e in p0["events"] if e["date"] >= today.isoformat()][:3],
         "all_events": p0["events"],
+        "film": film,
         "score": score,
         "athletes": [_slim(x, COLORS[i], ovr) for i, x in enumerate(data)],
     }
@@ -255,7 +261,44 @@ def build(cfg, athletes, today, out_path):
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    if film:
+        copy_film(out.parent / "film")
     return out
+
+
+FILM_FILES = ("film.js", "data.js", "film-l.mp4", "film-p.mp4")
+
+
+def film_info(prog, phases, today, n=2, folder=None):
+    """(what the page needs to know about the anime film, message): (None, why) when the film does not fit.
+
+    The gates and the place of "Hari ini" are part of the picture, so a film only fits the stretch between two gates of the
+    program it was rendered for (film.json); every other number is written by the page [keputusan dashboard].
+    Moved phases are only reported: their names pass by in the first second.
+    """
+    folder = Path(folder or WEB / "film")
+    try:
+        f = json.loads((folder / "film.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, "belum ada."
+    if n < 2 or not all((folder / x).exists() for x in FILM_FILES):
+        return None, "belum lengkap." if n >= 2 else None
+    if (f["ms1"], f["lomba"], f["minggu"]) != (prog["ms1"], prog["race_date"], prog["total_weeks"]) \
+            or not set(f["gerbang"]) <= {e["date"] for e in prog["events"]} | {prog["race_date"]}:
+        return None, "tanggal lomba atau tes di Excel sudah berbeda dari film; perlu dirender ulang."
+    if not f["dari"] <= today.isoformat() <= f["sampai"]:
+        return None, "dibuat untuk %s sampai %s; perlu dirender ulang untuk gerbang berikutnya." % (f["dari"], f["sampai"])
+    same = f["fase"] == [[p["name"], p["a"], p["b"]] for p in phases]
+    return {"dibuat": f["dibuat"], "sampai": f["sampai"]}, None if same else "batas fase di Excel berbeda dari yang tergambar di film (filmnya tetap diputar)."
+
+
+def copy_film(dst):
+    """film/ next to the page; only files that changed (the videos are about 40 MB)."""
+    dst.mkdir(parents=True, exist_ok=True)
+    for x in FILM_FILES:
+        a, b = WEB / "film" / x, dst / x
+        if not b.exists() or b.stat().st_size != a.stat().st_size or int(b.stat().st_mtime) != int(a.stat().st_mtime):
+            shutil.copy2(a, b)
 
 
 def _slim(x, color, ovr=None):

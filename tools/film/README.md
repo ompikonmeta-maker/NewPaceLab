@@ -129,3 +129,20 @@ node nama.js                                              # nama di film4.js yan
 - `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba (B dipakai), `start4` = bagian 6: masuk ke lorong. `G.uLt` = kaca yang menyala saat siang (0 = hanya mengikuti senja).
 - `film3.js`, `gaya.js`, `gerbang.js`, dan `kabut.js` ikut berubah (posisi mendarat, gerbang yang tumbuh dari tanah). Kode persis film 48 detik ada di commit `3638b15`.
 - Versi tegak: `TEGAK` (`gaya.js`) menyala kalau layar lebih tinggi daripada lebar. `kt` = kamera yang sama dengan lensa lebih lebar, mundur sedikit, dan lebih ke tengah jalan. `HAL_` = bagian halaman yang mengisi layar. Letak teks, cincin, rasi, dan angka punya nilai sendiri di samping nilai landscape, jadi versi landscape tidak berubah.
+
+### Film di dashboard: tanpa angka + angka dari data (RENCANA 28, P2)
+
+Yang dipasang di `pacelab/web/film/`. `POLOS=1` membuat mesin yang sama melewatkan semua angka dan teks dari data dan mencatat tempatnya (`REK`) per frame;
+`film.js` di dashboard menulisnya lagi di tempat yang sama. Tanpa `POLOS` gambarnya tetap persis film biasa. Di folder kerja yang sama:
+
+```
+./polos.sh bl l && ./polos.sh bp p                       # 1.409 frame mendatar (±25 menit) dan tegak (±20 menit); bisa dilanjutkan kalau terputus
+python gabung.py bl film-l.mp4 26 && python gabung.py bp film-p.mp4 26
+node angka_awan.js film-c.html awan-angka.json           # sepuluh angka awan untuk hitung mundur (sekali saja)
+python data_angka.py bl bp awan-angka.json ../../../pacelab/web/film ../../../dist/dashboard.html   # data.js + film.json
+```
+
+- **Render ulang tiap lewat satu gerbang** (berikutnya sesudah Half, 23 Jan 2027), dari `dist/dashboard.html` terbaru: `ambil_data.js`, `halaman-tegak.js`, lalu
+  perintah di atas. `film.json` mencatat untuk program dan rentang tanggal mana film dibuat; `film_info()` di `pacelab/build.py` memeriksanya.
+- `NNNNN.pbm` = bentuk kedua pelari di adegan cincin, supaya cincin tergambar di belakang mereka.
+- Teks keterangan dan sumber peta juga ditulis `film.js`, bukan bagian dari video.

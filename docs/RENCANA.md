@@ -39,7 +39,7 @@ FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diun
 Ditemukan saat memotret halaman untuk mockup 28. Kalau Windows diatur "kurangi gerakan", batang target km mingguan di bawah garis program tidak terlihat sama sekali: `.wkcol i` mulai dari
 `scaleY(0)` dan animasi yang menaikkannya dimatikan. Elemen lain di halaman tidak terpengaruh (1.946 elemen dibandingkan). Perbaikan: satu aturan `transform:none` untuk `.wkcol i` di blok `prefers-reduced-motion`.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: film utuh jadi; mockup pemasangan P1/P2/P3 menunggu pilihan (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: P2 dipasang di dashboard (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar

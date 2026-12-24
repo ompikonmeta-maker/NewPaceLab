@@ -82,7 +82,23 @@ dari 7 hari sebelumnya, dari lari atau rencana). Hasil ditulis sebagai rentang �
 setelah km 5 hanya bila HR ≤ LTHR − 4). Tombol "Salin untuk Claude chat". Angka di `config.json` (`coach.heat`,
 `coach.fatigue_*`, `coach.target_band`, `lthr`).
 
-**Intro "PaceLab Duo · Road to 42K"**: film animasi ±40 detik, 7 babak, dengan kedua ikon pelari sebagai tokoh utama:
+**Film pembuka** (gaya anime, 47 detik): halaman membesar di sekitar kedua pelari, mereka melompat masuk ke dunia lukis, melewati
+menara minggu program, cincin lampu harian, duel sesi terakhir, hitungan km minggu ini, gerbang lomba, jalan Jakarta, sampai finish,
+lalu putih dan konfeti membuka halaman utama lagi. Diputar otomatis **sekali** di tiap browser (tidak kalau Windows diatur "kurangi
+gerakan" atau halaman sudah dipakai), lalu kapan saja lewat footer: **▶ Tentang PaceLab Duo** atau **ringkas · 25 dtk** (film yang sama,
+dipercepat). **Lewati** / Esc langsung kembali. Layar tegak memutar versi 9:16.
+- Videonya tidak berisi angka dari data; `film/film.js` menulisnya di atas video mengikuti kamera film, jadi selalu ikut data terbaru: tanggal,
+  hari lagi, HRV, tidur, Body Battery dan warna tiap cincin (hijau = aman, oranye = kurang, merah = buruk, abu = belum ada data), pace, detak,
+  cadence, km minggu ini, dan estimasi maraton.
+- Duel = hari terakhir keduanya lari (lari terpanjang hari itu); tanpa hari bersama, lari terakhir masing-masing **[keputusan dashboard]**.
+- Yang tergambar di video dan tidak ikut data: tinggi isi menara (km per minggu, **dari data demo**), posisi "Hari ini" di garis (23 Des 2026),
+  gerbang berikutnya, serta posisi pelari di duel (Taofik selalu di depan). Karena itu film ini berlaku sampai **23 Jan 2027** (Half). Sesudahnya,
+  atau kalau tanggal lomba di Excel berubah, `pacelab.py` memberi tahu dan intro lama di bawah ini yang diputar **[keputusan dashboard]**.
+  Cara merender ulang: `tools/film/README.md`.
+- Berkasnya (±40 MB) disalin ke `dist/film/`. Kalau `dashboard.html` dikirim sendirian (WA, HP), semuanya tetap jalan; yang diputar intro lama.
+- Sumber gedung Jakarta, tertulis di film: © OpenStreetMap contributors, Overture Maps Foundation.
+
+**Intro lama "PaceLab Duo · Road to 42K"** (cadangan film di atas): film animasi ±40 detik, 7 babak, dengan kedua ikon pelari sebagai tokoh utama:
 Mulai → Tujuan (hitung mundur, tonggak lomba) → Rencana (minggu dan fase program) → Pagi (lampu tiap pelari) →
 Duel sesi (lap terbesar 4 minggu terakhir, jalan kaki, penilaian pelatih) → Progres (PB 5K, estimasi maraton vs target) →
 42K. Semua angka diambil dari data saat diputar. Diputar otomatis **sekali** di tiap browser (tidak diputar otomatis bila
@@ -267,7 +283,7 @@ pacelab/export.py     ekspor lari satu hari (zip untuk Claude chat)
 pacelab/fit.py        pembaca file FIT Garmin (lap, sesi, data per detik, kecepatan jam, suhu) tanpa library
 pacelab/overrides.py  overrides.json: sesi yang diatur manual (dokumen §1)
 tools/fitgen.py       penulis file FIT kecil untuk server tiruan dan tes
-pacelab/build.py      data → dist/dashboard.html (web/template.html)
+pacelab/build.py      data → dist/dashboard.html (web/template.html) + dist/film/ (web/film/, film pembuka)
 tools/mock_garmin.py  server Garmin tiruan untuk tes & demo
 tests/                python -m unittest discover -s tests
 ```

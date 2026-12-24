@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import os
 import re
 import sys
 import tempfile
@@ -9,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
-from mock_garmin import make_server  # noqa: E402
+from mock_garmin import demo_program, make_server  # noqa: E402
+from pacelab import build as b  # noqa: E402
 from pacelab.build import build  # noqa: E402
 from pacelab.garmin import Client  # noqa: E402
 from pacelab.sync import Syncer  # noqa: E402
@@ -87,9 +89,6 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(d["score"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class OverridesTest(unittest.TestCase):
     def test_cells_and_bad_entries(self):
@@ -123,3 +122,72 @@ class Rencana23Test(unittest.TestCase):
         self.assertEqual(uji.kind("Lari pemulihan 5 km"), "rec")
         self.assertEqual(uji.plan_km("LONG RUN 16 km\nDetak jantung 133 - 150"), 16.0)
         self.assertEqual(uji.plan_km("Tempo 4 km\nTotal 8,5 km"), 8.5)
+
+
+class FilmTest(unittest.TestCase):
+    """The anime film at the start (RENCANA 28, P2): only for the stretch of the program it was rendered for."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.film = Path(self.dir.name) / "film"
+        self.film.mkdir()
+        self.info = json.loads((ROOT / "pacelab/web/film/film.json").read_text(encoding="utf-8"))
+        self.write(self.info)
+        for x in b.FILM_FILES:
+            (self.film / x).write_bytes(b"x" * 10)
+        self.prog = demo_program()
+        self.phases = [{"name": n, "a": a, "b": z} for n, a, z in self.info["fase"]]
+
+    def write(self, info):
+        (self.film / "film.json").write_text(json.dumps(info), encoding="utf-8")
+
+    def ask(self, day=None, n=2, prog=None, phases=None):
+        day = dt.date.fromisoformat(day or self.info["dibuat"])
+        return b.film_info(prog or self.prog, phases or self.phases, day, n, self.film)
+
+    def test_fits_until_the_next_gate(self):
+        self.assertEqual(self.ask()[0], {"dibuat": self.info["dibuat"], "sampai": self.info["sampai"]})
+        self.assertIsNone(self.ask()[1])
+        self.assertTrue(self.ask(self.info["sampai"])[0])
+        self.assertTrue(self.ask(self.info["dari"])[0])
+        after = (dt.date.fromisoformat(self.info["sampai"]) + dt.timedelta(1)).isoformat()
+        film, why = self.ask(after)
+        self.assertIsNone(film)
+        self.assertIn("dirender ulang", why)
+
+    def test_program_changed(self):
+        moved = dict(self.prog, events=[dict(e, date="2027-01-30") if "HALF" in e["event"] else e for e in self.prog["events"]])
+        self.assertIsNone(self.ask(prog=moved)[0])
+        self.assertIsNone(self.ask(prog=dict(self.prog, race_date="2027-06-20"))[0])
+        extra = dict(self.prog, events=self.prog["events"] + [{"ms": 25, "date": "2026-12-20", "event": "Tes keringat"}])
+        self.assertTrue(self.ask(prog=extra)[0])
+        film, why = self.ask(phases=self.phases[:-1])
+        self.assertTrue(film)
+        self.assertIn("fase", why)
+
+    def test_incomplete_or_one_runner(self):
+        self.assertEqual(self.ask(n=1), (None, None))
+        (self.film / "film-p.mp4").unlink()
+        self.assertIsNone(self.ask()[0])
+        (self.film / "film.json").unlink()
+        self.assertIsNone(self.ask()[0])
+
+    def test_copy_only_what_changed(self):
+        old, b.WEB = b.WEB, Path(self.dir.name)
+        try:
+            dst = Path(self.dir.name) / "dist" / "film"
+            b.copy_film(dst)
+            self.assertEqual(sorted(x.name for x in dst.iterdir()), sorted(b.FILM_FILES))
+            (dst / "film-l.mp4").write_bytes(b"y" * 10)                                    # same size, other content and time
+            os.utime(dst / "film-l.mp4", (1, 1))
+            keep = (dst / "film.js").stat().st_mtime_ns
+            b.copy_film(dst)
+            self.assertEqual((dst / "film-l.mp4").read_bytes(), b"x" * 10)
+            self.assertEqual((dst / "film.js").stat().st_mtime_ns, keep)
+        finally:
+            b.WEB = old
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -38,6 +38,7 @@ SETIAP HARI
    Klik dua kali "Update Dashboard.bat".
    Data Garmin ditarik, dashboard dibuat dan terbuka di browser.
    File dashboard: dist\\dashboard.html (bisa dikirim lewat WA, terbuka tanpa internet).
+   Film pembuka ada di dist\\film\\; tanpa folder itu yang diputar intro lama.
 
 COBA DULU TANPA KEY
    Klik dua kali "Demo Dashboard.bat" (data rekaan).
