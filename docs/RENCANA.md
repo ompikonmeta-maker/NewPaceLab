@@ -141,9 +141,10 @@ jadwal menjadi gedug lebih smooth lagi dan terlihat jelas"; "berikan tambahan sp
 | Bar menjadi gedung lebih halus dan jelas | tiap bar butuh 1,55 detik (sebelumnya ±0,2 detik): terangkat, berdiri, membesar, lalu garis cahaya mengubahnya jadi gedung dari bawah ke atas; mulai bergiliran; kamera naik dan menunggu; serpihan kertas dan debu dikurangi |
 | Kilau saat stickman menjadi tokoh | tiga benang cahaya emas naik bersama garis perubahan, kilau berputar keluar, semburan bintang di akhir; arah langit diganti ke yang biru supaya kilau terbaca |
 | Lorong 6B lebih panjang | 42 bingkai sepanjang 53 m (sebelumnya 10 bingkai, 10 m); lampu redup di antara cahaya yang berjalan 22 m/detik; kamera masuk ke lorong |
+| Kaca gedung di bagian 1 satu warna, tidak ada yang bercahaya | kaca menyala tadinya hanya mengikuti senja; sekarang ±34% kaca menyala acak juga saat siang, hidup satu per satu setelah garis cahaya lewat. Awal bagian 2 dan 4,5 detik pertama bagian 5 (juga siang) ikut disamakan |
 
-Lama bagian 1: 6,5 → 8,2 detik; bagian 6: 2,4 → 3,5 detik; film jadi 48,9 detik. Bagian 5 hanya diperbarui 0,6 detik terakhir (lorong terlihat di dalam portal);
-gambar bagian 2–4 dan 7–9 tidak berubah. **[keputusan dashboard]** lama tiap bagian, jumlah bingkai, kecepatan cahaya, jumlah kilau.
+Lama bagian 1: 6,5 → 8,2 detik; bagian 6: 2,4 → 3,5 detik; film jadi 48,9 detik. Di 0,6 detik terakhir bagian 5 lorong baru terlihat di dalam portal.
+Gambar bagian 3, 4, dan 7–9 tidak berubah. **[keputusan dashboard]** lama tiap bagian, jumlah bingkai, kecepatan cahaya, jumlah kilau, bagian kaca yang menyala.
 Menunggu: masukan per bagian, lalu "gas" untuk menggabung film utuh 1280×720. Film tetap belum boleh dipasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)

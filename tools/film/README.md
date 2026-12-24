@@ -123,5 +123,5 @@ node nama.js                                              # nama di film4.js yan
 - Bagian: `BAG4` = lama tiap bagian, `AW4` = detik mulainya. Frame disimpan per bagian (`bg/N/00000.jpg`), jadi mengubah lama satu bagian tidak mengganggu yang lain. `LM4` = detik `film3.js` yang dipakai tiap bagian.
 - `POSE`, `sikap`, `buka4`, `darat4` = lompat, salto, putaran, mendarat; `rig4` = tokoh 3D dalam sikap apa pun; `bar4` = bar halaman yang berdiri menjadi gedung (`NB` = kapan tiap bar mulai, `MORT` = lamanya), `cahaya4` = tepi emas dan kilaunya, `kilau4` = cahaya saat stickman menjadi tokoh.
 - `cincin4` = cincin yang meledak (`TC4` = detik ditembus). `tembus4` = angka + satuan KM. `RS4` dan `PR4` = tempo Rasuna Said dan Prapanca.
-- `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba (B dipakai), `start4` = bagian 6: masuk ke lorong.
+- `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba (B dipakai), `start4` = bagian 6: masuk ke lorong. `G.uLt` = kaca yang menyala saat siang (0 = hanya mengikuti senja).
 - `film3.js`, `gaya.js`, `gerbang.js`, dan `kabut.js` ikut berubah (posisi mendarat, gerbang yang tumbuh dari tanah). Kode persis film 48 detik ada di commit `3638b15`.
