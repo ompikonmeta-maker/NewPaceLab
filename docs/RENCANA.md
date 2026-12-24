@@ -106,7 +106,11 @@ dalam ±0,1 detik seluruh bentuknya jadi asap, mengembang cepat lalu melambat, t
 gumpalan datang sekaligus, terbuka dari tengah ke tepi dalam ±0,15 detik, asap terdorong keluar, kilau tertinggal. Pesan tambahan omPik: "selalu keluar asap
 dan sparkling putih keemasan", "asapnya jangan terlalu tebal, tipis saja". Diterapkan di `kabut.js` (asap bervolume; angkanya sendiri yang jadi asap),
 juga untuk latar duel, cincin lampu, dan estimasi. Satu lokasi butuh ±3,7 detik, jadi tempo Rasuna Said dan Prapanca ditambah [keputusan dashboard].
-Menunggu: persetujuan muncul/meledak, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
+**Revisi ledakan (24 Des):** omPik: ledakan sudah bagus, buat menyebar lebih jauh dan terseret pelari; awan kemunculan terlalu tebal, samakan dengan animasi ledakan.
+Diterapkan: kemunculan memakai aliran ledakan yang sama dengan tebal 0,30× [keputusan dashboard]; sebaran per arah berbeda kecepatan (`uSb`); ekor asap berpusar dan kilau per pelari
+(`ekor`, `jejakK`); awan terbuka di sekitar pelari; kamera Rasuna Said bergeser ke samping setelah ditembus. Angka utuh ±0,3 detik setelah mulai muncul.
+Ikut diperbaiki: asap latar sempat berganti warna mendadak saat fase muncul selesai (ada juga di klip sebelumnya); `loncat.py` sekarang memeriksa klip dari lonjakan seperti itu.
+Menunggu: persetujuan kemunculan/sebaran/ekor, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

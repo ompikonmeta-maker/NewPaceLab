@@ -1,16 +1,16 @@
 // The two places on the race route with the volume smoke of kabut.js
 const TPT=(s,h,z,w)=>{const L=[];let X=-lebar(s)*h/2;for(const ch of s){const nar=ch===':'||ch===',',adv=(nar?.42:.74)*h,gw=nar?.42:.60;for(const st of DG[ch]||[]){const f=crv(st);for(let i=0;i<=16;i++){const a=f(i/16);L.push([X+(.07+a[0]*gw)*h,z+a[1]*h])}}X+=adv}return L};
-const KC=15,TA=-1.75,tembus=(o,tau,D,o2={})=>{const{s,h,z,nama,rt,col,cn}=D,H_=sentuh(tau,N0),t0=p=>t0K(p,H_,KC),nA=tau-(o2.ta??TA),dr=(x,y)=>nA-.09-Math.hypot(x*.62,y-2.2)/11;
+const KC=15,TA=-1.75,tembus=(o,tau,D,o2={})=>{const{s,h,z,nama,rt,col,cn}=D,H_=sentuh(tau,N0),t0=p=>t0K(p,H_,KC),nA=tau-(o2.ta??TA),dr=(x,y)=>nA-.08-Math.hypot(x,y-2.1)/KC,dl=1-Math.exp(-2.5*Math.max(0,tau+.1)),dm=1-Math.exp(-3*nA),zl=Math.max(tau>-.1?1.0+3.4*dl:1.0+2.6*dm*(1-ss(1.2,1.5,nA)),1.9),zj=Math.max(zl,V1*tau+.8);
  if(nA<=0)return o;if(tau<.8&&nA>.03)cahaya(s,[0,N0,z],h,col,rt,{lf:p=>ss(0,.10,dr(p[0],p[2]))*(1-ss(.05,.34,tau-t0(p))),w:1.25});
- const hid=tau>-.25,H2=hid?{ht:H_.ht,tr:[H_.tr[0]+.03,H_.tr[1]+.03,KC,tau]}:{ht:[0,2.2,0,2.2],tr:[0,0,-9,-(nA-.14)]};if(tau<.6)tulNama(nama,[0,N0-.02*rt[0],.55],.62,cn,rt,H2);
- kabut([{s,h,z},{nama,h:.62,z:.55}],[0,N0,0],rt,tau,H_,{kc:KC,gl:mul(col,1.2),ap:nA,c:D.c,b:{p:[0,2.5,.90],b:[4.4,2.3,.80],a:o2.lb??1}});
+ const hid=tau>-.25,H2=hid?{ht:H_.ht,tr:[H_.tr[0]+.03,H_.tr[1]+.03,KC,tau]}:{ht:[0,2.2,0,2.2],tr:[0,0,-KC,-(nA-.11)]};if(tau<.6)tulNama(nama,[0,N0-.02*rt[0],.55],.62,cn,rt,H2);
+ kabut([{s,h,z},{nama,h:.62,z:.55}],[0,N0,0],rt,tau,H_,{kc:KC,gl:mul(col,1.2),ap:nA,ta:o2.tm??.30,sb:o2.sb??1,ek:tau>-.2?(o2.ek??6.5)*(1-.45*ss(1.0,1.9,tau)):0,bx:[7.6,6.4,2],zr:rt[0]>0?[-zl,zj]:[-zj,zl],c:D.c,b:{p:[0,2.5,.90],b:[4.4,2.3,.80],a:o2.lb??1}});
  const P_=[...TPT(s,h,z).map(q=>[q[0]*rt[0],N0,q[1]])];for(let i=0;i<26;i++)P_.push([((i+.5)/26-.5)*3.6,N0,.75]);
- if(nA<2.6)bintik(P_,tau,{ht:[0,2.2,0,2.2],tr:[tau-nA,tau-nA]},22,{k:5,sd:77,l:.55,v:1.25,s:D.s_||1});embun(P_,tau,tau-nA,H_,KC,{f:rt[0],s:D.s_||1});bintik(P_,tau,H_,KC,{k:10,s:D.s_||1});
+ if(nA<2.6)bintik(P_,tau,{ht:[0,2.2,0,2.2],tr:[tau-nA,tau-nA]},22,{k:8,sd:77,l:.6,v:1.7,s:D.s_||1});embun(P_,tau,tau-nA,H_,KC,{f:rt[0],s:D.s_||1});bintik(P_,tau,H_,KC,{k:11,v:1.9,s:D.s_||1});if(tau>-.1)jejakK(tau,H_,N0,{s:D.s_||1});
  const g=ss(.02,.16,tau)*(1-ss(.9,2.0,tau)),g2=ss(0,.08,nA)*(1-ss(.2,.8,nA))*.7+.18*ss(.2,.6,nA)*(1-ss(0,.3,tau));if(g>0)SR.push([[0,N0,.03],5.2,3.4,hex('#5f95ff'),.42*g]);if(g2>0)SR.push([[0,N0,.03],4.6,2.6,hex('#ffdf9a'),.40*g2]);return o};
 // the shot is opened up around tc so that the whole sequence (arrive, live, burst) fits
 const JG2=(i,tc,tau,y0,cam)=>{const s=SH[i],n=SH[i+1],a=s.t,b=n.t;s.t=tc-2.4;n.t=tc+2.6;try{return JG(i,tc,tau,y0,cam)}finally{s.t=a;n.t=b}};
 const pra2=(tau,o2)=>{const o=JG2(2,38.85,tau,N0,()=>praCam(tau));tembus(o,tau,{s:'33',h:2.35,z:1.42,nama:'Prapanca',c:['#152173','#3a69d8','#94baff'].map(hex),s_:1.45,rt:[-1,0,0],col:mix3(JX(0),[1,1,1],.10),cn:hex('#2f7de0')},o2);return{...o,sun:[.30,.62,.55],az:o.az+70}};
-const ras2=(tau,o2)=>{const o=JG2(1,35.65,tau,N0,()=>({e:[-2.55,N0-7.3+.55*(tau+1.2),1.12],to:[.25,N0+2,2.35],v:.92}));tembus(o,tau,{s:'17,5',h:2.25,z:1.42,nama:'Rasuna Said',rt:[1,0,0],col:mix3(JX(1),[1,1,1],.10),cn:hex('#e0662c')},o2);return{...o,sun:[-.42,.86,.30],az:14}};
+const ras2=(tau,o2)=>{const o=JG2(1,35.65,tau,N0,()=>{const u=ss(-.05,1.7,tau);return{e:mix3([-2.55,N0-7.3+.55*(tau+1.2),1.12],[-3.75,N0-4.3,2.05],u),to:mix3([.25,N0+2,2.35],[.45,N0+3.4,1.50],u),v:.92}});tembus(o,tau,{s:'17,5',h:2.25,z:1.42,nama:'Rasuna Said',rt:[1,0,0],col:mix3(JX(1),[1,1,1],.10),cn:hex('#e0662c')},o2);return{...o,sun:[-.42,.86,.30],az:14}};
 SKF.pr2=t=>pra2(t);SKF.rs2=t=>ras2(t);
 // thin smoke behind something else: estimates over the runners, session duel, readiness rings
 const tipis=(p,rt,w,h,o={})=>kabut(o.L||[],[p[0],p[1],p[2]-1.4],rt,0,null,{ap:o.ap??9,np:o.np??0,tp:o.tp??1,bx:[w*1.5,1.4+h*1.6+(o.np?1:0),1.3],b:{p:[0,1.4,o.dz??.45],b:[w,h,o.dd??.45],a:o.a??2.4}});

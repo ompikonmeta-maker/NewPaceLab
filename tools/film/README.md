@@ -81,10 +81,11 @@ Mockup revisi ke-2 (`docs/mockup/film-gaya-3.html`), di folder kerja yang sama:
 ```
 ./sk.sh s3 960 540 "duel_nila titik1 titik3 lampu2k" "33:pra_nila" "17.5:ras_nila"   # gambar diam
 ./klip.sh                                                                          # frame 24 fps untuk klip ke kl/
+python loncat.py kl rs2 pr2                                                        # cari frame yang mendadak berubah; harus kosong
 python klipmp4.py ../../docs/mockup/film-rute                                      # kl/ -> tembus-*.mp4
 ```
 
 - `asap.js` = asap lukis, kilau, tulisan cahaya, tiang cahaya, ledakan awan (`letus`). `sketsa3.js` = duel, Prapanca, Rasuna Said, tiga ide titik latihan, bendera; `SKF[nama](detik)` untuk klip, dipanggil lewat `nama@awal:akhir:fps#bagian/jumlah`.
-- `kabut.js` = asap bervolume (ray marching setengah resolusi, memakai kedalaman adegan): bentuk tulisan disimpan sebagai peta jarak (`bidang`), alirannya ditelusuri balik per titik (`lacak`). Tiga keadaan dalam satu shader: muncul (`uAp`), terus berasap (`napas`), meledak (`uHt` = titik dan waktu ditembus). `bintik` dan `embun` = kilau putih keemasan. Tebal asap diatur `tp`.
+- `kabut.js` = asap bervolume (ray marching setengah resolusi, memakai kedalaman adegan): bentuk tulisan disimpan sebagai peta jarak (`bidang`), alirannya ditelusuri balik per titik (`lacak`). Tiga keadaan dalam satu shader: muncul (`uAp`), terus berasap (`napas`), meledak (`uHt` = titik dan waktu ditembus). `bintik` dan `embun` = kilau putih keemasan. Kemunculan memakai aliran ledakan yang sama, tebalnya `ta`. `sb` = jauh sebaran, `ek` = tebal ekor asap di belakang pelari (`ekor` di shader, kilaunya `jejakK`), `zr` = batas depan/belakang kotak asap. Tebal asap keseluruhan diatur `tp`.
 - `sketsa4.js` = Rasuna Said dan Prapanca lengkap (`rs2`, `pr2`, detik −1,9 sampai 1,9, 0 = saat ditembus), duel, cincin lampu, dan estimasi dengan asap yang sama. Ledakan bola awan di `asap.js` (`letus`) tidak dipakai lagi.
 - Kibaran umbul-umbul ada di shader `P.gate` (`gerbang.js`), berlaku untuk semua adegan linimasa.
