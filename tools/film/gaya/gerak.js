@@ -2,7 +2,7 @@
 window.BEBAS=true;
 // free mode: nothing starts at the head; those strands leave from the two shoulders instead, two on each side
 FIL.forEach(L=>L.filter(f=>f.hd!=null).forEach((f,i)=>{f.hd=null;f.sh=i%2?1:-1;f.sv=i>>1;f.a=f.b=ji(i%2?'sR':'sL')}));
-const PAGE_={map:[pgy(0),1400*K,pgx(0),787.5*K]};
+const PAGE_={map:[pgy(0),1400*K,pgx(TEGAK?-50:0),787.5*K]},HAL_=TEGAK?{x:323.5,y:722.4,w:420,h:747}:{x:393.5,y:700,w:1400,h:787}; // HAL_: middle and size of the part of the page that fills the screen
 const prog=(vs,fs)=>{const c=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,H+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};const p=gl.createProgram();gl.attachShader(p,c(gl.VERTEX_SHADER,vs));gl.attachShader(p,c(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const U={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);U[a.name.replace('[0]','')]={l:gl.getUniformLocation(p,a.name),t:a.type}}return{p,U}};
 // ===== runners: bones =====
 const RV=LIB+`layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aK;layout(location=3) in vec4 aB;uniform mat4 uB[12];uniform float uOut,uAir;uniform vec2 uTh;uniform vec3 uHp;out vec3 vW,vN,vO,vM;flat out float vK;
@@ -31,8 +31,8 @@ const kf=(K_,t)=>{let i=0;while(i<K_.length-1&&t>=K_[i+1][0])i++;if(i===K_.lengt
 const DUSK=[[0,0],[6.2,0],[10.6,1],[16.6,1],[18.2,.82],[22.4,.82],[25.0,0]],SUN=[[0,[.52,.40,.72]],[5.5,[.52,.50,.64]],[10.8,[-.16,.97,.135]],[16.2,[-.16,.97,.135]],[18.0,[-.80,.22,.40]],[22.4,[-.80,.22,.40]],[25.0,[.52,.55,.64]]],AZ=[[0,26],[5.0,26],[11,4],[16.2,2],[18.2,40],[22.4,38],[25.2,26],[31.5,22]],FG=[[0,.0024],[10.8,.0034],[16.4,.0034],[18,.0026],[24,.0024]];
 // ===== camera on the timeline =====
 CUT.splice(0,9,[T.dive[0],T.dive[1]],[10.2,12.0],[T.duel-.8,T.duel+1.3],[T.today-1.0,T.today+1.2],[26.7,28.3]);
-cams=t=>{const ry=at(RY,Math.min(t,TW)),Hh=Math.max(787*K/2,1400*K/2/ASP)/Math.tan(FOV/2),b=ss(5,8.6,t),sw=Math.sin(t*.9);
- return[{e:[pgx(393.5),pgy(700),Hh],f:[0,0,-1],u:[-1,0,0],v:FOV},
+cams=t=>{const ry=at(RY,Math.min(t,TW)),Hh=Math.max(HAL_.h*K/2,HAL_.w*K/2/ASP)/Math.tan(FOV/2),b=ss(5,8.6,t),sw=Math.sin(t*.9);
+ return[{e:[pgx(HAL_.x),pgy(HAL_.y),Hh],f:[0,0,-1],u:[-1,0,0],v:FOV},
   {e:[lerp(-.7,-1.9,b)+.25*sw,ry-lerp(9.5,5.4,b),lerp(3.6,1.35,b)],to:[lerp(.2,.7,b),ry+14,lerp(3.2,2.7,b)],v:lerp(.72,.90,ss(5,7,t)*(1-ss(9.4,11,t)))},
   {e:[-.75+.05*(t-13),ry-4.4,1.0],to:[.15,ry+6,2.75],v:.80},
   {e:[4.5+2.0*ss(22.3,23.6,t),ry+.45+.06*(t-20)-1.6*ss(22.3,23.6,t),1.0],to:[0,ry-.1+.06*(t-20),1.56],v:.86},
@@ -45,7 +45,7 @@ function garis(t){ // timeline scene
  const day=t>=45,pg=day?1:1-ss(2.6,4.9,t),c=camera(t),ry=at(RY,Math.min(t,TW)),w=world(t);if(t>=3.2&&t<5&&!GB.length){gerbang('umbul',gateList(6))}place(t);naik(t);w(c.e);plasma(t);gl.bindBuffer(gl.ARRAY_BUFFER,PLB);gl.bufferSubData(gl.ARRAY_BUFFER,0,PD,0,pn*12);LF.n=0;GR.n=RUM;
  const pt=1-pg,cp=[runner(RUN[0],t).x+1.2,ry],R=pt<=0?0:c.e[2]*1.5*pt/Math.max(1-pt,.004);Object.assign(G,{uPg:pg,uPr:R,uPc:cp,uPage:PG,uMap:PAGE_.map,uYw:[c.e[1]-6,1],uGh:1-pg,uGust:ry+1});
  const wz=day?-1:t<4.0?-1:lerp(-.02,2.1,ss(4.0,5.1,t)),show=!day&&t>=4.0,all=!day&&t>=5.1;const caps=[];for(let i=0;i<cap.length;i+=12)if(cap[i+11]>.5||(!all&&cap[i+11]<.5))caps.push(...cap.slice(i,i+12));CP.set(caps);
- const sr=lerp(44,470,pg*pg),far=pg*pg;return{e:c.e,to:add(c.e,mul(c.b[2],-1)),up:c.b[1],fov:c.v,near:Math.max(.12,c.e[2]*.08),dusk:kf(DUSK,t),sun:kf(SUN,t),az:kf(AZ,t)+t*.12,fog:kf(FG,t)*(1-pg),t,water:1,men:[],rig:show?RUN.map((r,i)=>pose_(i,runner(r,t),0,t>17&&t<22.8?(i===F.fast?0:-.10)*0:0)):null,wz:all?1e5:wz,sc:mix3([0,ry+14,0],[pgx(393.5),pgy(700),0],far),sr,white:day?1-ss(45,46,t):0,capWz:show?Math.max(wz,0):0}}
+ const sr=lerp(44,470,pg*pg),far=pg*pg;return{e:c.e,to:add(c.e,mul(c.b[2],-1)),up:c.b[1],fov:c.v,near:Math.max(.12,c.e[2]*.08),dusk:kf(DUSK,t),sun:kf(SUN,t),az:kf(AZ,t)+t*.12,fog:kf(FG,t)*(1-pg),t,water:1,men:[],rig:show?RUN.map((r,i)=>pose_(i,runner(r,t),0,t>17&&t<22.8?(i===F.fast?0:-.10)*0:0)):null,wz:all?1e5:wz,sc:mix3([0,ry+14,0],[pgx(HAL_.x),pgy(HAL_.y),0],far),sr,white:day?1-ss(45,46,t):0,capWz:show?Math.max(wz,0):0}}
 // ===== Jakarta =====
 const CT_={};const KM_=[5,17.5,33,41.7];
 function dek(X,wall,y0,y1,z){box.length=0;const con=hex('#e9e4da'),as=hex('#a6abc4');pushBox([-3000,-400,z-.4],[6000,0,0],[0,6000,0],[0,0,.38],hex('#a9b98e'),4,.02);pushBox([-X,y0,-1],[2*X,0,0],[0,y1-y0,0],[0,0,1],as,4,.8);
@@ -70,6 +70,6 @@ let cKey='';function jakarta_(t){let i=0;while(i<SH.length-1&&t>=SH[i+1].t)i++;c
 let PG,RUM=0;function draw(t){t=clamp(t,0,48);if(t>=JT&&t<45){render(jakarta_(t));return}let op=0;if(t>JT-1.75&&t<JT){op=ss(JT-1.7,JT-.55,t);const o=jakarta_(t);o.only=1;render(o);CITY=null}CITY=null;const o=garis(t);if(op)o.port=op;use('cap',{uWz:o.capWz});render({...o})}
 async function siap(w,h){const a=await(await fetch('rig.bin')).arrayBuffer(),x=await(await fetch('rig.idx')).arrayBuffer(),m=await(await fetch('rig.json')).json(),v=vao();buf(new Float32Array(a));attr(0,3,11,0);attr(1,3,11,3);attr(2,1,11,6);attr(3,4,11,7);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,x,gl.STATIC_DRAW);gl.bindVertexArray(null);RIG={v,men:m.men};for(const q of m.men)q.inv=frames(q.rest).map(invR);
  const im=new Image;im.src='sky.png';im.src='awan.png';await im.decode();G.uSky=tex(im);for(let l=0;l<3;l++)FACE.push(tex(muka(0,l)),tex(muka(1,l)));BRD=tex(janggut(m.men[0].jaw));
- const pi=new Image;pi.src='page.png';await pi.decode();window.PGI=pi;PG=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,PG);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,pi);gl.generateMipmap(gl.TEXTURE_2D);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
+ const pi=new Image;pi.src=TEGAK?'pagetegak.png':'page.png';await pi.decode();window.PGI=pi;PG=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,PG);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,pi);gl.generateMipmap(gl.TEXTURE_2D);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
  _s=3;const g=[];for(let i=0;i<17000;i++){const s=rnd()<.5?-1:1,f=i>=9000,X=6.36+rnd()*1.9;g.push(s*X,f?100+rnd()*110:rnd()*26,0,(.12+rnd()*.34)*(1+(X-6.3)*.25),rnd()*3.14,(rnd()-.5)*.5+.25,(rnd()-.5)*.4,rnd())}GR.set(g);RUM=GR.n;
  const need=window.PERLU||KM_;for(const[km,z,X,wl]of[[5,-19,3.9,1],[17.5,-19,3.9,1],[33,-19,3.9,1],[41.7,-.9,8.2,0]])if(need.includes(km))await kota(km,z,X,wl);size(w,h)}

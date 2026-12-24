@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: revisi per bagian: bagian 1 disetujui, bagian 2–9 menunggu masukan, tempat komet menunggu pilihan A/B/C (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: film utuh landscape dan tegak jadi, menunggu persetujuan untuk dipasang (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -148,17 +148,19 @@ Gambar bagian 3, 4, dan 7–9 tidak berubah. **[keputusan dashboard]** lama tiap
 **Bagian 1 disetujui** (omPik 24 Des: "Sudah pas"). Menunggu: masukan bagian 2–9 (bagian 6 memakai lorong baru), lalu "gas" untuk menggabung film utuh 1280×720.
 Film tetap belum boleh dipasang di dashboard.
 
-**Komet (24 Des).** omPik mengirim video acuan: komet dengan ujung merah terang, ekor panjang, kilau putih, emas, biru, merah; bertanya cocok di bagian mana.
-Mockup tiga tempat: [`film-gaya-6.html`](mockup/film-gaya-6.html), klip `film-rute/komet-a..c.mp4`, kode `tools/film/gaya/komet.js`. Video acuan tidak disimpan di repo.
+**Komet dibatalkan (24 Des).** omPik sempat meminta komet seperti di video acuan; mockup tiga tempat sudah dibuat (commit `5f0bac3`), lalu omPik memutuskan:
+"ga usah ada adegan komet, bungkus gas". Mockup dan kodenya dikeluarkan dari repo.
 
-| Pilihan | Tempat | Catatan |
+**Film utuh (24 Des).** Sembilan bagian digabung tanpa perubahan isi: [`film-gaya-6.html`](mockup/film-gaya-6.html).
+
+| Bentuk | Berkas | Ukuran |
 |---|---|---|
-| **A (saran)** | adegan baru 4,2 detik di antara bagian 5 dan 6, "Malam sebelum lomba" | komet terlihat utuh; film jadi 53,1 detik |
-| B | akhir bagian 5, komet jatuh ke gerbang 42K | tertutup menara, rasi, dan angka hari |
-| C | bagian 4, di belakang duel sesi | hanya terlihat sebagian |
+| Landscape | [`film-utuh.mp4`](mockup/film-rute/film-utuh.mp4) | 1280×720, 48,9 detik, 30 fps, tanpa suara |
+| Tegak (omPik: "buat juga untuk versi portrait") | [`film-utuh-tegak.mp4`](mockup/film-rute/film-utuh-tegak.mp4) | 720×1280, waktu dan isi sama |
 
-**[keputusan dashboard]** kepala biru = Taofik, kepala merah = Reza; warna langit malam; jumlah kilau; lama adegan A; teks "Malam sebelum lomba, Sabtu, 12 Juni 2027" (sehari sebelum lomba).
-Belum masuk ke film. Menunggu: pilihan tempat, lalu "gas".
+Versi tegak disusun ulang, bukan dipotong: halaman pembuka dan penutup berbentuk HP; stickman bertumpuk atas-bawah saat salto; cincin lampu lebih kecil dengan tulisan di atasnya;
+pace Reza dan Taofik bertumpuk; angka hari di atas rasi; nama jalan di atas angka KM; kamera lebih lebar supaya keduanya tetap terlihat.
+**[keputusan dashboard]** semua letak dan kamera versi tegak. Belum: pasang di dashboard, data asli, uji kelancaran di laptop dan HP. Masing-masing perlu "gas" sendiri.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

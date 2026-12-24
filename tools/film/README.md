@@ -116,6 +116,9 @@ Pembuka, cincin, lokasi lomba, dan gerbang yang baru; bagian lain tetap memakai 
 ./bagian.sh ../../docs/mockup/film-rute 1 2 6             # klip per bagian; frame yang sudah ada tidak digambar lagi
 ULANG=1 ./bagian.sh ../../docs/mockup/film-rute 7         # setelah mengubah adegan 7: gambar ulang bagian itu saja
 W=1280 H=720 BG=gbr5 ./bagian.sh '' 1 2 3 4 5 6 7 8 9     # frame film utuh, empat proses (6a dan 6c = gerbang lain)
+python gabung.py gbr5 film.mp4 22                         # sembilan bagian jadi satu film
+node halaman-tegak.js                                     # pagetegak.png, halaman bentuk HP (sekali saja, perlu page.png)
+W=720 H=1280 BG=gbr6 ./bagian.sh '' 1 2 3 4 5 6 7 8 9     # film tegak 9:16; bentuknya mengikuti W dan H
 python lonjak4.py bg                                      # frame yang berubah mendadak; harus hanya bagian 6 detik 0,00 dan bagian 9 detik 1,93
 node nama.js                                              # nama di film4.js yang bentrok dengan skrip lain; harus kosong
 ```
@@ -125,14 +128,4 @@ node nama.js                                              # nama di film4.js yan
 - `cincin4` = cincin yang meledak (`TC4` = detik ditembus). `tembus4` = angka + satuan KM. `RS4` dan `PR4` = tempo Rasuna Said dan Prapanca.
 - `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba (B dipakai), `start4` = bagian 6: masuk ke lorong. `G.uLt` = kaca yang menyala saat siang (0 = hanya mengikuti senja).
 - `film3.js`, `gaya.js`, `gerbang.js`, dan `kabut.js` ikut berubah (posisi mendarat, gerbang yang tumbuh dari tanah). Kode persis film 48 detik ada di commit `3638b15`.
-
-### Komet (`komet.js`, mockup)
-
-```
-node film48d.js FILM.html 960 540 OUT k:a:2.4                      # satu gambar: adegan a, detik 2,4
-node film48d.js FILM.html 960 540 OUT k:a:0:126:1                  # semua frame adegan a (a 126, b 84, c 135 frame)
-```
-
-- `kometLangit` menggambar komet ke satu tekstur di depan langit, jadi komet lewat di belakang awan dan ikut terpantul di air dan kaca. `h1` = kepala biru, `h2` = kepala merah, `a` = arah ekor, `cu` = lengkungnya, `red` = seberapa jauh kepala merah sudah memisah.
-- `G.uNt` = suasana malam (0 = sama persis dengan sebelumnya), `G.uKo` = terang komet. Keduanya kembali ke 0 di `bersihK`.
-- `malam` = pilihan A, `jatuh` = pilihan B, `duelK` = pilihan C. Belum dipakai `film4.js`.
+- Versi tegak: `TEGAK` (`gaya.js`) menyala kalau layar lebih tinggi daripada lebar. `kt` = kamera yang sama dengan lensa lebih lebar, mundur sedikit, dan lebih ke tengah jalan. `HAL_` = bagian halaman yang mengisi layar. Letak teks, cincin, rasi, dan angka punya nilai sendiri di samping nilai landscape, jadi versi landscape tidak berubah.

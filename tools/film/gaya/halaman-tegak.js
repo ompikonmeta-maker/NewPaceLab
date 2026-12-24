@@ -1,0 +1,3 @@
+// node halaman-tegak.js -> pagetegak.png: the dashboard page as a phone shows it, for the upright film. Needs page.png in the same folder.
+// Same scale and same place of the timeline as page.png, 50 px lower; the phone column is 420 px wide around "Hari ini".
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:788},deviceScaleFactor:2.5});await p.goto('file://'+__dirname+'/halaman-tegak.html');await p.waitForTimeout(400);await p.screenshot({path:__dirname+'/pagetegak.png',clip:{x:0,y:0,width:1400,height:787.2}});await b.close()})()
