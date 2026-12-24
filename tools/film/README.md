@@ -46,4 +46,6 @@ python kota.py 33 1700 kota_33 KERJA                            # gedung asli di
 node still.js film-c.html 1600 900 2 siang lampu sesi tokoh wajah kota kotasenja
 ```
 
+Gerbang jarak: `gerbang.js` (G1 `balon`, G2 `umbul`, G3 `cahaya`), adegan `gerbang gerbangsenja`, dipilih lewat `GAYA=umbul node still.js …`. Adegan lain masih memakai gerbang kotak dari `film.js`.
+
 Wajah: `kepala.py` = bentuk kepala, rambut, jenggot, kacamata; `muka.js` = mata, alis, mulut, janggut tipis yang dilukis. Adegan periksa: `t34 tsamping tsenja` (Taofik), `r34 rsamping rsenja` (Reza). `"lv"`: 0 wajah lengkap, 1 tanpa mata dan mulut, 2 juga tanpa alis (bawaan). Garis plasma: 16 panjang (bawaan), `PLASMA=0` = 57 pendek seperti film C lama.

@@ -49,7 +49,7 @@ function build(t){box.length=cap.length=txt.length=0;const n=night(t),pg=1-n,ry=
    pushBox(add(o,mul(out,-.012)),mul(out,dep+.02),[0,ly,0],mul(up,h),c,1,h,ms<=NOW?1:0,1)}}
  if(!day&&n>.02){
   const panel=[.012,.015,.022],post=(x,y,h)=>pushBox([x-.15,y-.15,0],[.3,0,0],[0,.3,0],[0,0,h],panel,2);
-  const gate=(y,a,b,big)=>{if(Math.abs(y-ry)>190||y<ry-30)return;const h=big?9.3:9.4;post(-6.05,y,h);post(6.05,y,h);pushBox([-6.2,y-.14,h-(big?2.4:2.0)],[12.4,0,0],[0,.28,0],[0,0,big?2.4:2],panel,2);T3(a,[0,y-.17,h-(big?1.2:.82)],big?1.7:1.02,1,1.5);if(b)T3(b,[0,y-.17,h-1.58],.42,1,1.1)};
+  const gate=(y,a,b,big)=>{if(window.TANPA||Math.abs(y-ry)>190||y<ry-30)return;const h=big?9.3:9.4;post(-6.05,y,h);post(6.05,y,h);pushBox([-6.2,y-.14,h-(big?2.4:2.0)],[12.4,0,0],[0,.28,0],[0,0,big?2.4:2],panel,2);T3(a,[0,y-.17,h-(big?1.2:.82)],big?1.7:1.02,1,1.5);if(b)T3(b,[0,y-.17,h-1.58],.42,1,1.1)};
   for(const p of F.phases.slice(1))gate(wy(p.a)-WK/2,p.name,'minggu '+p.a+' – '+p.b);
   for(const e of F.events)if(e.ms>NOW&&e.ms<F.weeks)gate(wy(e.ms)+WK*.18,e.label,e.date);
   // the light board
