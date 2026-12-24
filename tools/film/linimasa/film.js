@@ -77,9 +77,11 @@ const NS=PLS?120:36,NV=RUN.length*FIL[0].length*(NS*2+4),PD=new Float32Array(NV*
 function plasma(t){pn=0;const day=t>=45,go=day?0:ss(T.go,T.go+1.2,t)*(window.BEBAS?1-ss(30.2,31.2,t):1),hk=window.BEBAS?1-.72*ss(10.2,11.2,t)*(1-ss(15.8,17,t)):1,hg=window.BEBAS?1-ss(10,10.8,t)*(1-ss(16.3,17.2,t)):1,hop=ss(4.3,5.2,t)*(1-ss(9.6,11,t)),A=[0,0,0],B=[0,0,0];const k0=day?0:ss(2.4,3.6,t);
  RUN.forEach((r,ri)=>{const q=runner(r,t),L=PLEN*(2.7+hop*9+go*42)*Math.min(q.s,6)*Math.max(ss(.0,.8,t)*.9,k0),wd=(1+hop*1.2+go*4.5)*Math.min(q.s,9),y=window.BEBAS?q.y:at(RY,Math.min(t,TW));
   if(!day&&!window.BEBAS&&y>END+.5)return;for(const f of FIL[ri]){const ph=f.sd*40;let prev=null;const pts=[];for(let i=0;i<=NS;i++){const u=Math.pow(i/NS,1.15),d=u*2.7*PLEN,p=q.ph-d/STR;J(p,f.a,A);J(p,f.b,B);let x=lerp(A[0],B[0],f.t),yy=lerp(A[1],B[1],f.t),z=lerp(A[2],B[2],f.t);if(PLS)yy*=1-ss(.04,.34,u);if(window.BEBAS&&/^[we]/.test(JN[f.a])){const sg=JN[f.a][1]==='L'?-1:1;x=lerp(x,sg*Math.max(sg*x,.27),ss(-.01,.05,u))} // arms: pass beside the body, not through it
+     if(f.sh){ // shoulder: over the cap of the shoulder, then back, a little outward and down so it never crosses the head
+      const e=u*L/q.s,a=.35+Math.min(1,e/.20)*1.45,o=Math.max(0,e-.20),s=ss(0,.42,u);x=A[0]+f.sh*(.012+.030*f.sv+.34*s);yy=A[1]*(1-ss(.04,.34,u))+.095*Math.cos(a)-o+e;z=A[2]-.075+.085*Math.sin(a)-.055*f.sv-.46*s}
      if(f.hd!=null){ // head: air that slides over the hair from the forehead and leaves at the back
       const e=u*L*hk/q.s,a=.95+Math.min(1,e/.17)*1.35,r=Math.sin(a)*(1-.25*ss(.2,2,e));x=A[0]+.097*r*Math.cos(f.hd);yy=A[1]+.012+.116*Math.cos(a)-Math.max(0,e-.17)+e;z=A[2]+.004+.124*r*Math.sin(f.hd)}
-     const am=(f.hd!=null?.13*ss(.05,.8,u):f.sp+.115*Math.pow(u,1.2))*.8*(1+go*2)*(PLS?.85:1),hf=PLS?.12:.5,lf=PLS?.62:1,yw=y/ (1+hop*3+go*12)-d,tm=t*2.2;
+     const am=(f.sh?.008+.13*ss(.10,.9,u):f.hd!=null?.13*ss(.05,.8,u):f.sp+.115*Math.pow(u,1.2))*.8*(1+go*2)*(PLS?.85:1),hf=PLS?.12:.5,lf=PLS?.62:1,yw=y/ (1+hop*3+go*12)-d,tm=t*2.2;
      x+=am*(Math.sin(yw*3.1*lf+ph+tm*1.1)+hf*Math.sin(yw*7.3+ph*2-tm*1.7));z+=am*(Math.sin(yw*2.6*lf+ph*1.3-tm)+hf*Math.sin(yw*8.1+ph*.7+tm*2.1)+.7*u*(f.hd!=null?hk:1));z=Math.max(z,.03);
      const wx=q.s;pts.push([q.x+q.side[0]*x*wx+q.up[0]*z*wx,q.y+yy*wx-u*L*(f.hd!=null?hk:1),q.z+q.side[2]*x*wx+q.up[2]*z*wx+.02])}
    if(PLS&&f.hd==null)for(let k=0;k<2;k++){const o=pts.map(q=>q.slice());for(let i=1;i<NS;i++){const h=Math.min(i,NS-i,7);for(let c=0;c<3;c++){let v=0;for(let j=i-h;j<=i+h;j++)v+=o[j][c];pts[i][c]=v/(2*h+1)}}}

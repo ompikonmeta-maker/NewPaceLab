@@ -65,3 +65,13 @@ python gabung.py gbr film.mp4
 - `gerak.js` = waktu, kamera, tulang, halaman yang berubah jadi dunia lukis (`uPg`), jendela Jakarta di dalam gerbang 42K, empat lokasi, konfeti.
 - `halaman.html` = kanvas + teks. `film.js` tetap sumber data dan jalan; perilaku khusus film ini hanya aktif kalau `window.BEBAS`.
 - `draw(t)` selalu memberi gambar yang sama untuk `t` yang sama, jadi bisa diputar langsung atau direkam.
+
+Gambar diam untuk mockup revisi (`docs/mockup/film-gaya-2.html`), di folder kerja yang sama:
+
+```
+python rangka.py ramai ramai                                  # tiga orang ringan untuk kerumunan: ramai.bin, ramai.idx, ramai.json
+./sk.sh fin 1280 720 "labelA lampu1 buka1" "5:lomba2" "41.7:akhir1"  # nama adegan; "km:nama" untuk lokasi Jakarta
+```
+
+- `drama.js` = kain dan kertas, kepingan halaman, angka awan, angka plasma, lampion, kerumunan, cahaya. `sketsa.js` dan `sketsa2.js` = susunan tiap gambar.
+- Plasma tidak lagi mulai di kepala; empat helainya pindah ke kedua bahu (`f.sh` di `film.js`, diaktifkan di `gerak.js`). Film lama tidak berubah.

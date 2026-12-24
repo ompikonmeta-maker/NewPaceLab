@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C: alur kasar jadi; gaya anime P1 dipilih, wajah menunggu persetujuan (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: animasi kasar jadi, mockup revisi menunggu pilihan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -78,7 +78,14 @@ Belum: versi tegak HP, render halus Jakarta (adegan 2, 3, 6, 9), lampu/sesi/esti
 gambar halaman dari dashboard asli, versi ringkas, uji kelancaran di laptop omPik. Menunggu: alur dan tempo disetujui.
 omPik minta gaya visual Your Name (Shinkai). Mockup: [`film-gaya.html`](mockup/film-gaya.html), kode `tools/film/gaya/`.
 Siang + senja, Jakarta digambar langsung (render Blender tidak perlu lagi). **P1 pelari anime dipilih.** Wajah: Taofik berkacamata + janggut tipis, Reza berjenggot penuh, tanpa topi (rambut masih tebakan). Wajah tanpa mata, alis, dan mulut; area mulut Reza tanpa rambut. Plasma 16 garis (kepala: mengalir di atas rambut), 1,6× lebih panjang, berkilau. Menunggu: "gas" animasi kasar. **Gerbang jarak:** gerbang kotak ditolak (24 Des); **G2 umbul-umbul bambu dipilih** (G1 balon lomba dan G3 lengkung cahaya tidak dipakai). Fase yang mulai tepat setelah lomba ditulis di kain lomba itu ("23 Jan · lalu Absorb") [keputusan dashboard]. **"Gas" animasi kasar (24 Des):** [`gaya-kasar.mp4`](mockup/film-rute/gaya-kasar.mp4), 48 dtk 720p, semua digambar WebGL termasuk Jakarta (km 5, 17,5, 33, dan finish). Halaman berubah jadi dunia lukis dari kaki pelari; gerbang 42K jadi pintu ke Jakarta; tangan terangkat di finish [keputusan dashboard].
-Menunggu: penilaian tempo dan urutan adegan. Belum: uji kelancaran di laptop, perkecil data kota dan pelari, versi tegak, data asli. **Belum boleh dipasang di dashboard.**
+**Masukan omPik (24 Des)** atas animasi kasar: label km/pace/nama jalan terlalu polos; papan lampu terlalu standar; stickman awal kehilangan
+satu kaki; perpindahan 2D ke 3D, masuk hari lomba, dan finish kurang dramatis; tempo; kamera. Lalu: "aliran plasma yang ada di kepala,
+tolong pindahkan ke bahu kanan dan kiri".
+Mockup revisi: [`film-gaya-2.html`](mockup/film-gaya-2.html) (gambar diam). Sudah dibetulkan di kode: kaki (stickman terbenam di bawah
+halaman) dan plasma (tidak ada lagi yang mulai di kepala). Usulan: label **A** perlengkapan lomba (saran) atau **B** tulisan cahaya; lampu
+**L1** lampion (saran), **L2** cincin cahaya, atau **L3** cuaca; halaman pecah lalu jatuh dari langit; hitung mundur 172 ke 0 sebagai awan;
+start bersama kerumunan saat matahari terbit; finish dengan penonton, pita, meriam konfeti, balon; tempo baru dengan tiga gerak lambat.
+Menunggu: pilihan label, pilihan lampu, dan "gas" untuk membuat ulang animasi 48 detik. Belum: uji kelancaran di laptop, perkecil data kota dan pelari, versi tegak, data asli. **Belum boleh dipasang di dashboard.**
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

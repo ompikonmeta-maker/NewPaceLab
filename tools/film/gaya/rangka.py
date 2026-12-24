@@ -1,7 +1,7 @@
 """Rigged anime runners for the film: one rest mesh per person, two bones per vertex, moved in the browser by the joints of stick.py.
 python rangka.py OUT   -> OUT.bin (vertices: pos3 normal3 part boneA boneB weightB flutter), OUT.idx (uint32), OUT.json"""
 import sys,json,os,numpy as np
-sys.argv=[sys.argv[0],sys.argv[1]]; H=os.path.dirname(os.path.abspath(__file__))
+RAMAI=sys.argv[2:]==["ramai"]; sys.argv=[sys.argv[0],sys.argv[1]]; H=os.path.dirname(os.path.abspath(__file__))
 src=open(H+'/orang.py').read(); src=src[:src.index('out=[];meta=[]')]; exec(src)   # surf, nz, head, jaw, rx, rz
 import fast_simplification as FS
 BONE='badan kepala pahaL betisL kakiL lenganL hastaL pahaR betisR kakiR lenganR hastaR'.split(); B={n:i for i,n in enumerate(BONE)}
@@ -13,12 +13,13 @@ def rest():
         h=hp+[sg*.070,0,0]; k=h+dr(14,0)*.462; J['h'+q],J['k'+q],J['t'+q]=h,k,k+dr(14-42,0)*.462
         s=ch+Tor@np.array([sg*.122,0,-.014]); ua,el=-6,88; J['s'+q]=s; J['e'+q]=s+Tor@dr(ua,sg*.34)*.275; J['w'+q]=J['e'+q]+Tor@nz([-sg*.10,np.sin(np.radians(ua+el)),-np.cos(np.radians(ua+el))])*.245
     J['head']=ch+rx(-4.8)@np.array([0,.022,.062+.138+.040]); return J
-def person(seed,hair):
+LOD=.035 if RAMAI else 1. # ramai = light people for the crowd
+def person(seed,hair,hijab=False):
     J=rest(); O=[]; up=nz(J['chest']-J['hip']); rt=np.array([1.,0,0]); fw=nz(np.cross(up,rt)); c=J['chest']; hp=J['hip']; R=np.stack([rt,fw,up],1)
     def add(part,it,w,vx=.0065,k=.02,cut=None,hole=None,keep=.45): # w(V) -> boneA, boneB, weightB, flutter
         V,N,F=surf(it,vx,k,cut=cut,hole=hole); O.append(pack(part,V,F,w,keep,N))
     def pack(part,V,F,w,keep,N0):
-        V=V.astype('f4'); F=F.astype('i4')
+        V=V.astype('f4'); F=F.astype('i4'); keep=max(.004,keep*LOD)
         if keep<1:
             V2,F2=FS.simplify(V,F,target_reduction=1-keep)
             from scipy.spatial import cKDTree
@@ -43,11 +44,14 @@ def person(seed,hair):
     add(1,[(c+up*.005,R,(.152,.096,.070)),(c-up*.13-fw*.010,R,(.150,.107,.16)),(hp+up*.16-fw*.010,R,(.139,.102,.16)),(hp+up*.045+fw*.004,R,(.143,.102,.090)),(hp-up*.01+fw*.020,R,(.156,.110,.170)),(J['sL']*.86+c*.14,J['sR']*.86+c*.14,.050,.050),(c+up*.03,c+up*.055,.080,.060)]+[(J['h'+q],J['h'+q]+nz(J['k'+q]-J['h'+q])*.25,.084,.097) for q in'LR'],cloth,vx=.0055,k=.05,cut=(hp-up*.070,-up),hole=(c+up*.098+fw*.030,R,(.070,.074,.062)),keep=.40)
     add(0,[(c,R,(.138,.084,.060)),(c+up*.02,c+up*.05,.070,.050)],one('badan'),k=.04); add(2,[(hp-up*.035+fw*.008,R,(.132,.086,.080)),(J['hL'],J['hR'],.074,.074)],one('badan'),k=.05)
     hd=J['head']; hc=hd+np.array([0,.012,-.004]); nk=lambda V:(B['badan'],B['kepala'],ss(.03,.13,(V-c)@up),0.); add(0,[(c+up*.03,hc-np.array([0,.014,.045]),.056,.050)],nk,k=.02)
-    for p,V,N,F in head('reza' if hair else 'taofik',seed): O.append(pack(p,V+hc,F,(lambda V:(B['kepala'],B['kepala'],0.,ss(.06,.16,V[:,2]-hc[2])*.5)) if p==6 else one('kepala'),{6:.40,7:.45,9:.6}.get(p,.6),N))
+    if hijab: add(10,[(hc+np.array([0,-.014,.010]),R,(.099,.121,.132)),(c+up*.05,hc-np.array([0,.02,.05]),.088,.082),(c+up*.015,R,(.158,.112,.085)),(c-up*.05+fw*.03,R,(.120,.085,.09))],lambda V:(B['badan'],B['kepala'],ss(.03,.13,(V-c)@up),ss(.0,-.12,(V-c)@up)*.5),k=.05,hole=(hc+np.array([0,.112,-.016]),R,(.060,.085,.086)),keep=1.)
+    for p,V,N,F in head('reza' if hair else 'taofik',seed):
+        if RAMAI and (p==8 or hijab and p in(6,7) or p==7): continue
+        O.append(pack(p,V+hc,F,(lambda V:(B['kepala'],B['kepala'],0.,ss(.06,.16,V[:,2]-hc[2])*.5)) if p==6 else one('kepala'),{6:.40,7:.45,9:.6}.get(p,.6),N))
     return J,hc,O
 vs=[];ix=[];meta=[];nv=ni=0
-for name,seed,hr in(('taofik',3,0),('reza',14,1)):
-    J,hc,O=person(seed,hr); s=ni
+for name,seed,hr,hj in((('a',3,0,0),('b',14,1,0),('c',3,0,1)) if RAMAI else (('taofik',3,0,0),('reza',14,1,0))):
+    J,hc,O=person(seed,hr,hj); s=ni
     for V,F in O: vs.append(V); ix.append((F+nv).astype('u4').ravel()); nv+=len(V); ni+=F.size
     meta.append(dict(name=name,jaw=jaw('reza' if hr else 'taofik'),hc=hc.tolist(),start=s,n=ni-s,rest={k:v.tolist() for k,v in J.items()})); print(name,(ni-s)//3,'segitiga',nv,'titik')
 np.concatenate(vs).tofile(sys.argv[1]+'.bin'); np.concatenate(ix).tofile(sys.argv[1]+'.idx'); json.dump(dict(bone=BONE,men=meta),open(sys.argv[1]+'.json','w'))
