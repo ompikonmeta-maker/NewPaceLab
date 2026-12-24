@@ -43,5 +43,7 @@ Mesin WebGL kedua dengan langit lukis dan cel shading; memakai data dan jalan da
 python awan.py                                                  # awan.png, langit panorama (±85 dtk)
 python orang.py lari '[["t0",0.02,3,0],["r0",0.55,14,1]]'       # dua pelari (butuh bpy lewat stick.py)
 python kota.py 33 1700 kota_33 KERJA                            # gedung asli di sekitar km 33; juga 17.5
-node still.js film-c.html 1600 900 2 siang lampu sesi tokoh stick kota kotasenja
+node still.js film-c.html 1600 900 2 siang lampu sesi tokoh wajah kota kotasenja
 ```
+
+Wajah: `kepala.py` = bentuk kepala, rambut, jenggot, kacamata; `muka.js` = mata, alis, mulut, janggut tipis yang dilukis. Adegan periksa: `t34 tsamping tsenja` (Taofik), `r34 rsamping rsenja` (Reza).
