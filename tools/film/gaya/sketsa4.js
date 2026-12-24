@@ -1,0 +1,20 @@
+// The two places on the race route with the volume smoke of kabut.js
+const TPT=(s,h,z,w)=>{const L=[];let X=-lebar(s)*h/2;for(const ch of s){const nar=ch===':'||ch===',',adv=(nar?.42:.74)*h,gw=nar?.42:.60;for(const st of DG[ch]||[]){const f=crv(st);for(let i=0;i<=16;i++){const a=f(i/16);L.push([X+(.07+a[0]*gw)*h,z+a[1]*h])}}X+=adv}return L};
+const KC=15,TA=-1.75,tembus=(o,tau,D,o2={})=>{const{s,h,z,nama,rt,col,cn}=D,H_=sentuh(tau,N0),t0=p=>t0K(p,H_,KC),nA=tau-(o2.ta??TA),dr=(x,y)=>nA-.09-Math.hypot(x*.62,y-2.2)/11;
+ if(nA<=0)return o;if(tau<.8&&nA>.03)cahaya(s,[0,N0,z],h,col,rt,{lf:p=>ss(0,.10,dr(p[0],p[2]))*(1-ss(.05,.34,tau-t0(p))),w:1.25});
+ const hid=tau>-.25,H2=hid?{ht:H_.ht,tr:[H_.tr[0]+.03,H_.tr[1]+.03,KC,tau]}:{ht:[0,2.2,0,2.2],tr:[0,0,-9,-(nA-.14)]};if(tau<.6)tulNama(nama,[0,N0-.02*rt[0],.55],.62,cn,rt,H2);
+ kabut([{s,h,z},{nama,h:.62,z:.55}],[0,N0,0],rt,tau,H_,{kc:KC,gl:mul(col,1.2),ap:nA,c:D.c,b:{p:[0,2.5,.90],b:[4.4,2.3,.80],a:o2.lb??1}});
+ const P_=[...TPT(s,h,z).map(q=>[q[0]*rt[0],N0,q[1]])];for(let i=0;i<26;i++)P_.push([((i+.5)/26-.5)*3.6,N0,.75]);
+ if(nA<2.6)bintik(P_,tau,{ht:[0,2.2,0,2.2],tr:[tau-nA,tau-nA]},22,{k:5,sd:77,l:.55,v:1.25,s:D.s_||1});embun(P_,tau,tau-nA,H_,KC,{f:rt[0],s:D.s_||1});bintik(P_,tau,H_,KC,{k:10,s:D.s_||1});
+ const g=ss(.02,.16,tau)*(1-ss(.9,2.0,tau)),g2=ss(0,.08,nA)*(1-ss(.2,.8,nA))*.7+.18*ss(.2,.6,nA)*(1-ss(0,.3,tau));if(g>0)SR.push([[0,N0,.03],5.2,3.4,hex('#5f95ff'),.42*g]);if(g2>0)SR.push([[0,N0,.03],4.6,2.6,hex('#ffdf9a'),.40*g2]);return o};
+// the shot is opened up around tc so that the whole sequence (arrive, live, burst) fits
+const JG2=(i,tc,tau,y0,cam)=>{const s=SH[i],n=SH[i+1],a=s.t,b=n.t;s.t=tc-2.4;n.t=tc+2.6;try{return JG(i,tc,tau,y0,cam)}finally{s.t=a;n.t=b}};
+const pra2=(tau,o2)=>{const o=JG2(2,38.85,tau,N0,()=>praCam(tau));tembus(o,tau,{s:'33',h:2.35,z:1.42,nama:'Prapanca',c:['#152173','#3a69d8','#94baff'].map(hex),s_:1.45,rt:[-1,0,0],col:mix3(JX(0),[1,1,1],.10),cn:hex('#2f7de0')},o2);return{...o,sun:[.30,.62,.55],az:o.az+70}};
+const ras2=(tau,o2)=>{const o=JG2(1,35.65,tau,N0,()=>({e:[-2.55,N0-7.3+.55*(tau+1.2),1.12],to:[.25,N0+2,2.35],v:.92}));tembus(o,tau,{s:'17,5',h:2.25,z:1.42,nama:'Rasuna Said',rt:[1,0,0],col:mix3(JX(1),[1,1,1],.10),cn:hex('#e0662c')},o2);return{...o,sun:[-.42,.86,.30],az:14}};
+SKF.pr2=t=>pra2(t);SKF.rs2=t=>ras2(t);
+// thin smoke behind something else: estimates over the runners, session duel, readiness rings
+const tipis=(p,rt,w,h,o={})=>kabut(o.L||[],[p[0],p[1],p[2]-1.4],rt,0,null,{ap:o.ap??9,np:o.np??0,tp:o.tp??1,bx:[w*1.5,1.4+h*1.6+(o.np?1:0),1.3],b:{p:[0,1.4,o.dz??.45],b:[w,h,o.dd??.45],a:o.a??2.4}});
+const estimasi2=tau=>{if(tau<.85)return;const pr=ss(.85,1.55,tau),rt=[-1,0,0],P_=[];RUN.forEach((r,i)=>{const y=N0+V1*tau+(r.who?-.32:0)+(r.who===F.fast?.25:0),p=[r.x,y-.25,2.02];tipis([p[0],p[1],p[2]+.19],rt,1.0,.48,{ap:(tau-.85)*1.0,a:3.2});cahaya(F.est[i],p,.38,mix3(JX(i),[1,1,1],.12),rt,{pr,w:1.5});for(const q of TPT(F.est[i],.38,2.02))P_.push([p[0]-q[0],p[1],q[1]])});_s=5;embun(P_,tau,.95,null,1,{n:110,s:.75,f:-1,sd:517})};
+{const p=SKF.pr2;SKF.pr2=t=>{const o=p(t);estimasi2(t);return o}}
+SK.duelT=()=>{const t=20,ry=jalan(t),o=adegan(t,{e:[5.1,ry+.35,1.05],to:[0,ry-.10,1.92],v:.92},{kosong:1});TT_=t;RUN.forEach((r,i)=>{const q=runner(r,t),c=JX(i),[pc,bp,sp]=F.duel[i],s=pc.split(' ')[0],x=r.x-.1,y=q.y-.98,rt=[0,1,0],w=lebar(s)*.82;tipis([x,y+w/2,2.70],rt,1.75,.98,{L:[{s,h:.82,z:1.02}],np:1.5,a:3.8});cahaya(s,[x,y,2.32],.82,mix3(c,[1,1,1],.12),rt,{al:-1,w:1.35});embun(TPT(s,.82,2.32).map(g=>[x+.03,y+w/2+g[0],g[1]]),t,t-5,null,1,{n:150,s:.7,sd:611+i});const T=(s,yy,z,h)=>T3(s,[x,q.y+yy,z],h,1,1.35,-1,null,rt);T(F.names[i],-.93,3.28,.19);T('per km',.30,3.28,.15);T(bp,-.93,2.03,.19);T(sp,.06,2.03,.19)});return o};
+SK.lampuT=()=>{const o=SK.lampu2(),y=SIGN-3,e=o.e,f=.5;for(const s of[-1,1]){const q=mix3(e,[s*6.7,y,2.72],f);tipis(q,[1,0,0],3.0*f,1.8*f,{dz:.2,dd:.3,a:7})}_s=9;for(const s of[-1,1])embun(Array.from({length:40},()=>[s*(5.2+rnd()*2.8),y-.15,1.7+rnd()*2.2]),o.t||14.9,5,null,1,{n:70,s:1.2,sd:711+s});return o};

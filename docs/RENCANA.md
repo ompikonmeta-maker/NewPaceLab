@@ -95,13 +95,18 @@ Mockup revisi ke-2: [`film-gaya-3.html`](mockup/film-gaya-3.html) (gambar + 4 kl
 
 | Hal | Pilihan | Saran |
 |---|---|---|
-| Latar tulisan | K1 asap nila, K2 asap warna lawan, K3 serbuk kilau, K4 jendela malam | K1 |
+| Latar tulisan | ~~K1 asap nila, K2 asap warna lawan, K3 serbuk kilau, K4 jendela malam~~ diganti asap tipis dari video omPik (di bawah) | |
 | Titik latihan | T1 rasi bintang pelari (13 titik = 13 sendi, lengkap di 42K), T2 untaian lampu, T3 setahun dari atas | T1, T3 boleh ditambah |
-| Ledakan awan | mulai dari titik yang ditabrak; di Prapanca kilaunya menulis estimasi maraton | klip `tembus-ras`, `tembus-pra` |
+| Muncul dan meledak | mengikuti dua video omPik; di Prapanca lalu muncul estimasi maraton | klip `tembus-rs2`, `tembus-pr2` |
 | Umbul-umbul | riak dari tiang ke ujung kain, irama tiap bendera berbeda | klip `tembus-bdr` |
 
 Tempo ikut disesuaikan (total tetap 48 detik, melambat sebentar di tiap gerbang). Bentuk rasi, 13 titik, dan lama perlambatan = [keputusan dashboard].
-Menunggu: pilihan latar, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
+**Dua video acuan dari omPik (24 Des)**, hanya untuk dipelajari geraknya, tidak disimpan di repo. (1) Benda berubah jadi awan: asap muncul dari dalam,
+dalam ±0,1 detik seluruh bentuknya jadi asap, mengembang cepat lalu melambat, tepi terurai, sisa kilau; total ±1,6 detik. (2) Benda muncul dari asap:
+gumpalan datang sekaligus, terbuka dari tengah ke tepi dalam ±0,15 detik, asap terdorong keluar, kilau tertinggal. Pesan tambahan omPik: "selalu keluar asap
+dan sparkling putih keemasan", "asapnya jangan terlalu tebal, tipis saja". Diterapkan di `kabut.js` (asap bervolume; angkanya sendiri yang jadi asap),
+juga untuk latar duel, cincin lampu, dan estimasi. Satu lokasi butuh ±3,7 detik, jadi tempo Rasuna Said dan Prapanca ditambah [keputusan dashboard].
+Menunggu: persetujuan muncul/meledak, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
