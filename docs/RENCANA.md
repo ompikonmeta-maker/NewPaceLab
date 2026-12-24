@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: revisi ke-3 per bagian, menunggu masukan tiap bagian dan pilihan gerbang (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: revisi per bagian: bagian 1 dan 6 (gerbang 6B) sudah diperbarui, menunggu masukan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -119,7 +119,7 @@ Angka di film masih data contoh. Menunggu: persetujuan film. Sesudah itu, masing
 
 **Masukan omPik atas film 48 detik (24 Des)**, bagian "Awal, 0–6,5" dan "Lomba, 31–40,8". Mockup: [`film-gaya-5.html`](mockup/film-gaya-5.html).
 omPik 24 Des: "coba buat filnya per section, jadi aku bisa revisi bertahap" → film dibagi sembilan klip bernomor, `bagian-1` sampai `bagian-9`:
-1 pembuka · 2 jalan latihan · 3 cincin lampu · 4 duel sesi · 5 hitung mundur ke 42K · 6 gerbang Hari lomba (6a, 6b, 6c) · 7 Rasuna Said · 8 Prapanca · 9 finish dan halaman utama.
+1 pembuka · 2 jalan latihan · 3 cincin lampu · 4 duel sesi · 5 hitung mundur ke 42K · 6 gerbang Hari lomba · 7 Rasuna Said · 8 Prapanca · 9 finish dan halaman utama.
 Revisi menyebut nomor bagian; hanya bagian itu yang dirender ulang. Film utuh digabung setelah semua bagian disetujui.
 
 | Permintaan | Yang dibuat |
@@ -132,7 +132,19 @@ Revisi menyebut nomor bagian; hanya bagian itu yang dirender ulang. Film utuh di
 | Gerbang Hari lomba polos | tiga pilihan: A pita melengkung, **B terowongan cahaya (saran)**, C layar LED |
 
 **[keputusan dashboard]** jumlah salto, tinggi lompatan, lama tiap bagian, jumlah dan warna umbul-umbul, bentuk gerbang, asap cincin 0,6× tebal ledakan KM.
-Menunggu: masukan per bagian, pilihan gerbang (A/B/C), lalu "gas" untuk menggabung film utuh 1280×720. Film tetap belum boleh dipasang di dashboard.
+
+**Revisi bagian 1 dan 6 (24 Des).** omPik: "pilih 6B, tapi buat lorongnya lebih panjang agar cahaya lampu berjalannya lebih jelas terlihat"; "teknik morphing dari bar
+jadwal menjadi gedug lebih smooth lagi dan terlihat jelas"; "berikan tambahan sparkle cahaya ketika morphing dari stickman ke tokoh pelari".
+
+| Permintaan | Yang dibuat |
+|---|---|
+| Bar menjadi gedung lebih halus dan jelas | tiap bar butuh 1,55 detik (sebelumnya ±0,2 detik): terangkat, berdiri, membesar, lalu garis cahaya mengubahnya jadi gedung dari bawah ke atas; mulai bergiliran; kamera naik dan menunggu; serpihan kertas dan debu dikurangi |
+| Kilau saat stickman menjadi tokoh | tiga benang cahaya emas naik bersama garis perubahan, kilau berputar keluar, semburan bintang di akhir; arah langit diganti ke yang biru supaya kilau terbaca |
+| Lorong 6B lebih panjang | 42 bingkai sepanjang 53 m (sebelumnya 10 bingkai, 10 m); lampu redup di antara cahaya yang berjalan 22 m/detik; kamera masuk ke lorong |
+
+Lama bagian 1: 6,5 → 8,2 detik; bagian 6: 2,4 → 3,5 detik; film jadi 48,9 detik. Bagian 5 hanya diperbarui 0,6 detik terakhir (lorong terlihat di dalam portal);
+gambar bagian 2–4 dan 7–9 tidak berubah. **[keputusan dashboard]** lama tiap bagian, jumlah bingkai, kecepatan cahaya, jumlah kilau.
+Menunggu: masukan per bagian, lalu "gas" untuk menggabung film utuh 1280×720. Film tetap belum boleh dipasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

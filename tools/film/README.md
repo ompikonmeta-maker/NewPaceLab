@@ -109,19 +109,19 @@ python gabung.py gbr film.mp4 22
 
 ### Film versi ketiga (`film4.js`)
 
-Pembuka, cincin, lokasi lomba, dan gerbang yang baru; bagian lain tetap memakai `film3.js`. Total 46,1 detik (1.383 frame). Di folder kerja yang sama:
+Pembuka, cincin, lokasi lomba, dan gerbang yang baru; bagian lain tetap memakai `film3.js`. Total 48,9 detik (1.467 frame); lama tiap bagian ada di `bagian.js`. Di folder kerja yang sama:
 
 ```
 ./lih4.sh 4 2.3 5.4 15.7 34.3 36.3                       # gambar pada detik tertentu -> t4.png
-./bagian.sh ../../docs/mockup/film-rute 1 2 6a 6b 6c       # klip per bagian; frame yang sudah ada tidak digambar lagi
+./bagian.sh ../../docs/mockup/film-rute 1 2 6             # klip per bagian; frame yang sudah ada tidak digambar lagi
 ULANG=1 ./bagian.sh ../../docs/mockup/film-rute 7         # setelah mengubah adegan 7: gambar ulang bagian itu saja
-GERBANG=B ./kecil4.sh gbr5 1280 720 0 1383 1              # film utuh, empat proses; GERBANG = A, B, atau C
-python lonjak4.py gbr5 1 0 1383                           # frame yang berubah mendadak; harus hanya 31,00 dan 40,83
+W=1280 H=720 BG=gbr5 ./bagian.sh '' 1 2 3 4 5 6 7 8 9     # frame film utuh, empat proses (6a dan 6c = gerbang lain)
+python lonjak4.py bg                                      # frame yang berubah mendadak; harus hanya bagian 6 detik 0,00 dan bagian 9 detik 1,93
 node nama.js                                              # nama di film4.js yang bentrok dengan skrip lain; harus kosong
 ```
 
-- Bagian (frame): 1 0–195 · 2 195–360 · 3 360–495 · 4 495–630 · 5 630–930 · 6 930–1002 · 7 1002–1077 · 8 1077–1167 · 9 1167–1383.
-- `POSE`, `sikap`, `buka4`, `darat4` = lompat, salto, putaran, mendarat; `rig4` = tokoh 3D dalam sikap apa pun; `bar4` = bar halaman yang berdiri menjadi gedung.
+- Bagian: `BAG4` = lama tiap bagian, `AW4` = detik mulainya. Frame disimpan per bagian (`bg/N/00000.jpg`), jadi mengubah lama satu bagian tidak mengganggu yang lain. `LM4` = detik `film3.js` yang dipakai tiap bagian.
+- `POSE`, `sikap`, `buka4`, `darat4` = lompat, salto, putaran, mendarat; `rig4` = tokoh 3D dalam sikap apa pun; `bar4` = bar halaman yang berdiri menjadi gedung (`NB` = kapan tiap bar mulai, `MORT` = lamanya), `cahaya4` = tepi emas dan kilaunya, `kilau4` = cahaya saat stickman menjadi tokoh.
 - `cincin4` = cincin yang meledak (`TC4` = detik ditembus). `tembus4` = angka + satuan KM. `RS4` dan `PR4` = tempo Rasuna Said dan Prapanca.
-- `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba.
+- `jalanUmbul`, `tonton` = umbul-umbul dan penonton di tepi jalan. `GERBANG4` = tiga gerbang Hari lomba (B dipakai), `start4` = bagian 6: masuk ke lorong.
 - `film3.js`, `gaya.js`, `gerbang.js`, dan `kabut.js` ikut berubah (posisi mendarat, gerbang yang tumbuh dari tanah). Kode persis film 48 detik ada di commit `3638b15`.
