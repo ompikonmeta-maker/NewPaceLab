@@ -71,8 +71,9 @@ const fmt=v=>String(Math.round(v*10)/10).replace('.',',');
 function T3(s,p,h,a=1,e=1,al=0,col=null,rt=[1,0,0],up=[0,0,1]){txt.push([s,p,rt,up,h,a,al,e,col])}
 // ===== plasma: the path each joint took over the last metres =====
 const SEED=[['wL','wL',0],['wR','wR',0],['eL','wL',.5],['eR','wR',.5],['eL','eL',0],['eR','eR',0],['tL','tL',0],['tR','tR',0],['kL','tL',.5],['kR','tR',.5],['kL','kL',0],['kR','kR',0],['hL','kL',.5],['hR','kR',.5],['sL','sL',0],['sR','sR',0],['chest','hip',.4],['head','head',0],['head','chest',.35]];
-let _s=11;const rnd=()=>{_s=(_s*1664525+1013904223)>>>0;return _s/4294967296},FIL=RUN.map(()=>SEED.flatMap(([a,b,t])=>[0,1,2].map(c=>({a:ji(a),b:ji(b),t:t+(c?(rnd()-.5)*.5:0),w:[.022,.011,.008][c]*(.8+rnd()*.5),g:[1.5,.9,.75][c]*(.6+rnd()*.6),sp:[0,.03,.045][c],sd:rnd(),ln:.6+rnd()*.4}))));
-const NS=36,NV=RUN.length*FIL[0].length*(NS*2+4),PD=new Float32Array(NV*12);let pn=0;
+let _s=11;const rnd=()=>{_s=(_s*1664525+1013904223)>>>0;return _s/4294967296},PLS=window.PLASMA,NC=PLS===8?[1,1,1,1,1,1,1,1]:[2,2,1,1,0,0,2,2,0,0,1,1],PCK=PLS?SEED.map((q,i)=>PLS===8?([0,1,4,5,6,7,10,11].includes(i)?1:0):(NC[i]||0)):SEED.map(()=>3); // window.PLASMA = 12 or 8 lines per runner; default 57
+const FIL=RUN.map(()=>SEED.flatMap(([a,b,t],si)=>[0,1,2].slice(0,PCK[si]).map(c=>({a:ji(a),b:ji(b),t:t+(c?(rnd()-.5)*.5:0),w:[.022,.011,.008][c]*(PLS?1.25:1)*(.8+rnd()*.5),g:[1.5,.9,.75][c]*(.6+rnd()*.6),sp:[0,.03,.045][c],sd:rnd(),ln:.6+rnd()*.4}))));
+const NS=PLS?84:36,NV=RUN.length*FIL[0].length*(NS*2+4),PD=new Float32Array(NV*12);let pn=0;
 function plasma(t){pn=0;const day=t>=45,go=day?0:ss(T.go,T.go+1.2,t),hop=ss(4.3,5.2,t)*(1-ss(9.6,11,t)),A=[0,0,0],B=[0,0,0];const k0=day?0:ss(2.4,3.6,t);
  RUN.forEach((r,ri)=>{const q=runner(r,t),L=(2.7+hop*9+go*42)*Math.min(q.s,6)*Math.max(ss(.0,.8,t)*.9,k0),wd=(1+hop*1.2+go*4.5)*Math.min(q.s,9),y=at(RY,Math.min(t,TW));
   if(!day&&y>END+.5)return;for(const f of FIL[ri]){const ph=f.sd*40;let prev=null;const pts=[];for(let i=0;i<=NS;i++){const u=Math.pow(i/NS,1.15),d=u*2.7,p=q.ph-d/STR;J(p,f.a,A);J(p,f.b,B);let x=lerp(A[0],B[0],f.t),yy=lerp(A[1],B[1],f.t),z=lerp(A[2],B[2],f.t);const am=(f.sp+.115*Math.pow(u,1.2))*.8*(1+go*2),yw=y/ (1+hop*3+go*12)-d,tm=t*2.2;

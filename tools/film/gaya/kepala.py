@@ -25,6 +25,7 @@ def add(D,P,lo,vx,a,b,ra,rb,k):
 def onskull(d,who):
     """point on the skull in direction d from (0,0,0)"""
     r=np.linspace(.03,.19,400); return d*np.interp(0,skull(d*r[:,None],who),r)
+BL=([0,.018,.034,.047,.060,.074],[-.064,-.064,-.063,-.056,-.046,-.036]) # upper edge of the beard; closed, the faces have no mouth
 def head(who,seed):
     rg=np.random.default_rng(seed); O=[]; rz=who=='reza'; lo,vx=A([-.11,-.135,-.185]),.0032; P=grid(lo,(.11,.15,.155),vx); S=skull(P,who); x,y,z=P[...,0],P[...,1],P[...,2]; ax=abs(x)
     # skin: skull, nose, brow ridge, ears
@@ -52,10 +53,10 @@ def head(who,seed):
             q=onskull(nz([xx,.080,.080-abs(xx)*.30]),who); s=-1 if xx<.034 else .7; b=q+A([0,-.004,.002]); mid=b+A([s*.012,.004,.026+rg.uniform(-.004,.004)]); tip=mid+A([s*rg.uniform(.022,.034),-.018,.010+rg.uniform(-.006,.006)]); add(H,P,lo,vx,b,mid,.0110,.0115,.004); add(H,P,lo,vx,mid,tip,.0115,.0008,.003)
     O.append((6,)+iso(H,lo,vx,.45))
     if rz: # beard: thickens towards the chin, ragged lower edge
-        ln=np.where(y>.030,np.interp(ax,[0,.026,.033,.045,.058,.072],[-.097,-.093,-.070,-.058,-.046,-.036]),-.030)+.002*np.sin(x*800+z*500); m=ss(-.005,.005,ln-z)*ss(-.022,-.008,y); lowr=ss(-.04,-.12,z)
+        ln=np.where(y>.030,np.interp(ax,*BL),-.030)+.002*np.sin(x*800+z*500); m=ss(-.005,.005,ln-z)*ss(-.022,-.008,y); lowr=ss(-.04,-.12,z)
         B=S-((.0035+.011*lowr)*m-.012*(1-m))
         for i in range(260):
-            a=rg.uniform(-.12,np.pi+.12); e=-np.arcsin(rg.uniform(.30,.98)); d=A([np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)]); q=onskull(d,who); l=-.030 if q[1]<.030 else np.interp(abs(q[0]),[0,.026,.033,.045,.058,.072],[-.100,-.098,-.080,-.066,-.054,-.044])
+            a=rg.uniform(-.12,np.pi+.12); e=-np.arcsin(rg.uniform(.30,.98)); d=A([np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)]); q=onskull(d,who); l=-.030 if q[1]<.030 else np.interp(abs(q[0]),BL[0],A(BL[1])-.006)
             if q[2]>l-.006 or q[1]<-.004: continue
             lw=ss(-.05,-.12,q[2]); f=A([d[0]*.25-np.sign(d[0])*.10+rg.normal(0,.10),.10+rg.normal(0,.10),-1.]); t=nz(f-(f@d)*d*.75*(1-lw*.8)); L=rg.uniform(.016,.025)*(1+.25*lw); b=q+d*(.002+.008*lw); mid=b+t*L*.5; tip=b+t*L; r=.0072+.002*lw; add(B,P,lo,vx,b-t*.006,mid,r,r*.7,.003); add(B,P,lo,vx,mid,tip,r*.7,.0008,.0022)
         O.append((7,)+iso(B,lo,vx,.45))
