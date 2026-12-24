@@ -56,6 +56,7 @@ Semua adegan digambar mesin WebGL yang sama, termasuk Jakarta; tidak ada render 
 
 ```
 python rangka.py rig                                   # dua pelari dengan 12 tulang (±10 dtk): rig.bin, rig.idx, rig.json
+# celana Reza: CELANA=legging|dobel|panjang python rangka.py rig  (tanpa CELANA = celana pendek)
 for k in 5 17.5 33 41.7; do python kota.py $k 1700 kota_$k KERJA; done
 node film48.js film-c.html 960 540 cek 4.5 14 30.2 43  # gambar pada detik tertentu
 node film48.js film-c.html 1280 720 gbr r:0:1440:1     # 1.440 gambar (30 fps), bisa dibagi beberapa proses
