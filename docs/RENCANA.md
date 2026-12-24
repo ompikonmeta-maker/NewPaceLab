@@ -167,7 +167,7 @@ Versi tegak disusun ulang, bukan dipotong: halaman pembuka dan penutup berbentuk
 pace Reza dan Taofik bertumpuk; angka hari di atas rasi; nama jalan di atas angka KM; kamera lebih lebar supaya keduanya tetap terlihat.
 **[keputusan dashboard]** semua letak dan kamera versi tegak. Belum: pasang di dashboard, data asli, uji kelancaran di laptop dan HP. Masing-masing perlu "gas" sendiri.
 
-**Mockup pemasangan di dashboard (24 Des), menunggu pilihan omPik.** [`film-pasang.html`](mockup/film-pasang.html), klip [`pasang-alur.mp4`](mockup/film-rute/pasang-alur.mp4) dan
+**Mockup pemasangan di dashboard (24 Des).** [`film-pasang.html`](mockup/film-pasang.html), klip [`pasang-alur.mp4`](mockup/film-rute/pasang-alur.mp4) dan
 [`pasang-angka.mp4`](mockup/film-rute/pasang-angka.mp4). Alurnya: halaman asli membesar ke arah pelari mengikuti kamera film (detik 0–0,7), film berjalan, lalu saat layar putih (detik 46,87)
 halaman asli muncul lagi dengan konfeti yang masih jatuh. Pilihannya hanya sumber angka:
 
@@ -180,6 +180,12 @@ halaman asli muncul lagi dengan konfeti yang masih jatuh. Pilihannya hanya sumbe
 Sama di semua pilihan **[keputusan dashboard]**: putar otomatis sekali per browser + tombol Tentang, ringkas = film yang sama dipercepat jadi 25 detik, file di `dist/film/`, film intro lama (17b) jadi cadangan
 kalau folder itu tidak ada. Yang perlu dibereskan saat pasang: di HP peralihan masuk berbayang ±0,15 detik karena halaman HP di film (`halaman-tegak.html`) sedikit beda dengan halaman asli.
 Contoh P2 di mockup baru untuk Duel landscape.
+
+omPik 24 Des: **"Gas P2"** → **terpasang** ([gambar](mockup/film-rute/p2-di-dashboard.jpg)). Kedua film dirender ulang tanpa angka (1.409 gambar per bentuk, di luar angka sama persis dengan film yang disetujui);
+`pacelab/web/film/film.js` menulis angka dari data di atasnya. Peralihan di HP sudah tidak berbayang. Ukuran 39,6 MB, disalin ke `dist/film/`. Isi README bagian "Film pembuka".
+**[keputusan dashboard]** duel = hari terakhir keduanya lari; film hanya diputar sampai gerbang berikutnya (23 Jan 2027) dan kalau tanggal lomba di Excel masih sama, selain itu intro lama;
+tidak diputar otomatis kalau halaman sudah dipakai; lampu kurang = cincin oranye 72%, buruk = merah 45%, tanpa data = abu.
+Belum: isi menara dari km asli (sekarang data demo; perlu `dist/dashboard.html` asli saat render ulang), uji kelancaran di laptop dan HP omPik. **Render ulang berikutnya: sesudah Half, 23 Jan 2027.**
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
