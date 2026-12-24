@@ -1,5 +1,5 @@
 """Rigged anime runners for the film: one rest mesh per person, two bones per vertex, moved in the browser by the joints of stick.py.
-CELANA=legging|dobel|panjang python rangka.py OUT   -> Reza in leggings, leggings under the shorts, or long loose trousers (default: shorts)
+CELANA=pendek|legging|dobel|panjang python rangka.py OUT   -> Reza in shorts, leggings, leggings under the shorts (default), or long loose trousers
 python rangka.py OUT   -> OUT.bin (vertices: pos3 normal3 part boneA boneB weightB flutter), OUT.idx (uint32), OUT.json"""
 import sys,json,os,numpy as np
 RAMAI=sys.argv[2:]==["ramai"]; sys.argv=[sys.argv[0],sys.argv[1]]; H=os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +14,8 @@ def rest():
         h=hp+[sg*.070,0,0]; k=h+dr(14,0)*.462; J['h'+q],J['k'+q],J['t'+q]=h,k,k+dr(14-42,0)*.462
         s=ch+Tor@np.array([sg*.122,0,-.014]); ua,el=-6,88; J['s'+q]=s; J['e'+q]=s+Tor@dr(ua,sg*.34)*.275; J['w'+q]=J['e'+q]+Tor@nz([-sg*.10,np.sin(np.radians(ua+el)),-np.cos(np.radians(ua+el))])*.245
     J['head']=ch+rx(-4.8)@np.array([0,.022,.062+.138+.040]); return J
-CEL='' if RAMAI else os.environ.get('CELANA','')
+CEL='pendek' if RAMAI else os.environ.get('CELANA','dobel') # what Reza wears; omPik chose 'dobel' on 24 Dec
+CEL='' if CEL=='pendek' else CEL
 LOD=.035 if RAMAI else 1. # ramai = light people for the crowd
 def person(seed,hair,hijab=False):
     J=rest(); O=[]; up=nz(J['chest']-J['hip']); rt=np.array([1.,0,0]); fw=nz(np.cross(up,rt)); c=J['chest']; hp=J['hip']; R=np.stack([rt,fw,up],1)

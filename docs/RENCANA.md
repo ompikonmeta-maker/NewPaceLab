@@ -34,12 +34,12 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 30. Celana Reza di film: panjang atau legging — mockup, menunggu pilihan (24 Des)
+## 30. Celana Reza di film: legging + celana pendek (C2) — dipilih 24 Des, film dirender ulang
 
 omPik 24 Des: "Coba render Reza memakai celana panjang atau legging". Mockup: [lembar perbandingan](mockup/film-rute/celana-reza.jpg)
-(duel, finish, terjun dari langit). Tiga pilihan: **C1** legging hitam; **C2** legging hitam dengan celana pendek di atasnya; **C3** celana
-panjang longgar biru tua. Taofik dan film yang terpasang belum berubah. Setelah dipilih: `CELANA=legging|dobel|panjang` untuk
-`tools/film/gaya/rangka.py`, lalu film mendatar dan tegak dirender ulang (langkahnya di `tools/film/README.md`).
+(duel, finish, terjun dari langit): **C1** legging hitam; **C2** legging hitam dengan celana pendek di atasnya; **C3** celana panjang
+longgar biru tua. omPik: "Gas, pakai legging + celana pendek". C2 sekarang bawaan `tools/film/gaya/rangka.py` (`CELANA=pendek`
+mengembalikan yang lama). Taofik, gerakan, kamera, dan letak angka tidak berubah.
 
 ## 29. Batang km mingguan hilang saat "kurangi gerakan" aktif — bug, menunggu "gas" (24 Des)
 
