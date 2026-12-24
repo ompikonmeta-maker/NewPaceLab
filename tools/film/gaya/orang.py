@@ -4,7 +4,7 @@ import sys,json,numpy as np; import os; sys.path.insert(0,os.path.dirname(os.pat
 from stick import pose,cone,smin,rx,rz
 from skimage.measure import marching_cubes
 from scipy.ndimage import gaussian_filter as GF
-from kepala import head
+from kepala import head,jaw
 HC=[]
 nz=lambda v:np.asarray(v,float)/(np.linalg.norm(v)+1e-9)
 def surf(items,vx,k,pad=.05,cut=None,hole=None):
@@ -44,5 +44,5 @@ def runner(ph,seed,hair):
 out=[];meta=[]
 for name,ph,seed,hr in json.loads(sys.argv[2]):
     P=runner(ph,seed,hr); st=len(out)
-    V=np.concatenate([np.c_[v[f.ravel()],n[f.ravel()],np.full(f.size,p)] for p,v,n,f in P]).astype('f4'); meta.append(dict(name=name,hc=HC[-1],start=sum(len(o) for o in out),n=len(V))); out.append(V); print(name,len(V)//3,'segitiga')
+    V=np.concatenate([np.c_[v[f.ravel()],n[f.ravel()],np.full(f.size,p)] for p,v,n,f in P]).astype('f4'); meta.append(dict(name=name,jaw=jaw('reza' if hr else 'taofik'),hc=HC[-1],start=sum(len(o) for o in out),n=len(V))); out.append(V); print(name,len(V)//3,'segitiga')
 np.concatenate(out).tofile(sys.argv[1]+'.bin'); json.dump(meta,open(sys.argv[1]+'.json','w'))

@@ -30,14 +30,18 @@ const muka=(who,lv=0)=>{const S=2048,c=document.createElement('canvas');c.width=
  if(!who&&!lv)for(const s of[-1,1])P(()=>{x.moveTo(s*16,-44);x.bezierCurveTo(s*24,-49,s*31,-55,s*33,-64)},{line:'rgba(150,80,62,.55)',w:.6});
  if(!who){ // thin moustache and goatee
   if(!lv)for(const s of[-1,1])for(let i=0;i<34;i++){const t=i/33,a=s*(2.5+t*27),b=-58.5-1.5*Math.sin(t*3)-t*t*6;hair(a+R(-.6,.6),b+R(-.6,.9),-Math.PI/2+s*(.35+t*.55),R(3.6,6),.27,'rgba(42,32,35,.85)')}
-  // stubble follows the jaw: low on the chin, climbing at both sides
-  const lo=a=>-114+Math.pow(Math.abs(a),2.2)*34,hi=a=>lo(a)+13+9*Math.sin(Math.min(1,Math.abs(a)*1.25)*Math.PI*.5);
-  for(let i=0;i<90;i++){const a=-1+2*i/89,X=a*46,Y=(lo(a)+hi(a))/2-3,g=x.createRadialGradient(X,Y,0,X,Y,12);g.addColorStop(0,'rgba(96,64,58,.050)');g.addColorStop(1,'rgba(96,64,58,0)');x.fillStyle=g;x.fillRect(X-12,Y-12,24,24)}
-  for(let i=0;i<900;i++){const a=R(-1,1),X=a*46,q=Math.pow(R(),1.5);if(Math.abs(a)>.72&&R()<(Math.abs(a)-.72)*3)continue;hair(X,lo(a)+(hi(a)-lo(a))*q+2,-Math.PI/2-a*.55,R(2.4,4.2),.20,'rgba(42,32,35,'+R(.35,.8).toFixed(2)+')')}
  }else{ // full beard: solid with ragged edges; moustache joined to it
   const ed=[[-100,-30],[-74,-34],[-60,-43],[-47,-54],[-36,-62],[-31,-68],[-29,-80],[-24,-90],[-12,-95],[0,-93],[12,-95],[24,-90],[29,-80],[31,-68],[36,-62],[47,-54],[60,-43],[74,-34],[100,-30]];P(()=>{x.moveTo(-100,-150);ed.forEach(p=>x.lineTo(...p));x.lineTo(100,-150);x.closePath()},{fill:HR});
   for(let i=0;i<ed.length-1;i++){const[a,b]=ed[i],[d,e]=ed[i+1],n=Math.ceil(Math.hypot(d-a,e-b)/1.0);for(let j=0;j<n;j++){const t=j/n,X=a+(d-a)*t,Y=b+(e-b)*t,an=Math.atan2(e-b,d-a)+Math.PI/2;hair(X-Math.cos(an)*1.5,Y-Math.sin(an)*1.5,an+R(-.5,.5),R(2.5,5.5),.55,HR)}}
   for(const s of[-1,1]){P(()=>{x.moveTo(s*1.5,-55.5);x.bezierCurveTo(s*12,-53,s*25,-56,s*31,-67);x.lineTo(s*33,-80);x.lineTo(s*27.5,-76);x.bezierCurveTo(s*25,-66,s*14,-62.5,s*1.5,-63.5);x.closePath()},{fill:HR});for(let i=0;i<46;i++){const t=i/45,X=s*(1.5+t*30),Y=-56-t*t*9;hair(X,Y-1,-Math.PI/2+s*(.35+.5*t),R(6,9.5)*(1-.2*t)*(lv?.55:1),.55,HR);hair(X,Y-1.5,Math.PI/2+s*R(-.2,.7),R(1.8,3.6),.42,HR)}}
   for(let i=0;i<26;i++){if(lv)break;const X=R(-7,7);hair(X,-86-Math.abs(X)*.5,-Math.PI/2,R(6,11),.5,HR)}
  }
+ return c};
+// Stubble wrapped around the head: u = angle -110..110 deg from the front, v = height 0..-140 mm. jaw = height of the jaw edge per angle, measured on the mesh
+const janggut=jaw=>{const W=3072,H=1536,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let sd=91;const R=(a=0,b=1)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647};
+ const sx=W/220,sy=H/140,E=a=>{const p=(a+110)/220*(jaw.length-1),i=Math.min(jaw.length-2,Math.floor(p));return(jaw[i]+(jaw[i+1]-jaw[i])*(p-i))*1000},sm=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+ const up=a=>{a=Math.abs(a);return 15+9*sm(8,34,a)-13*sm(36,66,a)+6*sm(80,100,a)},den=a=>{a=Math.abs(a);return 1-.55*sm(34,62,a)-.25*sm(66,96,a)},K=1.22; // K: mm of arc per degree at the jaw
+ for(let k=0;k<2100;k++){const a=R(-104,104),e=E(a),q=Math.pow(R(),1.35),y=e-16+(up(a)+14)*q,r=9;const X=(a+110)*sx,Y=-y*sy;const g=x.createRadialGradient(0,0,0,0,0,1);const al=.050*den(a)*(1-q*.6);g.addColorStop(0,`rgba(92,62,58,${al})`);g.addColorStop(1,'rgba(92,62,58,0)');x.save();x.translate(X,Y);x.scale(r/K*sx,r*.8*sy);x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
+ for(let k=0;k<7600;k++){const a=R(-104,104);if(R()>den(a))continue;const e=E(a),q=Math.pow(R(),1.5),y=e-15+(up(a)+15)*q,L=R(2.2,4.2)*(.65+.35*den(a)),d=-Math.PI/2-Math.sign(a)*R(-.1,.45)*Math.min(1,Math.abs(a)/20),w=.17;
+  const X0=(a+110)*sx,Y0=-y*sy,mx=sx/K,X1=X0+Math.cos(d)*L*mx,Y1=Y0-Math.sin(d)*L*sy;x.fillStyle=`rgba(40,30,33,${(R(.45,.9)*(1-q*.35)).toFixed(2)})`;x.beginPath();x.moveTo(X0-w*mx,Y0);x.quadraticCurveTo((X0+X1)/2+R(-.4,.4)*mx,(Y0+Y1)/2,X1,Y1);x.quadraticCurveTo((X0+X1)/2+w*mx,(Y0+Y1)/2,X0+w*mx,Y0);x.fill()}
  return c};

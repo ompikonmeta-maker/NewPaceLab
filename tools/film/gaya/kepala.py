@@ -25,6 +25,13 @@ def add(D,P,lo,vx,a,b,ra,rb,k):
 def onskull(d,who):
     """point on the skull in direction d from (0,0,0)"""
     r=np.linspace(.03,.19,400); return d*np.interp(0,skull(d*r[:,None],who),r)
+def jaw(who,n=111):
+    """height of the jaw edge around the head: for each angle (0 = front, +x positive, -110..110 deg) the z where the face turns under"""
+    th=np.radians(np.linspace(-110,110,n)); z=np.arange(-.135,.0,.0010); r=np.linspace(.0,.14,281); out=[]
+    for t in th:
+        P=np.stack([np.sin(t)*r[None]+0*z[:,None],np.cos(t)*r[None]+0*z[:,None],np.broadcast_to(z[:,None],(len(z),len(r)))],-1); I=skull(P,who)<0
+        R=np.where(I.any(1),len(r)-1-np.argmax(I[:,::-1],1),0)*(r[1]-r[0]); R=np.convolve(np.pad(R,3,'edge'),np.ones(7)/7,'valid'); d=np.gradient(R,z); ok=(R>.02)&(d<1.0); out.append(z[np.argmax(ok)])
+    return GF(np.array(out),2.,mode='nearest').round(5).tolist()
 BL=([0,.024,.031,.045,.058,.072],[-.094,-.091,-.068,-.057,-.046,-.036]) # upper edge of the beard, open around the mouth
 def head(who,seed):
     rg=np.random.default_rng(seed); O=[]; rz=who=='reza'; lo,vx=A([-.11,-.135,-.185]),.0032; P=grid(lo,(.11,.15,.155),vx); S=skull(P,who); x,y,z=P[...,0],P[...,1],P[...,2]; ax=abs(x)
@@ -32,7 +39,7 @@ def head(who,seed):
     D=S.copy(); w=.0125 if rz else .0112; add(D,P,lo,vx,(0,.086,-.002),(0,.103,-.040),.007,.0095,.016); [add(D,P,lo,vx,(s*.0085,.090,-.043),(s*w,.086,-.044),.0070,.0060,.008) for s in(-1,1)]
     for s in(-1,1):
         E=ell(P,(s*.080,-.008,-.020),(.010,.020,.031)); E=-smin(-E,ell(P,(s*.092,-.004,-.018),(.011,.011,.020)),.006); D=smin(D,E,.010)
-    O.append((0,)+iso(D,lo,vx))
+    O.append((9,)+iso(D,lo,vx)) # 9 = skin of the head, the only part that carries paint
     # hair: shell over the skull above a hairline, then locks
     zl=np.interp(y,[-.10,-.050,-.034,-.026,.004,.012,.026,.044,.10],[-.078,-.074,-.052,.018,.018,-.034 if not rz else -.060,-.030 if not rz else -.060,.040,.071])-np.where(y>.03,(ax/.07)**3*.014,0)+.0025*np.sin(x*900+y*700)
     m=ss(-.006,.006,z-zl); top=ss(.030,.095,z); th=(.005+.017*top) if not rz else (.0045+.009*top)
