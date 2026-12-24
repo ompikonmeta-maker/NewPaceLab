@@ -35,7 +35,7 @@ python tools/film/linimasa/rakit.py K film-c.html       # satu file HTML
 node tools/film/linimasa/rekam.js film-c.html 1280 720 rek 0 1440
 ```
 
-## Gaya anime: `gaya/` (gambar contoh, belum bergerak)
+## Gaya anime: `gaya/`
 
 Mesin WebGL kedua dengan langit lukis dan cel shading; memakai data dan jalan dari `linimasa/film.js`. Di dalam satu folder kerja:
 
@@ -49,3 +49,19 @@ node still.js film-c.html 1600 900 2 siang lampu sesi tokoh wajah kota kotasenja
 Gerbang jarak: `gerbang.js` (G1 `balon`, G2 `umbul`, G3 `cahaya`), adegan `gerbang gerbangsenja`, dipilih lewat `GAYA=umbul node still.js …`. Dipakai: G2 (default), di semua adegan linimasa; gerbang kotak `film.js` dimatikan lewat `window.TANPA`.
 
 Wajah: `kepala.py` = bentuk kepala, rambut, jenggot, kacamata; `muka.js` = mata, alis, mulut, janggut tipis yang dilukis. Adegan periksa: `t34 tsamping tsenja` (Taofik), `r34 rsamping rsenja` (Reza). `"lv"`: 0 wajah lengkap, 1 tanpa mata dan mulut, 2 juga tanpa alis (bawaan). Garis plasma: 16 panjang (bawaan), `PLASMA=0` = 57 pendek seperti film C lama.
+
+### Film 48 detik gaya anime (animasi kasar)
+
+Semua adegan digambar mesin WebGL yang sama, termasuk Jakarta; tidak ada render Blender. Di folder kerja yang sama (tambah `page.png` dari `ambil_data.js`):
+
+```
+python rangka.py rig                                   # dua pelari dengan 12 tulang (±10 dtk): rig.bin, rig.idx, rig.json
+for k in 5 17.5 33 41.7; do python kota.py $k 1700 kota_$k KERJA; done
+node film48.js film-c.html 960 540 cek 4.5 14 30.2 43  # gambar pada detik tertentu
+node film48.js film-c.html 1280 720 gbr r:0:1440:1     # 1.440 gambar (30 fps), bisa dibagi beberapa proses
+python gabung.py gbr film.mp4
+```
+
+- `gerak.js` = waktu, kamera, tulang, halaman yang berubah jadi dunia lukis (`uPg`), jendela Jakarta di dalam gerbang 42K, empat lokasi, konfeti.
+- `halaman.html` = kanvas + teks. `film.js` tetap sumber data dan jalan; perilaku khusus film ini hanya aktif kalau `window.BEBAS`.
+- `draw(t)` selalu memberi gambar yang sama untuk `t` yang sama, jadi bisa diputar langsung atau direkam.

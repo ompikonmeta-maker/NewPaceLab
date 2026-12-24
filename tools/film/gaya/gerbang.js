@@ -1,11 +1,11 @@
 // Milestone gates over the road. style: 'balon' (inflatable race arch), 'umbul' (bent bamboo, cloth, tall flags), 'cahaya' (arch of light). Loaded after gaya.js
 const GB=[],GP={};{const mk=(vs,fs)=>{const c=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,H+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};const p=gl.createProgram();gl.attachShader(p,c(gl.VERTEX_SHADER,vs));gl.attachShader(p,c(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const U={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i),k=a.name.replace('[0]','');U[k]={l:gl.getUniformLocation(p,a.name),t:a.type}}return{p,U}};
-P.gate=mk(LIB+`layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aC;layout(location=3) in vec2 aU;layout(location=4) in float aK;out vec3 vW,vN,vC;out vec2 vU;flat out float vK;void main(){vW=aP;vN=aN;vC=aC;vU=aU;vK=aK;gl_Position=uVP*vec4(aP,1.);}`,
+P.gate=mk(LIB+`layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aC;layout(location=3) in vec2 aU;layout(location=4) in float aK;out vec3 vW,vN,vC;out vec2 vU;flat out float vK;void main(){vec3 p=aP;vN=aN;float k=aK,w=k==2.?aU.x:k==4.?.18+.82*aU.y:k==6.?1.:k==7.?aU.y:0.;if(w>0.){float g=1.+2.2*exp(-pow((aP.y-uGust)*.16,2.));float a=k==4.||k==6.?p.x*1.55-uT*2.6:k==2.?p.z*2.6+uT*4.2+sign(p.x)*w*3.+p.y:uT*2.3+p.x*3.+p.z*2.;float A=k==7.?.10:.13;float d=(sin(a)+.45*sin(a*2.3+uT*1.7))*w*A*g;p.y+=d;p.x+=k==7.?d*.8:0.;if(k==4.)vN=normalize(vN+vec3(-cos(a)*1.55*w*A*g*sign(vN.y),0.,0.));if(k==2.)vN=normalize(vN+vec3(0.,0.,-cos(a)*2.6*w*A*g*sign(vN.y)));}vW=p;vC=aC;vU=aU;vK=aK;gl_Position=uVP*vec4(p,1.);}`,
 LIB+`in vec3 vW,vN,vC;in vec2 vU;flat in float vK;out vec4 o;uniform sampler2D uTex;void main(){int k=int(vK+.5);vec3 v=normalize(uEye-vW),n=normalize(vN);if(dot(n,v)<0.)n=-n;vec3 c=vC;
- if(k==4||k==5){vec4 q=texture(uTex,vU);c=pow(q.rgb,vec3(2.2));if(q.a<.5)discard;}
+ if(k==4||k==5){vec4 q=texture(uTex,vec2(uEye.y>vW.y?1.-vU.x:vU.x,vU.y));c=pow(q.rgb,vec3(2.2));if(q.a<.5)discard;}
  if(k==3){o=vec4(fog(c,vW),1.);return;}
  float nl=dot(n,uSun),sh=shadow(vW,n*2.);float l=smoothstep(.0,.10,nl)*sh;vec3 r=c*mix(SHAC*1.18,SUNC,l);
- if(k==2||k==4){float bk=max(dot(-n,uSun),0.);r=mix(r,c*SUNC*.92,smoothstep(.05,.5,bk)*.55);r*=.94+.10*smoothstep(-.4,.7,nl);}
+ if(k==2||k==4||k>5){float bk=max(dot(-n,uSun),0.);r=mix(r,c*SUNC*.92,smoothstep(.05,.5,bk)*.55);r*=.94+.10*smoothstep(-.4,.7,nl);}
  if(k==1||k==5){float s=dot(n,normalize(uSun+v));r+=smoothstep(.955,.975,s)*.30*SUNC*sh;r*=mix(vec3(.84,.86,.95),vec3(1.),smoothstep(-.55,-.35,nl));}
  if(k==1){float f=abs(fract(vU.x)-.5)*2.;r*=1.-.30*smoothstep(.95,.985,f);r*=1.-.10*smoothstep(.72,.98,f);}
  float e=1.-abs(dot(n,v));if(k<=1){r=mix(r,c*vec3(.20,.20,.34),smoothstep(.86,.93,e)*.75);r+=smoothstep(.62,.72,e)*(1.-smoothstep(.80,.86,e))*smoothstep(-.1,.4,dot(n,normalize(uSun-v*.4)))*mix(vec3(.40),vec3(1.1,.6,.35),uD);}
@@ -51,14 +51,14 @@ function gerbang(style,list){GB.length=0;let seed=7;const R=(a=0,b=1)=>{seed=(se
    const pole=(x0,y0,H_,bend,s,r0)=>u=>[x0-s*bend*Math.pow(Math.max(0,u),2.6),y0,H_*(u-.16*Math.pow(Math.max(0,u),3.4))];
    for(const s of[-1,1]){const Pp=pole(s*6.9,y,h*1.12,3.3,s,.1);tube(O,Pp,u=>.105*(1-.72*u)*(1+.10*Math.pow(Math.abs(2*((u*13)%1)-1),14)),130,10,u=>((u*13)%1)>.95?bam2:bam,0);
     // woven coconut leaf hanging from the tip
-    const tip=Pp(1);for(let i=0;i<9;i++){const ln=1.0+.16*i%.5,ph=i*.7,wd=.055;const q=[tip[0]+(i-4)*.035,tip[1]+(i%3-1)*.05,tip[2]-.05-i*.02];sheet(O,(a,b)=>[q[0]+(a-.5)*wd*(1-b*.7)+Math.sin(b*5+ph)*.10*b,q[1]-b*.18+Math.cos(b*4+ph)*.05,q[2]-b*ln],2,10,L3(i%2?'#cfe08a':'#a9cc62'),2)}sheet(O,(a,b)=>{const w=.20*Math.sin(Math.PI*Math.min(1,b*1.02));return[tip[0]+(a-.5)*w*2,tip[1]-.03,tip[2]-1.15-b*.62]},8,10,(a,b)=>Math.abs(a-.5)+Math.abs(b-.5)<.30?cR:L3('#f3e6b0'),2);
+    const tip=Pp(1);for(let i=0;i<9;i++){const ln=1.0+.16*i%.5,ph=i*.7,wd=.055;const q=[tip[0]+(i-4)*.035,tip[1]+(i%3-1)*.05,tip[2]-.05-i*.02];sheet(O,(a,b)=>[q[0]+(a-.5)*wd*(1-b*.7)+Math.sin(b*5+ph)*.10*b,q[1]-b*.18+Math.cos(b*4+ph)*.05,q[2]-b*ln],2,10,L3(i%2?'#cfe08a':'#a9cc62'),7)}sheet(O,(a,b)=>{const w=.20*Math.sin(Math.PI*Math.min(1,b*1.02));return[tip[0]+(a-.5)*w*2,tip[1]-.03,tip[2]-1.15-b*.62]},8,10,(a,b)=>Math.abs(a-.5)+Math.abs(b-.5)<.30?cR:L3('#f3e6b0'),2);
     // long flag along the pole
     const u0=.20,u1=.80,wf=big?1.15:.95;sheet(O,(a,b)=>{const q=Pp(u0+(u1-u0)*b),w=wf*(.55+.45*Math.sin(Math.PI*Math.min(1,.12+b*.86)));return[q[0]+s*(.07+a*w),q[1]-.05+.17*a*Math.sin(b*9+a*2.6+s),q[2]-a*.32-.10*a*Math.sin(b*7+1)]},10,48,(a,b)=>a<.09||a>.91?W:Math.abs(((b*9+a*.8)%1)-.5)<.07?W:mix3(cL,cR,b*.9+.05),2)}
    // cloth between the poles
    const bw=big?4.9:4.2,bh=big?2.55:1.95,zt=big?7.35:6.2;const F=(u,v)=>{const x=(2*u-1)*bw,sg=.34*(1-Math.pow(2*u-1,2));return[x*(1-.018*v),y-.03+.14*Math.sin(u*17+v*2.2)*(.35+.65*v)+.10*Math.sin(u*7.-v*3.),zt-sg-v*bh*(1+.03*Math.sin(u*21))]};sheet(O,F,120,20,W,4,(u,v)=>[u,v]);
    for(const s of[-1,1])for(const v of[0,.98]){const e=F(s<0?0:1,v),Pp=pole(s*6.9,y,h*1.12,3.3,s,.1);let bu=0,bd=9;for(let i=0;i<=100;i++){const q=Pp(i/100),d=Math.abs(q[2]-(e[2]+(v?-.35:.35)));if(d<bd&&i<96){bd=d;bu=i/100}}const q=Pp(bu);tube(O,u=>[0,1,2].map(i=>e[i]+(q[i]-e[i])*u-(i===2?.12*4*u*(1-u):0)),()=>.020,10,5,L3('#f5ead0'),0)}
    // fringe
-   for(let i=0;i<64;i++){const u=(i+.5)/64,q=F(u,1);sheet(O,(a,b)=>[q[0]+(a-.5)*.07,q[1]+b*.03*Math.sin(i),q[2]-b*.20],1,2,L3('#fff3cf'),2)}
+   for(let i=0;i<64;i++){const u=(i+.5)/64,q=F(u,1);sheet(O,(a,b)=>[q[0]+(a-.5)*.07,q[1]+b*.03*Math.sin(i),q[2]-b*.20],1,2,L3('#fff3cf'),6)}
    // row of smaller flags on both sides
    for(const s of[-1,1])for(let k=1;k<=(big?4:2);k++)for(const d of[-1]){const yy=y+d*k*3.6,H2=4.6,cc=k%2?cL:cR,Pp=pole(s*7.15,yy,H2,-1.1,s,.05);tube(O,Pp,u=>.042*(1-.6*u),30,7,bam,0);sheet(O,(a,b)=>{const q=Pp(.30+.68*b),w=.72*(.35+.65*Math.sin(Math.PI*(.10+.80*b)));return[q[0]+s*(-.03)-s*a*w,q[1]+.12*a*Math.sin(b*8+k*2+a*2),q[2]-a*.20]},8,26,(a,b)=>a>.88||b<.05?W:Math.abs(b-.42)<.035||Math.abs(b-.52)<.02?W:cc,2)}
    put(kain(g,1536,Math.round(1536*bh/(2*bw)),true))}
