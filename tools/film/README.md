@@ -89,3 +89,20 @@ python klipmp4.py ../../docs/mockup/film-rute                                   
 - `kabut.js` = asap bervolume (ray marching setengah resolusi, memakai kedalaman adegan): bentuk tulisan disimpan sebagai peta jarak (`bidang`), alirannya ditelusuri balik per titik (`lacak`). Tiga keadaan dalam satu shader: muncul (`uAp`), terus berasap (`napas`), meledak (`uHt` = titik dan waktu ditembus). `bintik` dan `embun` = kilau putih keemasan. Kemunculan memakai aliran ledakan yang sama, tebalnya `ta`. `sb` = jauh sebaran, `ek` = tebal ekor asap di belakang pelari (`ekor` di shader, kilaunya `jejakK`), `zr` = batas depan/belakang kotak asap. Tebal asap keseluruhan diatur `tp`.
 - `sketsa4.js` = Rasuna Said dan Prapanca lengkap (`rs2`, `pr2`, detik −1,9 sampai 1,9, 0 = saat ditembus), duel, cincin lampu, dan estimasi dengan asap yang sama. Ledakan bola awan di `asap.js` (`letus`) tidak dipakai lagi.
 - Kibaran umbul-umbul ada di shader `P.gate` (`gerbang.js`), berlaku untuk semua adegan linimasa.
+
+### Film 48 detik, versi kedua (`film3.js`)
+
+Semua adegan yang sudah disetujui dalam satu garis waktu. `film3.html` memuat semua skrip di atas; `film3(t)` menggambar satu frame. Di folder kerja yang sama:
+
+```
+node film48c.js film-c.html 960 540 cek 4.9 14 30.9 43   # gambar pada detik tertentu
+./rekam4.sh gbr 1280 720 0 1440 1                        # 1.440 frame, empat proses; membaca ../c.html = film-c.html
+python lonjak.py gbr 1                                   # frame yang berubah mendadak di luar pergantian adegan
+python lb.py gbr 6 0 1440 24                             # lembar kontak lb.png
+python gabung.py gbr film.mp4 22
+```
+
+- `YK` = posisi pelari di jalan linimasa (detik, meter, kecepatan), `STOP` = perlambatan di tiap gerbang, `BT` = kapan tiap bintang rasi menyala, `KM3` = kamera di tiap gerbang.
+- `LESAT` = buram gerak untuk bagian cepat; pelarinya tetap tajam. `kamera3` mengambil kamera frame sebelumnya tanpa menggambar adegannya.
+- `KER.jr` dan `KER.ax` = jumlah serpihan halaman dan ruang kosong di depan pelari saat jatuh.
+- Lonjakan yang memang disengaja: 1,87 (hentakan), 31,00 (masuk hari lomba), 42,73 (meriam konfeti).

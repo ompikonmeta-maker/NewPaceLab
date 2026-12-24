@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: animasi kasar jadi, mockup revisi ke-2 menunggu pilihan (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: film 48 detik versi kedua jadi, menunggu persetujuan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -110,7 +110,12 @@ juga untuk latar duel, cincin lampu, dan estimasi. Satu lokasi butuh ±3,7 detik
 Diterapkan: kemunculan memakai aliran ledakan yang sama dengan tebal 0,30× [keputusan dashboard]; sebaran per arah berbeda kecepatan (`uSb`); ekor asap berpusar dan kilau per pelari
 (`ekor`, `jejakK`); awan terbuka di sekitar pelari; kamera Rasuna Said bergeser ke samping setelah ditembus. Angka utuh ±0,3 detik setelah mulai muncul.
 Ikut diperbaiki: asap latar sempat berganti warna mendadak saat fase muncul selesai (ada juga di klip sebelumnya); `loncat.py` sekarang memeriksa klip dari lonjakan seperti itu.
-Menunggu: persetujuan kemunculan/sebaran/ekor, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
+omPik 24 Des: **"Gas dengan T1"** (rasi bintang pelari). **Film 48 detik versi kedua jadi:** [`film-gaya-48.mp4`](mockup/film-rute/film-gaya-48.mp4), 1280×720, 30 fps, tanpa suara;
+halaman: [`film-gaya-4.html`](mockup/film-gaya-4.html). Kode: `tools/film/gaya/film3.js`.
+Isi: halaman pecah dan mereka jatuh, 4 gerbang yang sudah lewat, cincin lampu, duel sesi, hari ini, 6 gerbang hitung mundur sampai rasi lengkap, gerbang 42K membuka ke start,
+Rasuna Said, Prapanca, finish, lalu kembali ke halaman utama. Latihan yang mulai tepat setelah lomba menyala bersama gerbang lombanya (Absorb dengan Half, Marathon dengan Tes 10K).
+**[keputusan dashboard]** baru: buram gerak di bagian cepat; ukuran, tempat, dan waktu teks; angka hitung mundur = hari dari tanggal lomba atau awal fase itu ke 13 Juni 2027; jumlah serpihan; posisi kamera.
+Angka di film masih data contoh. Menunggu: persetujuan film. Sesudah itu, masing-masing perlu "gas" sendiri: pasang di dashboard (dengan sumber peta), uji kelancaran di laptop, versi tegak HP, data asli.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
