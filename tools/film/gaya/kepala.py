@@ -6,9 +6,9 @@ from skimage.measure import marching_cubes
 from scipy.ndimage import gaussian_filter as GF
 A=np.array; nz=lambda v:np.asarray(v,float)/(np.linalg.norm(v)+1e-9)
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-SK=dict(taofik=[((0,-.004,.010),(.077,.096,.098)),((0,.028,-.038),(.061,.057,.066)),((0,.026,-.078),(.045,.045,.032)),((0,.0555,-.1035),(.024,.0170,.0160))],
+SK=dict(taofik=[((0,-.004,.010),(.077,.096,.098)),((0,.026,-.034),(.066,.058,.064)),((0,.024,-.070),(.057,.050,.032)),((0,.0540,-.0960),(.029,.0170,.0150))],
         reza=[((0,-.004,.010),(.079,.096,.096)),((0,.028,-.040),(.066,.059,.072)),((0,.034,-.084),(.049,.046,.038)),((0,.060,-.106),(.024,.020,.017))])
-JW=dict(taofik=((.052,-.002,-.052),(.019,.0545,-.1050),.0140,.0120),reza=((.055,-.002,-.054),(.015,.060,-.108),.015,.013)) # jaw line, ear to chin
+JW=dict(taofik=((.057,.000,-.056),(.025,.0500,-.0960),.0150,.0145),reza=((.055,-.002,-.054),(.015,.060,-.108),.015,.013)) # jaw line, ear to chin
 def ell(P,c,r): return (np.linalg.norm((P-A(c))/A(r),axis=-1)-1)*min(r)
 def skull(P,who):
     D=None
@@ -25,7 +25,7 @@ def add(D,P,lo,vx,a,b,ra,rb,k):
 def onskull(d,who):
     """point on the skull in direction d from (0,0,0)"""
     r=np.linspace(.03,.19,400); return d*np.interp(0,skull(d*r[:,None],who),r)
-BL=([0,.018,.034,.047,.060,.074],[-.064,-.064,-.063,-.056,-.046,-.036]) # upper edge of the beard; closed, the faces have no mouth
+BL=([0,.024,.031,.045,.058,.072],[-.094,-.091,-.068,-.057,-.046,-.036]) # upper edge of the beard, open around the mouth
 def head(who,seed):
     rg=np.random.default_rng(seed); O=[]; rz=who=='reza'; lo,vx=A([-.11,-.135,-.185]),.0032; P=grid(lo,(.11,.15,.155),vx); S=skull(P,who); x,y,z=P[...,0],P[...,1],P[...,2]; ax=abs(x)
     # skin: skull, nose, brow ridge, ears

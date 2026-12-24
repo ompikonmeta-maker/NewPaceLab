@@ -37,7 +37,7 @@ def runner(ph,seed,hair):
     # shirt: chest wide, waist narrower, loose hem blown back
     R=np.stack([rt,fw,up],1); add(1,[(c+up*.005-rt*.0,R,(.152,.096,.070)),(c-up*.13,R,(.150,.105,.16)),(hp+up*.16,R,(.137,.100,.16)),(hp+up*.045-fw*.014,R,(.143,.110,.090)),(hp-up*.01-fw*.006,R,(.158,.136,.170)),(J['sL']*.86+c*.14,J['sR']*.86+c*.14,.050,.050),(c+up*.03,c+up*.055,.080,.060)],vx=.0055,k=.05,cut=(hp-up*.070,-up),hole=(c+up*.098+fw*.030,R,(.070,.074,.062))); add(0,[(c,R,(.138,.084,.060)),(c+up*.02,c+up*.05,.070,.050)],k=.04)
     add(2,[(hp-up*.035,R,(.132,.100,.080)),(J['hL'],J['hR'],.084,.084)],k=.05)
-    hd=J['head']; hc=hd+np.array([0,.012,-.004]); add(0,[(c+up*.03,hc-np.array([0,.012,.045]),.052,.047)],k=.02)
+    hd=J['head']; hc=hd+np.array([0,.012,-.004]); add(0,[(c+up*.03,hc-np.array([0,.014,.045]),.056,.050)],k=.02)
     for p,V,N,F in head('reza' if hair else 'taofik',seed): O.append((p,V+hc,N,F))
     HC.append(hc.tolist())
     return O

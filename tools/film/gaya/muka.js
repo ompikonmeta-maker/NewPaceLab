@@ -30,12 +30,14 @@ const muka=(who,lv=0)=>{const S=2048,c=document.createElement('canvas');c.width=
  if(!who&&!lv)for(const s of[-1,1])P(()=>{x.moveTo(s*16,-44);x.bezierCurveTo(s*24,-49,s*31,-55,s*33,-64)},{line:'rgba(150,80,62,.55)',w:.6});
  if(!who){ // thin moustache and goatee
   if(!lv)for(const s of[-1,1])for(let i=0;i<34;i++){const t=i/33,a=s*(2.5+t*27),b=-58.5-1.5*Math.sin(t*3)-t*t*6;hair(a+R(-.6,.6),b+R(-.6,.9),-Math.PI/2+s*(.35+t*.55),R(3.6,6),.27,'rgba(42,32,35,.85)')}
-  let g=x.createRadialGradient(0,-112,3,0,-112,40);g.addColorStop(0,'rgba(96,64,58,.30)');g.addColorStop(.5,'rgba(96,64,58,.17)');g.addColorStop(1,'rgba(96,64,58,0)');x.fillStyle=g;x.fillRect(-60,-155,120,90);
-  for(let i=0;i<460;i++){const a=R(-1,1)*Math.sqrt(R(.15,1)),X=a*34,top=-96+Math.pow(Math.abs(a),2.6)*20,b=top-Math.pow(R(),.7)*30;if(Math.abs(a)>.7&&R()<.45)continue;hair(X,b,-Math.PI/2-a*.5,R(2.6,4.8),.22,'rgba(42,32,35,'+R(.35,.75).toFixed(2)+')')}
+  // stubble follows the jaw: low on the chin, climbing at both sides
+  const lo=a=>-114+Math.pow(Math.abs(a),2.2)*34,hi=a=>lo(a)+13+9*Math.sin(Math.min(1,Math.abs(a)*1.25)*Math.PI*.5);
+  for(let i=0;i<90;i++){const a=-1+2*i/89,X=a*46,Y=(lo(a)+hi(a))/2-3,g=x.createRadialGradient(X,Y,0,X,Y,12);g.addColorStop(0,'rgba(96,64,58,.050)');g.addColorStop(1,'rgba(96,64,58,0)');x.fillStyle=g;x.fillRect(X-12,Y-12,24,24)}
+  for(let i=0;i<900;i++){const a=R(-1,1),X=a*46,q=Math.pow(R(),1.5);if(Math.abs(a)>.72&&R()<(Math.abs(a)-.72)*3)continue;hair(X,lo(a)+(hi(a)-lo(a))*q+2,-Math.PI/2-a*.55,R(2.4,4.2),.20,'rgba(42,32,35,'+R(.35,.8).toFixed(2)+')')}
  }else{ // full beard: solid with ragged edges; moustache joined to it
-  const ed=lv?[[-100,-30],[-74,-34],[-60,-43],[-47,-53],[-34,-59],[-18,-60],[0,-60],[18,-60],[34,-59],[47,-53],[60,-43],[74,-34],[100,-30]]:[[-100,-30],[-74,-34],[-60,-43],[-47,-54],[-36,-62],[-31,-68],[-29,-80],[-24,-90],[-12,-95],[0,-93],[12,-95],[24,-90],[29,-80],[31,-68],[36,-62],[47,-54],[60,-43],[74,-34],[100,-30]];P(()=>{x.moveTo(-100,-150);ed.forEach(p=>x.lineTo(...p));x.lineTo(100,-150);x.closePath()},{fill:HR});
+  const ed=[[-100,-30],[-74,-34],[-60,-43],[-47,-54],[-36,-62],[-31,-68],[-29,-80],[-24,-90],[-12,-95],[0,-93],[12,-95],[24,-90],[29,-80],[31,-68],[36,-62],[47,-54],[60,-43],[74,-34],[100,-30]];P(()=>{x.moveTo(-100,-150);ed.forEach(p=>x.lineTo(...p));x.lineTo(100,-150);x.closePath()},{fill:HR});
   for(let i=0;i<ed.length-1;i++){const[a,b]=ed[i],[d,e]=ed[i+1],n=Math.ceil(Math.hypot(d-a,e-b)/1.0);for(let j=0;j<n;j++){const t=j/n,X=a+(d-a)*t,Y=b+(e-b)*t,an=Math.atan2(e-b,d-a)+Math.PI/2;hair(X-Math.cos(an)*1.5,Y-Math.sin(an)*1.5,an+R(-.5,.5),R(2.5,5.5),.55,HR)}}
-  for(const s of lv?[]:[-1,1]){P(()=>{x.moveTo(s*1.5,-55.5);x.bezierCurveTo(s*12,-53,s*25,-56,s*31,-67);x.lineTo(s*33,-80);x.lineTo(s*27.5,-76);x.bezierCurveTo(s*25,-66,s*14,-62.5,s*1.5,-63.5);x.closePath()},{fill:HR});for(let i=0;i<46;i++){const t=i/45,X=s*(1.5+t*30),Y=-56-t*t*9;hair(X,Y-1,-Math.PI/2+s*(.35+.5*t),R(6,9.5)*(1-.2*t),.55,HR);hair(X,Y-1.5,Math.PI/2+s*R(-.2,.7),R(1.8,3.6),.42,HR)}}
+  for(const s of[-1,1]){P(()=>{x.moveTo(s*1.5,-55.5);x.bezierCurveTo(s*12,-53,s*25,-56,s*31,-67);x.lineTo(s*33,-80);x.lineTo(s*27.5,-76);x.bezierCurveTo(s*25,-66,s*14,-62.5,s*1.5,-63.5);x.closePath()},{fill:HR});for(let i=0;i<46;i++){const t=i/45,X=s*(1.5+t*30),Y=-56-t*t*9;hair(X,Y-1,-Math.PI/2+s*(.35+.5*t),R(6,9.5)*(1-.2*t)*(lv?.55:1),.55,HR);hair(X,Y-1.5,Math.PI/2+s*R(-.2,.7),R(1.8,3.6),.42,HR)}}
   for(let i=0;i<26;i++){if(lv)break;const X=R(-7,7);hair(X,-86-Math.abs(X)*.5,-Math.PI/2,R(6,11),.5,HR)}
  }
  return c};

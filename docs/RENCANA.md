@@ -77,7 +77,7 @@ Animasi kasar C jadi (23 Des, 48 dtk): [`film-c.html`](mockup/film-c.html) (diga
 Belum: versi tegak HP, render halus Jakarta (adegan 2, 3, 6, 9), lampu/sesi/estimasi dari DATA (sekarang diketik dari halaman demo),
 gambar halaman dari dashboard asli, versi ringkas, uji kelancaran di laptop omPik. Menunggu: alur dan tempo disetujui.
 omPik minta gaya visual Your Name (Shinkai). Mockup: [`film-gaya.html`](mockup/film-gaya.html), kode `tools/film/gaya/`.
-Siang + senja, Jakarta digambar langsung (render Blender tidak perlu lagi). **P1 pelari anime dipilih.** Wajah: Taofik berkacamata + janggut tipis, Reza berjenggot penuh, tanpa topi (rambut masih tebakan). Dicoba tanpa mata dan mulut (W1 tanpa alis = saran, W2 dengan alis), plasma 57 → 12 garis (pilihan lain 8). Menunggu: W1/W2 dan 12/8, lalu "gas" animasi kasar.
+Siang + senja, Jakarta digambar langsung (render Blender tidak perlu lagi). **P1 pelari anime dipilih.** Wajah: Taofik berkacamata + janggut tipis, Reza berjenggot penuh, tanpa topi (rambut masih tebakan). Wajah tanpa mata, alis, dan mulut; area mulut Reza tanpa rambut. Plasma 15 garis (termasuk kepala), 1,6× lebih panjang, berkilau. Menunggu: "gas" animasi kasar.
 Belum: gerak lari pelari anime, uji kelancaran, perkecil data kota.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
