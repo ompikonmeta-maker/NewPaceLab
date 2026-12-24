@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: revisi per bagian: bagian 1 dan 6 (gerbang 6B) sudah diperbarui, menunggu masukan (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: revisi per bagian: bagian 1 disetujui, bagian 2–9 menunggu masukan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -145,7 +145,8 @@ jadwal menjadi gedug lebih smooth lagi dan terlihat jelas"; "berikan tambahan sp
 
 Lama bagian 1: 6,5 → 8,2 detik; bagian 6: 2,4 → 3,5 detik; film jadi 48,9 detik. Di 0,6 detik terakhir bagian 5 lorong baru terlihat di dalam portal.
 Gambar bagian 3, 4, dan 7–9 tidak berubah. **[keputusan dashboard]** lama tiap bagian, jumlah bingkai, kecepatan cahaya, jumlah kilau, bagian kaca yang menyala.
-Menunggu: masukan per bagian, lalu "gas" untuk menggabung film utuh 1280×720. Film tetap belum boleh dipasang di dashboard.
+**Bagian 1 disetujui** (omPik 24 Des: "Sudah pas"). Menunggu: masukan bagian 2–9 (bagian 6 memakai lorong baru), lalu "gas" untuk menggabung film utuh 1280×720.
+Film tetap belum boleh dipasang di dashboard.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 
