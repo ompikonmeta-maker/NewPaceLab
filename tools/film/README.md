@@ -75,3 +75,14 @@ python rangka.py ramai ramai                                  # tiga orang ringa
 
 - `drama.js` = kain dan kertas, kepingan halaman, angka awan, angka plasma, lampion, kerumunan, cahaya. `sketsa.js` dan `sketsa2.js` = susunan tiap gambar.
 - Plasma tidak lagi mulai di kepala; empat helainya pindah ke kedua bahu (`f.sh` di `film.js`, diaktifkan di `gerak.js`). Film lama tidak berubah.
+
+Mockup revisi ke-2 (`docs/mockup/film-gaya-3.html`), di folder kerja yang sama:
+
+```
+./sk.sh s3 960 540 "duel_nila titik1 titik3 lampu2k" "33:pra_nila" "17.5:ras_nila"   # gambar diam
+./klip.sh                                                                          # frame 24 fps untuk empat klip ke kl/
+python klipmp4.py ../../docs/mockup/film-rute                                      # kl/ -> tembus-*.mp4
+```
+
+- `asap.js` = asap lukis, kilau, tulisan cahaya, tiang cahaya, ledakan awan (`letus`). `sketsa3.js` = duel, Prapanca, Rasuna Said, tiga ide titik latihan, bendera; `SKF[nama](detik)` untuk klip, dipanggil lewat `nama@awal:akhir:fps#bagian/jumlah`.
+- Kibaran umbul-umbul ada di shader `P.gate` (`gerbang.js`), berlaku untuk semua adegan linimasa.

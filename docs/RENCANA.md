@@ -34,7 +34,7 @@ Garmin menjawab details kosong untuk lari lebih tua ±120 hari dari sync pertama
 Termasuk minggu MS1 (23–28 Jun). Perbaikan: ambil data per detik dari file FIT (record per detik) bila details kosong;
 FIT juga memberi lap. Perlu dicek: apakah FIT lari April–Juni masih boleh diunduh.
 
-## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: animasi kasar jadi, mockup revisi menunggu pilihan (24 Des)
+## 28. Film rute Jakarta "jam empat pagi sampai finish" — opsi C gaya anime: animasi kasar jadi, mockup revisi ke-2 menunggu pilihan (24 Des)
 
 Storyboard: [`docs/mockup/rencana-film-rute.html`](mockup/rencana-film-rute.html). Permintaan: tidak terlalu berwarna, rute maraton
 2026, peta 2D + gedung 3D bertingkat, 12 teknik (procedural noise, normal map, roughness, AO, soft shadow, SSS, planar
@@ -85,7 +85,23 @@ Mockup revisi: [`film-gaya-2.html`](mockup/film-gaya-2.html) (gambar diam). Suda
 halaman) dan plasma (tidak ada lagi yang mulai di kepala). Usulan: label **A** perlengkapan lomba (saran) atau **B** tulisan cahaya; lampu
 **L1** lampion (saran), **L2** cincin cahaya, atau **L3** cuaca; halaman pecah lalu jatuh dari langit; hitung mundur 172 ke 0 sebagai awan;
 start bersama kerumunan saat matahari terbit; finish dengan penonton, pita, meriam konfeti, balon; tempo baru dengan tiga gerak lambat.
-Menunggu: pilihan label, pilihan lampu, dan "gas" untuk membuat ulang animasi 48 detik. Belum: uji kelancaran di laptop, perkecil data kota dan pelari, versi tegak, data asli. **Belum boleh dipasang di dashboard.**
+(Sudah dijawab, lihat di bawah.) Menunggu: pilihan label, pilihan lampu, dan "gas" untuk membuat ulang animasi 48 detik. Belum: uji kelancaran di laptop, perkecil data kota dan pelari, versi tegak, data asli. **Belum boleh dipasang di dashboard.**
+
+Jawaban omPik atas revisi pertama (24 Des): label = **B, tulisan cahaya**; lampu = **L2, cincin cahaya**. Permintaan baru:
+latar supaya tulisan terbaca, angka dan nama jalan di Rasuna Said dan Prapanca ditembus pelari lalu meledak jadi awan berkilau,
+titik latihan tetap tersorot setelah dilewati, semua umbul-umbul berkibar (tidak berlebihan).
+
+Mockup revisi ke-2: [`film-gaya-3.html`](mockup/film-gaya-3.html) (gambar + 4 klip pendek).
+
+| Hal | Pilihan | Saran |
+|---|---|---|
+| Latar tulisan | K1 asap nila, K2 asap warna lawan, K3 serbuk kilau, K4 jendela malam | K1 |
+| Titik latihan | T1 rasi bintang pelari (13 titik = 13 sendi, lengkap di 42K), T2 untaian lampu, T3 setahun dari atas | T1, T3 boleh ditambah |
+| Ledakan awan | mulai dari titik yang ditabrak; di Prapanca kilaunya menulis estimasi maraton | klip `tembus-ras`, `tembus-pra` |
+| Umbul-umbul | riak dari tiang ke ujung kain, irama tiap bendera berbeda | klip `tembus-bdr` |
+
+Tempo ikut disesuaikan (total tetap 48 detik, melambat sebentar di tiap gerbang). Bentuk rasi, 13 titik, dan lama perlambatan = [keputusan dashboard].
+Menunggu: pilihan latar, pilihan titik latihan, dan "gas" untuk render ulang 48 detik. Pemasangan di dashboard belum disetujui.
 
 ## 27. Film intro alternatif 3D "dari fajar sampai finish" — omPik: terlalu berwarna; diganti arah rencana 28 (23 Des)
 

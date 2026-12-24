@@ -1,6 +1,6 @@
 // Mock-up pieces for the second pass: cloth and paper objects, cloud sprites, light digits, crowd, page shards, confetti. Loaded after gerak.js
 const OB=[],AW=[],RM=[],ADD=[];let KER=null;
-const obj=(O,t,o={})=>{const v=vao();buf(new Float32Array(O));attr(0,3,12,0);attr(1,3,12,3);attr(2,3,12,6);attr(3,2,12,9);attr(4,1,12,11);const q={v,n:O.length/12,t:t||G.uSky,...o};(o.add?ADD:OB).push(q);return q};
+const obj=(O,t,o={})=>{const v=vao(),bf=buf(new Float32Array(O));attr(0,3,12,0);attr(1,3,12,3);attr(2,3,12,6);attr(3,2,12,9);attr(4,1,12,11);const q={v,bf,n:O.length/12,t:t||G.uSky,...o};(o.add?ADD:OB).push(q);return q};
 const bersih=()=>{OB.length=AW.length=RM.length=ADD.length=0;KER=null};
 const kanvas=(W,H,f)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');f(x,W,H);return tex(c)};
 const FT=(w,s)=>`${w} ${s}px Inter,"Segoe UI",sans-serif`;
